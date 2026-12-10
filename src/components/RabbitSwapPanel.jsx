@@ -71,7 +71,7 @@ function TokenSelector({ token, tokens, open, onToggle, onClose, onSelect, onImp
     }
   }, [open, onClose])
   const normalized = query.trim()
-  const canImport = /^0x[0-9a-fA-F]{40}$/.test(normalized)
+  const canImport = Boolean(onImportToken) && /^0x[0-9a-fA-F]{40}$/.test(normalized)
     && !tokens.some((item) => !item.native && item.address?.toLowerCase() === normalized.toLowerCase())
 
   async function handleImport() {
@@ -98,7 +98,7 @@ function TokenSelector({ token, tokens, open, onToggle, onClose, onSelect, onImp
         aria-haspopup="dialog"
       >
         <TokenLogo token={token} />
-        <span><b>{token?.symbol || 'Select token'}</b><small>{token?.name || 'Rabbit Testnet'}</small></span>
+        <span><b>{token?.symbol || 'Select token'}</b><small>{token?.name || 'SICRETY Network'}</small></span>
         <ArrowDown size={15} />
       </button>
 
@@ -113,7 +113,7 @@ function TokenSelector({ token, tokens, open, onToggle, onClose, onSelect, onImp
 
           <div className="rabbit-token-menu" role="dialog" aria-label="Select token">
             <div className="rabbit-token-menu-head">
-              <div><b>Select token</b><small>Rabbit Testnet</small></div>
+              <div><b>Select token</b><small>SICRETY Network</small></div>
               <button
                 type="button"
                 className="rabbit-token-menu-close"
@@ -134,8 +134,8 @@ function TokenSelector({ token, tokens, open, onToggle, onClose, onSelect, onImp
             </button>
           ))}
           {canImport && <button className="rabbit-token-import-action" type="button" disabled={importing} onClick={handleImport}><Search size={14} /><span><b>{importing ? 'Reading token…' : 'Import contract'}</b><small>{shortAddress(normalized)}</small></span></button>}
-          {!candidates.length && !canImport && <p>No listed token matches. Paste an ERC-20 contract address to import it from Rabbit Testnet.</p>}
-          <p>RabbitSwap Factory pool tokens are indexed automatically. Manually imported contracts are permissionless and are not endorsed by Rabbit Chain.</p>
+          {!candidates.length && !canImport && <p>No listed token matches. Contract import is available only after network activation.</p>}
+          <p>Tokens shown here are preview assets until network contracts are configured.</p>
           </div>
         </>
       )}
@@ -185,7 +185,7 @@ export default function RabbitSwapPanel({
   }, [networkKey, network.defaultFrom, network.defaultTo, testnetBeta])
 
   const fromToken = tokens.find((item) => tokenKey(item) === fromKey || item.symbol === fromKey) || tokens[0] || null
-  const toToken = tokens.find((item) => tokenKey(item) === toKey || item.symbol === toKey) || tokens.find((item) => canonicalSwapAddress(item)?.toLowerCase() !== canonicalSwapAddress(fromToken)?.toLowerCase()) || null
+  const toToken = tokens.find((item) => tokenKey(item) === toKey || item.symbol === toKey) || tokens.find((item) => tokenKey(item) !== tokenKey(fromToken)) || null
 
   const amountIn = useMemo(() => {
     try { return parseTokenAmount(amount, fromToken?.decimals ?? 18) } catch { return 0n }
@@ -269,7 +269,7 @@ export default function RabbitSwapPanel({
   else if (!testnetBeta) actionLabel = 'Swap activates after contracts'
   else if (insufficientBalance) actionLabel = `Insufficient ${fromToken.symbol}`
   else if (amountIn > 0n && !quote && !loadingQuote) actionLabel = 'No active route'
-  else if (walletConnectNeedsEnable) { actionLabel = `Enable ${fromToken.symbol} for RabbitSwap`; actionDisabled = false }
+  else if (walletConnectNeedsEnable) { actionLabel = `Enable ${fromToken.symbol} for SICRETY Swap`; actionDisabled = false }
   else if (needsApproval) { actionLabel = `Approve & swap ${fromToken.symbol}`; actionDisabled = false }
   else if (amountIn > 0n && quote) { actionLabel = `Swap ${fromToken.symbol} → ${toToken.symbol}`; actionDisabled = false }
   if (pending) { actionLabel = pending; actionDisabled = true }
@@ -333,9 +333,9 @@ export default function RabbitSwapPanel({
 
         void waitForRabbitBatchFinalReceipt(batch).then((receipt) => {
           if (receipt?.status === '0x0') {
-            toast?.('Rabbit Swap batch reverted')
+            toast?.('SICRETY Swap batch reverted')
           } else if (receipt) {
-            toast?.('Swap confirmed on Rabbit Testnet')
+            toast?.('Swap confirmed on SICRETY Network')
           }
           return Promise.allSettled([refreshAccount(), refreshPools()])
         }).catch(() => {})
@@ -358,10 +358,10 @@ export default function RabbitSwapPanel({
       args,
       value,
     })
-    toast?.('Rabbit Swap transaction submitted')
+    toast?.('SICRETY Swap transaction submitted')
     const receipt = await waitForRabbitReceipt(hash, walletProvider)
-    if (receipt?.status === '0x0') throw new Error('Rabbit Swap transaction reverted')
-    toast?.(receipt ? 'Swap confirmed on Rabbit Testnet' : 'Swap submitted; confirmation is taking longer than expected')
+    if (receipt?.status === '0x0') throw new Error('SICRETY Swap transaction reverted')
+    toast?.(receipt ? 'Swap confirmed on SICRETY Network' : 'Swap submitted; confirmation is taking longer than expected')
     setAmount('')
     setQuote(null)
 
@@ -375,7 +375,7 @@ export default function RabbitSwapPanel({
     if (!fromToken?.address || !walletProvider?.request || pending) return
 
     try {
-      setPending(`Enabling ${fromToken.symbol} for RabbitSwap…`)
+      setPending(`Enabling ${fromToken.symbol} for SICRETY Swap…`)
 
       const hash = await enableRabbitTokenOnce({
         provider: walletProvider,
@@ -395,7 +395,7 @@ export default function RabbitSwapPanel({
         throw new Error(`${fromToken.symbol} enable confirmation timed out`)
       }
 
-      toast?.(`${fromToken.symbol} enabled for RabbitSwap`)
+      toast?.(`${fromToken.symbol} enabled for SICRETY Swap`)
     } catch (error) {
       toast?.(friendlyWalletError(error, `${fromToken.symbol} enable failed`))
     } finally {
@@ -458,7 +458,7 @@ export default function RabbitSwapPanel({
   const balanceText = balance === null ? '—' : formatTokenAmount(balance, fromToken?.decimals ?? 18, 6)
   const outputText = quote === null ? '' : formatTokenAmount(quote, toToken?.decimals ?? 18, 8)
   const routeText = useMemo(() => {
-    if (!path?.length || !fromToken || !toToken) return poolsLoading ? 'Scanning RabbitSwap pools…' : 'Best route'
+    if (!path?.length || !fromToken || !toToken) return poolsLoading ? 'Scanning SICRETY Swap pools…' : 'Best route'
     return path.map((address, index) => {
       if (index === 0) return fromToken.symbol
       if (index === path.length - 1) return toToken.symbol
@@ -470,7 +470,7 @@ export default function RabbitSwapPanel({
   async function handleImportToken(address) {
     try {
       const imported = await importToken(address)
-      toast?.(`${imported.symbol} imported from Rabbit Testnet`)
+      toast?.(`${imported.symbol} imported from SICRETY Network`)
       return imported
     } catch (error) {
       toast?.(friendlyWalletError(error, 'Token import failed'))
@@ -484,14 +484,14 @@ export default function RabbitSwapPanel({
   return (
     <div className={`product-panel product-swap rabbit-swap-panel rabbit-swap-panel--${variant} ${testnetBeta ? 'rabbit-swap-live' : ''}`}>
       <div className="rabbit-swap-toolbar">
-        <div><strong>Rabbit Swap</strong><small>{network.name} · Chain ID {network.chainId}</small></div>
+        <div><strong>Swap</strong><small>{network.name} · {network.networkLive ? `Chain ID ${network.chainId}` : 'Pre-launch'}</small></div>
         <span>{testnetBeta ? 'TESTNET BETA' : network.status}</span>
       </div>
 
       {testnetBeta && (
         <div className="rabbit-beta-strip">
           <CheckCircle2 size={15} />
-          <span>Permissionless routing · live RabbitSwap Factory pools are indexed automatically.</span>
+          <span>Permissionless routing · live SICRETY Factory pools are indexed automatically.</span>
           <a href={`${NETWORKS.testnet.explorerUrl}/address/${RABBIT_SWAP_TESTNET.router}`} target="_blank" rel="noreferrer">Router <ArrowUpRight size={12} /></a>
         </div>
       )}
@@ -499,8 +499,8 @@ export default function RabbitSwapPanel({
       <div className="rabbit-swap-field">
         <div className="rabbit-swap-field-label"><label>From</label><small>Balance {balanceText}</small></div>
         <div className="rabbit-swap-field-main">
-          <TokenSelector token={fromToken} tokens={tokens} open={openSelector === 'from'} otherToken={toToken} onToggle={() => setOpenSelector(openSelector === 'from' ? null : 'from')} onClose={() => setOpenSelector(null)} onImportToken={handleImportToken} onSelect={(key) => { setFromKey(key); setOpenSelector(null); setAmount(''); setQuote(null) }} />
-          <div className="rabbit-swap-amount"><input inputMode="decimal" value={amount} onChange={(event) => setAmount(cleanDecimalInput(event.target.value))} placeholder="0.00" aria-label="Amount to swap" /><small>{fromToken?.native ? 'Native tRAB' : `${fromToken?.decimals} decimals`}</small></div>
+          <TokenSelector token={fromToken} tokens={tokens} open={openSelector === 'from'} otherToken={toToken} onToggle={() => setOpenSelector(openSelector === 'from' ? null : 'from')} onClose={() => setOpenSelector(null)} onImportToken={testnetBeta ? handleImportToken : undefined} onSelect={(key) => { setFromKey(key); setOpenSelector(null); setAmount(''); setQuote(null) }} />
+          <div className="rabbit-swap-amount"><input inputMode="decimal" value={amount} onChange={(event) => setAmount(cleanDecimalInput(event.target.value))} placeholder="0.00" aria-label="Amount to swap" /><small>{fromToken?.native ? 'Native asset' : `${fromToken?.decimals} decimals`}</small></div>
         </div>
       </div>
 
@@ -509,8 +509,8 @@ export default function RabbitSwapPanel({
       <div className="rabbit-swap-field">
         <div className="rabbit-swap-field-label"><label>To</label><small>{loadingQuote ? 'Reading quote…' : 'Estimated output'}</small></div>
         <div className="rabbit-swap-field-main">
-          <TokenSelector token={toToken} tokens={tokens} open={openSelector === 'to'} otherToken={fromToken} onToggle={() => setOpenSelector(openSelector === 'to' ? null : 'to')} onClose={() => setOpenSelector(null)} onImportToken={handleImportToken} onSelect={(key) => { setToKey(key); setOpenSelector(null); setQuote(null) }} />
-          <div className="rabbit-swap-amount"><input value={outputText} readOnly placeholder="0.00" aria-label="Estimated received amount" /><small>{toToken?.native ? 'Native tRAB' : `${toToken?.decimals} decimals`}</small></div>
+          <TokenSelector token={toToken} tokens={tokens} open={openSelector === 'to'} otherToken={fromToken} onToggle={() => setOpenSelector(openSelector === 'to' ? null : 'to')} onClose={() => setOpenSelector(null)} onImportToken={testnetBeta ? handleImportToken : undefined} onSelect={(key) => { setToKey(key); setOpenSelector(null); setQuote(null) }} />
+          <div className="rabbit-swap-amount"><input value={outputText} readOnly placeholder="0.00" aria-label="Estimated received amount" /><small>{toToken?.native ? 'Native asset' : `${toToken?.decimals} decimals`}</small></div>
         </div>
       </div>
 
@@ -519,13 +519,14 @@ export default function RabbitSwapPanel({
           <div><span>Minimum received</span><b>{formatTokenAmount(minimumOut, toToken.decimals, 8)} {toToken.symbol}</b></div>
           <div><span>Total swap fee</span><b>0.30%</b></div>
           <div><span>LP fee share</span><b>{lpFeeText}</b></div>
-          <div><span>Rabbit protocol</span><b>{protocolFeeText}</b></div>
+          <div><span>Protocol fee</span><b>{protocolFeeText}</b></div>
           <div><span>Price impact incl. fee</span><b>{priceImpact === null ? '—' : `${priceImpact.toFixed(priceImpact < 0.1 ? 3 : 2)}%`}</b></div>
           <div><span>Slippage tolerance</span><b>{slippageLabel}%</b></div>
         </div>
       )}
 
-      <div className="rabbit-swap-settings"><span>Route</span><RabbitSlippageSettings slippageBps={slippageBps} setSlippageBps={setSlippageBps} triggerText={routeText} /></div>
+      <div className="rabbit-swap-settings"><span>Slippage tolerance</span><RabbitSlippageSettings slippageBps={slippageBps} setSlippageBps={setSlippageBps} /></div>
+      <div className="slips" aria-label="Slippage presets">{[10,50,100].map(bps=><button type="button" key={bps} className={slippageBps===bps?'active':''} aria-pressed={slippageBps===bps} onClick={()=>setSlippageBps(bps)}>{bps/100}%</button>)}</div>
 
       <button type="button" className="rabbit-swap-action" onClick={handleAction} disabled={actionDisabled}>
         {pending ? <RefreshCw className="spin" size={16} /> : <Wallet size={16} />}{actionLabel}
@@ -533,7 +534,7 @@ export default function RabbitSwapPanel({
 
       <p className="rabbit-swap-disclaimer">
         {testnetBeta
-          ? `Rabbit Swap Testnet Beta indexes live Factory pools and uses the deployed RabbitSwapRouter02 to select the best available route up to 3 hops. Total AMM fee is 0.30%. When the Factory protocol fee is enabled, approximately 0.25% remains with LPs and approximately 0.05% is captured by the protocol through LP minting. Imported tokens are permissionless and not endorsed. Testnet assets have no guaranteed monetary value.${connected ? ` Connected ${shortAddress(walletState.account)}.` : ''}`
+          ? `SICRETY Swap preview indexes Factory pools and uses the router to select the best available route up to 3 hops. Imported tokens are permissionless and not endorsed. Preview assets have no guaranteed monetary value.${connected ? ` Connected ${shortAddress(walletState.account)}.` : ''}`
           : 'No swap is presented as live until the official contracts, liquidity and routing are released.'}
       </p>
     </div>

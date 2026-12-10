@@ -4,6 +4,17 @@ import { BrowserRouter } from 'react-router-dom'
 import App from './App'
 import './styles.css'
 
+// Design-only preview: prevent navigation to inherited external services.
+window.addEventListener('click', (event) => {
+  const link = event.target instanceof Element ? event.target.closest('a[href]') : null
+  if (!link) return
+  const url = new URL(link.href, window.location.href)
+  if (url.origin !== window.location.origin && url.href !== 'https://github.com/Sicrety') {
+    event.preventDefault()
+    event.stopImmediatePropagation()
+  }
+}, true)
+
 window.addEventListener('vite:preloadError', (event) => {
   event.preventDefault()
   window.location.reload()

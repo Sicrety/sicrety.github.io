@@ -198,7 +198,8 @@ export function filterSwapTokens(tokens, query, otherToken = null) {
   const normalized = String(query || '').trim().toLowerCase()
   const otherCanonical = canonicalSwapAddress(otherToken)?.toLowerCase()
   return tokens.filter((token) => {
-    if (canonicalSwapAddress(token)?.toLowerCase() === otherCanonical) return false
+    if (otherToken && tokenKey(token) === tokenKey(otherToken)) return false
+    if (otherCanonical && canonicalSwapAddress(token)?.toLowerCase() === otherCanonical) return false
     if (!normalized) return true
     return token.symbol?.toLowerCase().includes(normalized)
       || token.name?.toLowerCase().includes(normalized)

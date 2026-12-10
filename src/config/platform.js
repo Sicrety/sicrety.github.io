@@ -1,24 +1,12 @@
 import { NETWORKS } from './networks'
-import { getSwapTokens } from './swap'
 
 export const PLATFORM_DEFAULT_NETWORK = 'testnet'
 
-const TOKENS = {
-  testnet: getSwapTokens(),
-
-  mainnet: [
-    {
-      symbol: 'RAB',
-      name: 'Rabbit',
-      description: 'Rabbit Mainnet native asset',
-      decimals: 18,
-      native: true,
-      address: null,
-      logo: '/rabbit-mark.png',
-      faucet: false,
-    },
-  ],
-}
+const previewTokens = (testnet) => [
+ {key:'sicrety-native',symbol:'SICRETY',name:'Native asset · preview',native:true,decimals:18,address:null,logo:'/sicrety-mark.webp',description:'Symbol pending confirmation'},
+ {key:'usdx-preview',symbol:testnet?'tUSDX':'USDX',name:'USDX · planned',native:false,decimals:18,address:null,description:'Contract pending'},
+]
+const TOKENS = {testnet:previewTokens(true),mainnet:previewTokens(false)}
 
 function networkStatus(network) {
   if (network.networkLive) return 'LIVE'
@@ -32,16 +20,16 @@ export const PLATFORM_NETWORKS = Object.fromEntries(
       key,
       label: network.shortName.toUpperCase(),
       name: network.name,
-      chainId: String(network.chainId),
+      chainId: network.chainId == null ? 'TBA' : String(network.chainId),
       networkLive: network.networkLive,
       walletEnabled: network.walletEnabled,
       status: networkStatus(network),
-      showFaucet: Boolean(network.faucetUrl),
+      showFaucet: key === 'testnet' || Boolean(network.faucetUrl),
       faucetLive: network.publicFaucetReady,
       swapLive: network.platform.swapLive,
       modules: network.platform,
-      defaultFrom: network.currency,
-      defaultTo: key === 'testnet' ? 'tRUSD' : null,
+      defaultFrom: 'sicrety-native',
+      defaultTo: 'usdx-preview',
       tokens: TOKENS[key],
     },
   ])
@@ -59,7 +47,7 @@ export function platformModuleStatus(networkKey, tool) {
   if (!network) return 'UNAVAILABLE'
   if (networkKey === 'testnet' && platformModuleLive(networkKey, tool) && (tool === 'swap' || tool === 'liquidity' || tool === 'factory')) return 'TESTNET BETA'
   if (platformModuleLive(networkKey, tool)) return 'LIVE'
-  if (networkKey === 'testnet' && tool === 'vrf') return 'ACTIVATION 136193'
+  if (networkKey === 'testnet' && tool === 'vrf') return 'PRE-LAUNCH'
   if (networkKey === 'mainnet' && !network.networkLive) return 'COMING LATER'
   return 'PRE-LAUNCH'
 }

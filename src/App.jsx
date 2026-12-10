@@ -1,3 +1,5 @@
+import SicretyNetworkInfo from './pages/SicretyNetworkInfo'
+import SicretyPinkShell from './components/SicretyPinkShell'
 import { canonicalFor, metaFor } from './config/route-meta'
 import ReleaseNotice from './components/ReleaseNotice'
 import RabbitLaunchpoolPanel from './components/RabbitLaunchpoolPanel'
@@ -66,7 +68,7 @@ function Page({ children }) {
 }
 
 function PageLoader() {
-  return <div className="page-loader"><img src="/rabbit-mark.png" alt="" /><span>Loading Rabbit Chain…</span></div>
+  return <div className="page-loader"><img src="/sicrety-mark.webp" alt="" /><span>Loading SICRETY…</span></div>
 }
 
 export default function App() {
@@ -87,7 +89,7 @@ export default function App() {
     toast._t = setTimeout(() => setToastMessage(''), 3000)
   }
 
-  const openWallet = () => walletState.account ? setWalletDrawerOpen(true) : setWalletModalOpen(true)
+  const openWallet = () => toast('SICRETY preview — wallet connection is not enabled yet.')
 
   function applyWallet(wallet, state, { openDrawer = true } = {}) {
     setProvider(wallet.provider)
@@ -117,6 +119,8 @@ export default function App() {
   }
 
   async function selectWallet(wallet) {
+    return toast('SICRETY preview — network and wallet actions are disabled.')
+
     try {
       const state = await connectWallet(wallet.provider)
       await finishConnection(wallet, state)
@@ -127,6 +131,8 @@ export default function App() {
 
 
   async function selectWalletConnect() {
+    return toast('SICRETY preview — network and wallet actions are disabled.')
+
     setWalletModalOpen(false)
 
     try {
@@ -148,6 +154,8 @@ export default function App() {
   }
 
   async function selectMetaMaskConnect() {
+    return toast('SICRETY preview — network and wallet actions are disabled.')
+
     try {
       const wallet = await connectMetaMaskConnect()
       const state = await getWalletSnapshot(wallet.provider)
@@ -158,6 +166,8 @@ export default function App() {
   }
 
   async function switchNetwork(network) {
+    return toast('SICRETY preview — network and wallet actions are disabled.')
+
     if (!provider) {
       setPendingNetwork(network)
       setWalletDrawerOpen(false)
@@ -173,7 +183,7 @@ export default function App() {
     }
   }
 
-  function clearSession(message = 'Wallet disconnected from RabbitChain.org') {
+  function clearSession(message = 'Wallet disconnected from SICRETY') {
     clearWalletPreference()
     setProvider(null)
     setWalletName(null)
@@ -231,7 +241,7 @@ export default function App() {
   useEffect(() => {
     let cancelled = false
     ;(async () => {
-      const saved = getWalletPreference()
+      const saved = null // Preview: never restore a Rabbit wallet session.
       if (!saved) return
       try {
         let wallet = null
@@ -305,7 +315,7 @@ export default function App() {
             accounts.length === 0
           ) {
             clearSession(
-              'Wallet disconnected from RabbitChain.org'
+              'Wallet disconnected from SICRETY'
             )
           }
         } catch {
@@ -328,23 +338,22 @@ export default function App() {
 
   return (
     <div className={`app-shell${embeddedApp ? ' rabbit-embed-shell' : ''}`}>
-      {!embeddedApp && <Header walletState={walletState} onWalletClick={openWallet} onOpenSearch={() => setSearchOpen(true)} />}
-      {!embeddedApp && <ReleaseNotice />}
+      <SicretyPinkShell onWallet={openWallet}>
       <Suspense fallback={<PageLoader />}>
         <AnimatePresence mode="wait">
           <Routes location={location} key={location.pathname}>
             <Route path="/" element={<Page><Home walletState={walletState} walletProvider={provider} onConnect={openWallet} onAddNetwork={switchNetwork} toast={toast} /></Page>} />
-            <Route path="/testnet" element={<Page><Testnet walletState={walletState} onConnect={openWallet} onAddNetwork={switchNetwork} /></Page>} />
-            <Route path="/mainnet" element={<Page><Mainnet /></Page>} />
-            <Route path="/lcq" element={<Page><Lcq /></Page>} />
-            <Route path="/mining" element={<Page><Mining /></Page>} />
-            <Route path="/nodes" element={<Page><Nodes /></Page>} />
-            <Route path="/developers" element={<Page><Developers /></Page>} />
-            <Route path="/docs" element={<Page><Docs /></Page>} />
-            <Route path="/community" element={<Page><Community /></Page>} />
+            <Route path="/testnet" element={<Page><SicretyNetworkInfo /></Page>} />
+            <Route path="/mainnet" element={<Page><SicretyNetworkInfo /></Page>} />
+            <Route path="/lcq" element={<Page><SicretyNetworkInfo /></Page>} />
+            <Route path="/mining" element={<Page><SicretyNetworkInfo /></Page>} />
+            <Route path="/nodes" element={<Page><SicretyNetworkInfo /></Page>} />
+            <Route path="/developers" element={<Page><SicretyNetworkInfo /></Page>} />
+            <Route path="/docs" element={<Page><SicretyNetworkInfo /></Page>} />
+            <Route path="/community" element={<Page><SicretyNetworkInfo /></Page>} />
             <Route path="/platform" element={<Page><Platform walletState={walletState} walletProvider={provider} onConnect={openWallet} onAddNetwork={switchNetwork} toast={toast} /></Page>} />
-            <Route path="/vrf" element={<Page><Vrf walletState={walletState} walletProvider={provider} onConnect={openWallet} onAddNetwork={switchNetwork} toast={toast} /></Page>} />
-            <Route path="/platform/vrf" element={<Page><Vrf walletState={walletState} walletProvider={provider} onConnect={openWallet} onAddNetwork={switchNetwork} toast={toast} /></Page>} />
+            <Route path="/vrf" element={<Page><SicretyNetworkInfo /></Page>} />
+            <Route path="/platform/vrf" element={<Page><SicretyNetworkInfo /></Page>} />
             <Route path="/platform/:tool" element={<Page><Platform walletState={walletState} walletProvider={provider} onConnect={openWallet} onAddNetwork={switchNetwork} toast={toast} /></Page>} />
             <Route
               path="/embed/swap"
@@ -358,15 +367,15 @@ export default function App() {
                 />
               }
             />
-            <Route path="/rab" element={<Page><Rab /></Page>} />
-            <Route path="/security" element={<Page><Security /></Page>} />
-            <Route path="/releases" element={<Page><Releases /></Page>} />
+            <Route path="/rab" element={<Page><SicretyNetworkInfo /></Page>} />
+            <Route path="/security" element={<Page><SicretyNetworkInfo /></Page>} />
+            <Route path="/releases" element={<Page><SicretyNetworkInfo /></Page>} />
             <Route path="/about" element={<Page><About /></Page>} />
-            <Route path="/whitepaper" element={<Page><Whitepaper /></Page>} />
-            <Route path="/status" element={<Page><Status /></Page>} />
-            <Route path="/privacy-policy" element={<Page><PrivacyPolicy /></Page>} />
-            <Route path="/terms-and-conditions" element={<Page><TermsConditions /></Page>} />
-            <Route path="/risk-disclosure" element={<Page><RiskDisclosure /></Page>} />
+            <Route path="/whitepaper" element={<Page><SicretyNetworkInfo /></Page>} />
+            <Route path="/status" element={<Page><SicretyNetworkInfo /></Page>} />
+            <Route path="/privacy-policy" element={<Page><SicretyNetworkInfo /></Page>} />
+            <Route path="/terms-and-conditions" element={<Page><SicretyNetworkInfo /></Page>} />
+            <Route path="/risk-disclosure" element={<Page><SicretyNetworkInfo /></Page>} />
             <Route
               path="/embed/liquidity"
               element={
@@ -404,7 +413,7 @@ export default function App() {
             />
             <Route
               path="/embed/mining"
-              element={<Mining />}
+              element={<SicretyNetworkInfo />}
             />
             <Route
               path="/launchpool/*"
@@ -424,7 +433,7 @@ export default function App() {
           </Routes>
         </AnimatePresence>
       </Suspense>
-      {!embeddedApp && <Footer />}
+      </SicretyPinkShell>
 <WalletModal
         open={walletModalOpen}
         onClose={() => {

@@ -1,6 +1,6 @@
 export const RABBIT_VRF = Object.freeze({
-  enabled: true,
-  publicRequestsLive: true,
+  enabled: false,
+  publicRequestsLive: false,
   dkgPreparationBlock: 136065,
   activationBlock: 136193,
   availabilityV2Block: 173057,

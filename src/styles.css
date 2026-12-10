@@ -1273,7 +1273,7 @@ html[lang] .protocol-v8-meta strong{
   padding: 0 !important;
   border: 0 !important;
   background:
-    url('/rabbit-navbar-logo.png')
+    url('/sicrety-logo.webp')
     left center / contain no-repeat !important;
 }
 
@@ -9252,3 +9252,12 @@ body,button,input,select,textarea{font-family:Inter,system-ui,sans-serif}
 :root{--purple:#fb025a;--magenta:#fb025a;--blue:#bd0047;--navy:#100b10;--navy-2:#20121b;--grad:linear-gradient(100deg,#fb025a,#a6003f)}
 .site-header{background:#100b10;color:#fff;border-color:#35202b}.site-header .desktop-nav>a,.site-header .nav-group>button{color:#eee}.site-header .desktop-nav>a:hover,.site-header .nav-group>button:hover{background:#351424;color:#fff}.site-header .nav-platform{background:#27121f;border-color:#5a263c}.site-header .mega-menu{color:#171019}.site-header .sicrety-brand-logo{filter:brightness(0) invert(1)}
 .wallet-button,.button.primary{background:#d9004b;border-color:#d9004b;color:white}.button.primary:hover{background:#b80040}.home-page-v13 .home-v2-hero{background:radial-gradient(ellipse at 75% 25%,#590825 0%,transparent 54%),linear-gradient(135deg,#090709,#21101b)!important;color:#fff}.home-page-v13 .home-v2-hero::before,.home-page-v13 .home-v2-hero::after{display:none!important}.home-page-v13 .home-v2-copy h1{color:#fff!important}.home-page-v13 .home-v2-copy h1 em{background:linear-gradient(90deg,#ff5891,#fb025a)!important;background-clip:text!important;-webkit-background-clip:text!important;color:transparent!important}.home-page-v13 .home-v2-copy>p{color:#e9dce4!important}.home-page-v13 .home-v2-copy .hero-eyebrow{background:#28121f;color:#fff;border-color:#79304e}.home-page-v13 .home-v2-copy .button.ghost{color:#fff}.home-page-v13 .home-v2-facts{color:#fff}.home-page-v13 .home-v2-facts strong{color:inherit}.sicrety-compatibility{display:flex;align-items:center;gap:18px;width:fit-content;max-width:100%;margin:24px auto 0;padding:14px 24px;text-align:left;border:1px solid #ad2858;border-radius:18px;background:linear-gradient(125deg,#25101d,#450e29);box-shadow:0 0 28px #fb025a22;color:#fb025a}.sicrety-compatibility div{display:grid;gap:4px}.sicrety-compatibility small,.sicrety-compatibility strong{color:#fff}.sicrety-compatibility strong{font-family:Montserrat,Inter,sans-serif;font-size:21px}.sicrety-compatibility span{font-size:11px;color:#e8c3d3}.home-page-v13 .reward-meter .producer{width:100%;flex:1;background:#d9004b}
+
+/* SICRETY V007: local design preview, original component geometry retained. */
+.sicrety-preview-notice{background:#28121f;color:#f8c4d6;padding:9px 16px;text-align:center;font:600 11px Inter,system-ui,sans-serif;letter-spacing:.06em;border-bottom:1px solid #593047}
+.site-header .sicrety-brand-logo{filter:none;background:#fff;border-radius:8px;padding:5px;width:145px;height:49px}
+.home-page-v13 .home-v2-hero-grid{transform:none!important;grid-template-columns:1fr!important;max-width:1280px}
+.home-page-v13 .home-v2-copy{max-width:850px;margin:auto;text-align:center}
+.home-page-v13 .home-v2-copy .hero-ctas,.home-page-v13 .home-v2-copy .home-v2-manifesto{justify-content:center}
+.home-page-v13 .home-v2-copy h1{margin-inline:auto}
+.home-page-v13 .home-v2-copy>p{margin-inline:auto}

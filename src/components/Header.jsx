@@ -9,17 +9,17 @@ const groups = [
     label: 'Network',
     intro: 'Connect to Rabbit and verify what is public.',
     links: [
-      ['Rabbit Testnet', 'First public network · Chain ID 9280', '/testnet'],
-      ['Rabbit Mainnet', 'Production network after validation', '/mainnet'],
+      ['SICRETY Testnet', 'First public network · Chain ID pending', '/testnet'],
+      ['SICRETY Mainnet', 'Production network after validation', '/mainnet'],
       ['Network Status', 'Live RPC, WebSocket, explorer and planned services', '/status'],
       ['RAB / tRAB', 'Mainnet and Testnet native assets', '/rab'],
     ],
   },
   {
     label: 'Technology',
-    intro: 'The protocol behind Rabbit block production.',
+    intro: 'The protocol behind SICRETY block production.',
     links: [
-      ['LCQ Consensus', 'Work, eligibility and producer coordination', '/lcq'],
+      ['EROS Consensus', 'Work, eligibility and producer coordination', '/lcq'],
       ['Mining', 'Permissionless participation path', '/mining'],
       ['Run a Node', 'P2P and independent infrastructure', '/nodes'],
       ['Security', 'Official domains, wallets and releases', '/security'],
@@ -27,13 +27,13 @@ const groups = [
   },
   {
     label: 'Build',
-    intro: 'EVM tooling with Rabbit network parameters.',
+    intro: 'EVM tooling for the SICRETY ecosystem.',
     links: [
       ['Developers', 'EVM, JSON-RPC and integration paths', '/developers'],
-      ['Rabbit VRF', 'Verifiable randomness and Testnet playground', '/vrf'],
+      ['SICRETY VRF', 'Verifiable randomness and Testnet playground', '/vrf'],
       ['Documentation', 'Protocol and network reference', '/docs'],
       ['Releases', 'Official binaries and verification', '/releases'],
-      ['GitHub', 'Open-source repositories', 'https://github.com/rabbitmainnet'],
+      ['GitHub', 'Open-source repositories', 'https://github.com/Sicrety'],
     ],
   },
 ]
@@ -84,9 +84,9 @@ export default function Header({ walletState, onWalletClick, onOpenSearch }) {
         <div className="shell announcement-inner">
           <span className="notranslate" translate="no">
             <i />
-            RABBIT TESTNET · V2.4.27 PUBLIC TEST BUILD
+            SICRETY PREVIEW · OFFLINE VISUAL BUILD
           </span>
-          <Link to="/releases">Upgrade instructions <span>→</span></Link>
+          <Link to="/releases">Preview notes <span>→</span></Link>
         </div>
       </div>
 
@@ -134,10 +134,10 @@ export default function Header({ walletState, onWalletClick, onOpenSearch }) {
           </nav>
 
           <div className="header-actions">
-            <button className="search-button" onClick={onOpenSearch} aria-label="Search Rabbit Chain">
+            <button className="search-button" onClick={onOpenSearch} aria-label="Search SICRETY">
               <Search size={15} /><span>Search</span><kbd>⌘K</kbd>
             </button>
-            <a className="icon-button" href="https://github.com/rabbitmainnet" target="_blank" rel="noreferrer" aria-label="Rabbit Chain on GitHub">
+            <a className="icon-button" href="https://github.com/Sicrety" target="_blank" rel="noreferrer" aria-label="SICRETY on GitHub">
               <Code2 size={17} />
             </a>
             <button className={`wallet-button ${walletState.account ? 'connected' : ''}`} onClick={onWalletClick}>
@@ -157,12 +157,12 @@ export default function Header({ walletState, onWalletClick, onOpenSearch }) {
         <>
           <button className="mobile-nav-backdrop" aria-label="Close navigation" onClick={() => setMobile(false)} />
           <nav className="mobile-nav" aria-label="Mobile navigation">
-            <div className="mobile-nav-head"><Brand compact /><div><b>Rabbit Chain</b><span>Official network portal</span></div></div>
-            <Link className="mobile-platform" to="/platform">Rabbit Platform <span>→</span></Link>
+            <div className="mobile-nav-head"><Brand compact /><div><b>SICRETY</b><span>Official network portal</span></div></div>
+            <Link className="mobile-platform" to="/platform">SICRETY Platform <span>→</span></Link>
             <span className="mobile-nav-label">NETWORK</span>
-            <Link to="/testnet">Rabbit Testnet</Link><Link to="/mainnet">Rabbit Mainnet</Link><Link to="/status">Network Status</Link><Link to="/rab">RAB</Link>
+            <Link to="/testnet">SICRETY Testnet</Link><Link to="/mainnet">SICRETY Mainnet</Link><Link to="/status">Network Status</Link><Link to="/rab">RAB</Link>
             <span className="mobile-nav-label">TECHNOLOGY</span>
-            <Link to="/lcq">LCQ Consensus</Link><Link to="/mining">Mining</Link><Link to="/nodes">Run a Node</Link><Link to="/security">Security</Link>
+            <Link to="/lcq">EROS Consensus</Link><Link to="/mining">Mining</Link><Link to="/nodes">Run a Node</Link><Link to="/security">Security</Link>
             <span className="mobile-nav-label">BUILD</span>
             <Link to="/developers">Developers</Link><Link to="/docs">Documentation</Link><Link to="/releases">Releases</Link><Link to="/community">Community</Link><Link to="/whitepaper">Whitepaper</Link>
             <button className="mobile-wallet" onClick={() => { setMobile(false); onWalletClick() }}>

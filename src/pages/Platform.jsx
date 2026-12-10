@@ -20,26 +20,26 @@ import RabbitAnimalDrawPanel from '../components/RabbitAnimalDrawPanel'
 
 const tools = {
   'animal-draw-pool': { icon: Coins, label: 'ANIMAL DRAW POOL', title: 'Animal Draw Liquidity', intro: 'Track capital, profits, losses and available liquidity withdrawals in the V5 testnet laboratory.' },
-  'animal-draw': { icon: ShieldCheck, label: 'ANIMAL DRAW', title: 'Rabbit Animal Draw', intro: '24 hourly UTC testnet contests backed by Rabbit VRF. Preview only while payout and keeper checks are completed.' },
+  'animal-draw': { icon: ShieldCheck, label: 'ANIMAL DRAW', title: 'Animal Draw · planned', intro: 'Planned drawing interface. Network and rules pending.' },
   fx: {
     icon: Coins,
     label: 'GLOBAL FX',
-    title: 'Rabbit Global FX',
-    intro: 'Explore fxUSD, four verified smart contracts and the future of synthetic world currencies. Experimental Rabbit Testnet beta.',
+    title: 'Global Markets · FX',
+    intro: 'Explore the planned synthetic currency interface. Contracts pending.',
   },
-  swap: { icon: Repeat2, label: 'SWAP', title: 'Rabbit Swap', intro: 'Trade Rabbit Testnet assets through the verified RabbitSwap Router and live liquidity pools.' },
-  liquidity: { icon: Waves, label: 'LIQUIDITY', title: 'Liquidity', intro: 'Create and manage RabbitSwap liquidity positions. Permissionless pairs are supported by the Testnet contracts.' },
+  swap: { icon: Repeat2, label: 'SWAP', title: 'SICRETY Swap', intro: 'Explore the swap interface. Routing and liquidity will activate after deployment.' },
+  liquidity: { icon: Waves, label: 'LIQUIDITY', title: 'Liquidity', intro: 'Explore liquidity management. Pool contracts are pending.' },
   launchpool: { icon: Flame, label: 'LAUNCHPOOL', title: 'Launchpool', intro: 'Discover official launch campaigns and participation windows in one place.' },
-  factory: { icon: Factory, label: 'TOKEN FACTORY', title: 'Token Factory', intro: 'Create fixed-supply Rabbit Testnet ERC-20 tokens with transparent rules and TWAP-priced fees.' },
-  vrf: { icon: ShieldCheck, label: 'RABBIT VRF', title: 'Rabbit VRF', intro: 'Verifiable randomness native to Rabbit Chain, with protocol status and requests exposed through one simple interface.' },
+  factory: { icon: Factory, label: 'TOKEN FACTORY', title: 'Token Factory', intro: 'Prepare ERC-20 token creation. Factory deployment and fees are pending.' },
+  vrf: { icon: ShieldCheck, label: 'NATIVE VRF', title: 'Native VRF', intro: 'Native verifiable randomness; public requests pending launch.' },
   bridge: { icon: Layers3, label: 'BRIDGE', title: 'Bridge', intro: 'Move supported assets through official routes when bridge infrastructure is available.' },
-  staking: { icon: Coins, label: 'STAKING', title: 'Staking', intro: 'Stake supported Rabbit assets through the official non-custodial application interface when staking contracts are released.' },
-  p2p: { icon: Network, label: 'P2P', title: 'P2P', intro: 'Direct peer-to-peer interaction through the Rabbit application layer when the public service is released.' },
+  staking: { icon: Coins, label: 'STAKING', title: 'Staking', intro: 'Stake supported assets through the official non-custodial application interface when staking contracts are released.' },
+  p2p: { icon: Network, label: 'P2P', title: 'P2P', intro: 'Direct peer-to-peer interaction through the SICRETY application layer when the public service is released.' },
   faucet: {
     icon: Droplets,
     label: 'FAUCET',
     title: 'Faucet',
-    intro: 'Participant faucet for miners, builders and testers. Mine tRAB first, then use test assets to keep testing Rabbit Testnet.'
+    intro: 'Test assets for miners, builders and testers when the public faucet is available.'
   },
 }
 
@@ -48,6 +48,10 @@ const testnetToolOrder = ['swap', 'liquidity', 'factory', 'fx', 'launchpool', 'v
 
 
 function ToolPanel({ tool, walletState, walletProvider, onConnect, onSwitchNetwork, networkKey, toast }) {
+  if (['animal-draw','animal-draw-pool','fx','launchpool','faucet','vrf'].includes(tool)) {
+    const entry = tools[tool]; const Icon = entry.icon
+    return <div className="product-panel"><div className="product-panel-title"><div><Icon size={20}/><span>{entry.label}</span></div><b>PRE-LAUNCH</b></div><div className="product-empty"><Icon size={34}/><h3>{entry.title}</h3><p>{entry.intro}</p><p>Public data and contract interactions are unavailable until SICRETY configuration is verified.</p>{tool==='vrf' && <Link className="button primary" to="/vrf">Native VRF overview</Link>}</div></div>
+  }
   if (tool === 'animal-draw-pool') return <RabbitAnimalDrawInvestorPanel walletState={walletState} walletProvider={walletProvider} onConnect={onConnect} networkKey={networkKey} />
   if (tool === 'animal-draw') return <RabbitAnimalDrawPanel walletState={walletState} walletProvider={walletProvider} onConnect={onConnect} onSwitchNetwork={onSwitchNetwork} networkKey={networkKey} />
   const entry = tools[tool]
@@ -138,7 +142,7 @@ function ToolPanel({ tool, walletState, walletProvider, onConnect, onSwitchNetwo
       <div className="product-panel">
         <div className="product-panel-title"><div><Icon size={20} /><span>{entry.label}</span></div><b>{statusText}</b></div>
         <div className="factory-form">
-          <label><span>TOKEN NAME</span><input disabled placeholder="My Rabbit Token" /></label>
+          <label><span>TOKEN NAME</span><input disabled placeholder="My Token" /></label>
           <label><span>SYMBOL</span><input disabled placeholder="MRT" /></label>
           <div><label><span>DECIMALS</span><input disabled placeholder="18" /></label><label><span>SUPPLY</span><input disabled placeholder="1,000,000" /></label></div>
           <button className="product-action" onClick={onConnect}>{walletState?.account ? 'Factory activates with contracts' : 'Connect wallet to prepare'}</button>
@@ -190,7 +194,7 @@ function ToolPanel({ tool, walletState, walletProvider, onConnect, onSwitchNetwo
 
         <div className="staking-product-intro">
           <span>NON-CUSTODIAL STAKING</span>
-          <h3>Stake RAB through Rabbit Platform.</h3>
+          <h3>Stake supported assets when available.</h3>
           <p>
             Staking will activate only after the official contracts,
             reward parameters and public release checks are completed.
@@ -200,8 +204,8 @@ function ToolPanel({ tool, walletState, walletProvider, onConnect, onSwitchNetwo
         <div className="staking-product-grid">
           <div>
             <span>ASSET</span>
-            <strong>RAB</strong>
-            <small>Rabbit native asset</small>
+            <strong>Native asset</strong>
+            <small>Native asset · symbol pending</small>
           </div>
 
           <div>
@@ -259,14 +263,14 @@ function ToolPanel({ tool, walletState, walletProvider, onConnect, onSwitchNetwo
 
         <div className="launchpool-card">
           <span>VERIFIABLE RANDOMNESS · NATIVE TO RABBIT CHAIN</span>
-          <h3>Rabbit VRF</h3>
+          <h3>Native VRF</h3>
           <p>
             Randomness secured by Rabbit Chain consensus. No trusted oracle operator.
             No centralized randomness API.
           </p>
 
           <div>
-            <small>{networkKey === 'testnet' ? 'TESTNET VRF' : 'RABBIT VRF'}</small>
+            <small>{networkKey === 'testnet' ? 'TESTNET VRF' : 'NATIVE VRF'}</small>
             <strong>{RABBIT_VRF.status}</strong>
           </div>
         </div>
@@ -287,7 +291,7 @@ function ToolPanel({ tool, walletState, walletProvider, onConnect, onSwitchNetwo
         <div style={{ marginTop: '26px' }}>
           <small>USE CASES</small>
           <h3 style={{ margin: '6px 0 8px' }}>
-            What can you build with Rabbit VRF?
+            What can you build with Native VRF?
           </h3>
           <p style={{ marginBottom: '16px' }}>
             Verifiable randomness for casinos, games, NFTs, rewards, draws,
@@ -428,7 +432,7 @@ function ToolPanel({ tool, walletState, walletProvider, onConnect, onSwitchNetwo
         </div>
 
         <div style={{ marginTop: '28px' }}>
-          <small>WHY RABBIT VRF</small>
+          <small>WHY NATIVE VRF</small>
           <h3 style={{ margin: '6px 0 12px' }}>
             Randomness native to Rabbit Chain.
           </h3>
@@ -447,7 +451,7 @@ function ToolPanel({ tool, walletState, walletProvider, onConnect, onSwitchNetwo
           </h3>
 
           <p>
-            Developers can test the Rabbit VRF coordinator at
+            Developers can test the Native VRF coordinator at
             0xdFc21aeA108e3F527E5f236ebf354dc8262719da. Use the playground to
             quote fees, submit experimental requests and inspect canonical fulfillment.
           </p>
@@ -463,7 +467,7 @@ function ToolPanel({ tool, walletState, walletProvider, onConnect, onSwitchNetwo
         </button>
 
         <p className="product-disclaimer">
-          Rabbit VRF protocol rules activated at block 136193 after DKG preparation at 136065.
+          Native VRF protocol rules activated at block 136193 after DKG preparation at 136065.
           V2.4.27 retains authenticated VRF relay, DKG artifact replay and verified finalization gossip. VRF economics and WorkSeat admission remain active from Testnet block 320,000; WorkSeat liveness V2 remains active from block 323,800. No new fork is introduced. Any user or contract can request randomness without mining. Testnet requests can remain pending;
           use randomness only after canonical completion has been verified.
         </p>
@@ -486,7 +490,7 @@ function ToolPanel({ tool, walletState, walletProvider, onConnect, onSwitchNetwo
   return (
     <div className="product-panel">
       <div className="product-panel-title"><div><Icon size={20} /><span>{entry.label}</span></div><b>{statusText}</b></div>
-      <div className="product-empty"><h3>Module not available yet.</h3><p>This Rabbit Platform module will activate only after its public release gate is complete.</p></div>
+      <div className="product-empty"><h3>Module not available yet.</h3><p>This SICRETY Platform module will activate only after its public release gate is complete.</p></div>
     </div>
   )
 }
@@ -568,7 +572,7 @@ export default function Platform({ walletState, walletProvider, onConnect, onAdd
                 <button className="button secondary" onClick={onConnect}><Wallet size={15} />{walletState?.account ? 'Manage wallet' : 'Connect wallet'}</button>
               </div>
             )}
-            <div className={`platform-product-grid${platformNetwork === 'testnet' ? ' platform-product-grid-testnet' : ''}`}><ToolPanel tool={activeTool} walletState={walletState} walletProvider={walletProvider} onConnect={onConnect} onSwitchNetwork={onAddNetwork} networkKey={platformNetwork} toast={toast} />{platformNetwork !== 'testnet' && <aside className="product-context"><span>RABBIT PLATFORM</span><h3>Product interface first. Services only when verified.</h3><p>These screens are the official application surface, but they stay explicit about availability. No module or contract is presented as live before its release gate is complete.</p><div><ShieldCheck size={17} /><span><b>No seed phrase</b><small>Wallet connection uses the public account only.</small></span></div><div><Network size={17} /><span><b>{networkName}</b><small>Chain ID {networkChainId} · {platformConfig.status}</small></span></div><button
+            <div className={`platform-product-grid${platformNetwork === 'testnet' ? ' platform-product-grid-testnet' : ''}`}><ToolPanel tool={activeTool} walletState={walletState} walletProvider={walletProvider} onConnect={onConnect} onSwitchNetwork={onAddNetwork} networkKey={platformNetwork} toast={toast} />{platformNetwork !== 'testnet' && <aside className="product-context"><span>SICRETY PLATFORM</span><h3>Product interface first. Services only when verified.</h3><p>These screens are the official application surface, but they stay explicit about availability. No module or contract is presented as live before its release gate is complete.</p><div><ShieldCheck size={17} /><span><b>No seed phrase</b><small>Wallet connection uses the public account only.</small></span></div><div><Network size={17} /><span><b>{networkName}</b><small>Chain ID {networkChainId} · {platformConfig.status}</small></span></div><button
       className="button primary"
       disabled={!selectedNetwork?.walletEnabled}
       onClick={() => selectedNetwork?.walletEnabled && onAddNetwork?.(selectedNetwork)}
@@ -586,17 +590,17 @@ export default function Platform({ walletState, walletProvider, onConnect, onAdd
       <section className="platform-v2-hero">
         <div className="shell platform-v2-hero-grid">
           <div className="platform-v2-copy">
-            <span className="hero-eyebrow"><i /> RABBIT PLATFORM · OFFICIAL APPLICATION LAYER</span>
+            <span className="hero-eyebrow"><i /> SICRETY PLATFORM · OFFICIAL APPLICATION LAYER</span>
 
             <h1>
-              Everything Rabbit.
+              Everything SICRETY.
               <em> One workspace.</em>
             </h1>
 
             <p>
               {platformNetwork === 'testnet'
-                ? 'Swap assets, manage liquidity, create tokens and access Rabbit network tools from one official Testnet workspace.'
-                : 'Access Rabbit application modules from one official workspace, with every service showing its real network availability.'}
+                ? 'Swap assets, manage liquidity, create tokens and access SICRETY network tools from one official Testnet workspace.'
+                : 'Access SICRETY application modules from one official workspace, with every service showing its real network availability.'}
             </p>
 
             <div className="hero-ctas">
@@ -636,7 +640,7 @@ export default function Platform({ walletState, walletProvider, onConnect, onAdd
           </div>
 
           <div className="platform-v2-window">
-            <div className="platform-v2-window-head"><div><img src="/rabbit-mark.png" alt="" /><span><b>RABBIT PLATFORM</b><small>{networkName.toUpperCase()} WORKSPACE · CHAIN ID {networkChainId}</small></span></div><b>{platformConfig.status}</b></div>
+            <div className="platform-v2-window-head"><div><img src="/sicrety-mark.webp" alt="" /><span><b>SICRETY PLATFORM</b><small>{networkName.toUpperCase()} WORKSPACE · CHAIN ID {networkChainId}</small></span></div><b>{platformConfig.status}</b></div>
             <div className="platform-v2-wallet"><div><span>CONNECTED WALLET</span><strong>{walletState?.account ? `${walletState.account.slice(0, 8)}…${walletState.account.slice(-6)}` : 'Not connected'}</strong></div><button onClick={onConnect}>{walletState?.account ? 'Manage' : 'Connect'}</button></div>
             <div className="platform-v2-module-list">{visibleTools.map((key, index) => { const Icon = tools[key].icon; return <Link to={`/platform/${key}`} key={key}><span>0{index + 1}</span><Icon size={18} /><div><b>{tools[key].title}</b><small>{tools[key].intro}</small></div><em>{key === 'fx' ? 'EXPERIMENTAL' : platformModuleStatus(platformNetwork, key)}</em><ArrowUpRight size={15} /></Link> })}</div>
           </div>
@@ -644,7 +648,7 @@ export default function Platform({ walletState, walletProvider, onConnect, onAdd
       </section>
 
       <section className="platform-v2-product">
-        <div className="shell platform-v2-product-head"><div><span className="section-kicker">PRODUCT SURFACE</span><h2>One product surface. Every module in one place.</h2></div><p>The Platform is a first-class part of Rabbit, while RabbitChain.org remains the source of truth for network status, releases and documentation.</p></div>
+        <div className="shell platform-v2-product-head"><div><span className="section-kicker">PRODUCT SURFACE</span><h2>One product surface. Every module in one place.</h2></div><p>The Platform is a first-class part of SICRETY, while SICRETYChain.org remains the source of truth for network status, releases and documentation.</p></div>
         <div className="shell platform-v2-grid">
           {visibleTools.map((key, index) => { const Icon = tools[key].icon; return <Link to={`/platform/${key}`} key={key}><span>0{index + 1}</span><div><Icon size={21} /><em>{platformModuleStatus(platformNetwork, key)}</em></div><h3>{tools[key].title}</h3><p>{tools[key].intro}</p><b>Open module <ArrowRight size={14} /></b></Link> })}
         </div>
@@ -652,14 +656,14 @@ export default function Platform({ walletState, walletProvider, onConnect, onAdd
 
       <section className="platform-v2-stack">
         <div className="shell platform-v2-stack-grid">
-          <div><span className="section-kicker">THE RABBIT STACK</span><h2>Applications above. Protocol below.</h2><p>Rabbit Platform uses the same wallet, RPC, EVM, LCQ and P2P surfaces documented across RabbitChain.org.</p><Link className="inline-link light-link" to="/lcq">Understand LCQ <ArrowRight size={14} /></Link></div>
-          <div className="platform-v2-stack-rail"><div><small>05</small><span>APPLICATIONS</span><strong>{platformNetwork === 'testnet' ? 'Swap · Liquidity · Factory · Rabbit VRF · Launchpool' : 'Swap · Liquidity · Staking · Bridge · P2P · Launchpool · Factory'}</strong></div><i /><div><small>04</small><span>WALLET & RPC</span><strong>EVM wallet · WalletConnect · JSON-RPC</strong></div><i /><div><small>03</small><span>EXECUTION</span><strong>EVM · transactions · smart contracts</strong></div><i /><div className="accent"><small>02</small><span>CONSENSUS</span><strong>LCQ · producer · committee</strong></div><i /><div><small>01</small><span>NETWORK</span><strong>P2P · nodes · mining</strong></div></div>
+          <div><span className="section-kicker">THE SICRETY STACK</span><h2>Applications above. Protocol below.</h2><p>SICRETY Platform uses the same wallet, RPC, EVM, EROS and P2P interfaces. Public network configuration is pending.</p><Link className="inline-link light-link" to="/lcq">Understand LCQ <ArrowRight size={14} /></Link></div>
+          <div className="platform-v2-stack-rail"><div><small>05</small><span>APPLICATIONS</span><strong>{platformNetwork === 'testnet' ? 'Swap · Liquidity · Factory · Native VRF · Launchpool' : 'Swap · Liquidity · Staking · Bridge · P2P · Launchpool · Factory'}</strong></div><i /><div><small>04</small><span>WALLET & RPC</span><strong>EVM wallet · WalletConnect · JSON-RPC</strong></div><i /><div><small>03</small><span>EXECUTION</span><strong>EVM · transactions · smart contracts</strong></div><i /><div className="accent"><small>02</small><span>CONSENSUS</span><strong>LCQ · producer · committee</strong></div><i /><div><small>01</small><span>NETWORK</span><strong>P2P · nodes · mining</strong></div></div>
         </div>
       </section>
 
       <section className="platform-v2-actions">
         <div className="shell">
-          <Link to="/developers"><Rocket size={21} /><span><small>BUILD</small><b>Integrate with Rabbit</b><em>EVM, JSON-RPC and network parameters.</em></span><ArrowRight size={17} /></Link>
+          <Link to="/developers"><Rocket size={21} /><span><small>BUILD</small><b>Integrate with SICRETY</b><em>EVM, JSON-RPC and network parameters.</em></span><ArrowRight size={17} /></Link>
           <Link to="/status"><ShieldCheck size={21} /><span><small>VERIFY</small><b>Know what is live</b><em>Every service keeps an explicit readiness state.</em></span><ArrowRight size={17} /></Link>
           <button onClick={onConnect}><Wallet size={21} /><span><small>CONNECT</small><b>Wallet-first access</b><em>Injected wallets and WalletConnect.</em></span><ArrowRight size={17} /></button>
         </div>

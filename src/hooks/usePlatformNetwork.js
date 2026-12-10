@@ -4,8 +4,8 @@ import {
   PLATFORM_NETWORKS,
 } from '../config/platform'
 
-const STORAGE_KEY = 'rabbit-platform-network'
-const EVENT_NAME = 'rabbit-platform-network-change'
+const STORAGE_KEY = 'sicrety-platform-network'
+const EVENT_NAME = 'sicrety-platform-network-change'
 
 function validNetwork(value) {
   return Boolean(PLATFORM_NETWORKS[value])
