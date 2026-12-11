@@ -196,3 +196,8 @@
 .sicrety-wallet-preview h2{font-family:Montserrat,sans-serif;margin:18px 0 6px;font-size:24px;color:#251724}.sicrety-wallet-preview p{color:#725b66;font-size:13px;line-height:1.6}
 .sicrety-wallet-method{display:flex;gap:12px;align-items:center;border:1px solid #f1dce5;border-radius:14px;padding:14px;margin:10px 0;color:#b60043}.sicrety-wallet-method div{flex:1;min-width:0}.sicrety-wallet-method strong,.sicrety-wallet-method small{display:block;color:#251724}.sicrety-wallet-method small{font-size:11px;color:#725b66}.sicrety-wallet-method span{font-size:11px;color:#8e3154;background:#fff0f6;padding:5px 8px;border-radius:8px}
 .sicrety-wallet-warning{display:flex;gap:10px;background:#fff0f6;padding:12px;border-radius:12px}.sicrety-wallet-warning svg{flex-shrink:0;color:#b60043}.sicrety-wallet-close{width:100%;padding:12px;background:#c80049;color:white;border:0;border-radius:12px;font-weight:700;cursor:pointer}
+
+/* V018: mobile network access and keyboard navigation */
+.sicrety-pink .pink-mobile-network{display:none}
+.sicrety-pink :is(button,a,select,input):focus-visible{outline:2px solid #c90049;outline-offset:3px}
+@media(max-width:480px){.sicrety-pink .pink-mobile-network{display:grid;gap:6px;padding:0 12px 12px;font-size:12px;color:#55454f}.sicrety-pink .pink-mobile-network select{width:100%;padding:8px;background:#fff;color:#251724}.sicrety-pink .pink-main{min-width:0}}

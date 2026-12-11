@@ -25,6 +25,7 @@ const routes = [
   '/platform/factory',
   '/platform/faucet',
   '/platform/fx',
+  '/platform/global-markets',
   '/platform/launchpool',
   '/platform/liquidity',
   '/platform/p2p',

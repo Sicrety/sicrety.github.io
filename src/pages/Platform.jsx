@@ -5,28 +5,23 @@ import {
   Repeat2, Rocket, ShieldCheck, Wallet, Waves,
 } from 'lucide-react'
 import { NETWORKS } from '../config/networks'
-import { RABBIT_VRF } from '../config/vrf'
 import { PLATFORM_NETWORKS, platformModuleStatus } from '../config/platform'
 import { usePlatformNetwork } from '../hooks/usePlatformNetwork'
 import PlatformNetworkSwitch from '../components/PlatformNetworkSwitch'
-import RabbitAnimalDrawInvestorPanel from '../components/RabbitAnimalDrawInvestorPanel'
 import RabbitSwapPanel from '../components/RabbitSwapPanel'
-import RabbitFaucetPanel from '../components/RabbitFaucetPanel'
 import RabbitLiquidityPanel from '../components/RabbitLiquidityPanel'
 import RabbitTokenFactoryPanel from '../components/RabbitTokenFactoryPanel'
-import RabbitLaunchpoolPanel from '../components/RabbitLaunchpoolPanel'
-import RabbitFXPanel from '../components/RabbitFXPanel'
 import { SicretyVrfPreview, SicretyFaucetPreview } from '../components/SicretyServicePreview'
 import { SicretyLaunchPreview, SicretyFXPreview } from '../components/SicretyMarketPreview'
-import RabbitAnimalDrawPanel from '../components/RabbitAnimalDrawPanel'
 
 const tools = {
   'animal-draw-pool': { icon: Coins, label: 'ANIMAL DRAW POOL', title: 'Animal Draw Liquidity', intro: 'Track capital, profits, losses and available liquidity withdrawals after the service is configured.' },
   'animal-draw': { icon: ShieldCheck, label: 'ANIMAL DRAW', title: 'Animal Draw · planned', intro: 'Planned drawing interface. Network and rules pending.' },
+  'global-markets': { icon: Coins, label: 'GLOBAL MARKETS', title: 'Global Markets', intro: 'Explore reference markets and world currencies. No live prices.' },
   fx: {
     icon: Coins,
     label: 'GLOBAL FX',
-    title: 'Global Markets · FX',
+    title: 'FX',
     intro: 'Explore the planned synthetic currency interface. Contracts pending.',
   },
   swap: { icon: Repeat2, label: 'SWAP', title: 'SICRETY Swap', intro: 'Explore the swap interface. Routing and liquidity will activate after deployment.' },
@@ -45,36 +40,23 @@ const tools = {
   },
 }
 
-const toolOrder = ['animal-draw-pool', 'swap', 'liquidity', 'staking', 'bridge', 'p2p', 'vrf', 'factory', 'launchpool', 'faucet']
-const testnetToolOrder = ['swap', 'liquidity', 'factory', 'fx', 'launchpool', 'vrf', 'animal-draw', 'animal-draw-pool', 'faucet']
+const toolOrder = ['animal-draw-pool', 'swap', 'liquidity', 'staking', 'bridge', 'p2p', 'vrf', 'factory', 'global-markets', 'fx', 'launchpool', 'faucet']
+const testnetToolOrder = ['swap', 'liquidity', 'factory', 'global-markets', 'fx', 'launchpool', 'vrf', 'animal-draw', 'animal-draw-pool', 'faucet']
 
 
 function ToolPanel({ tool, walletState, walletProvider, onConnect, onSwitchNetwork, networkKey, toast }) {
   if (tool === 'launchpool') return <SicretyLaunchPreview key={networkKey} networkKey={networkKey} />
-  if (tool === 'fx') return <SicretyFXPreview key={networkKey} networkKey={networkKey} />
+  if (tool === 'fx' || tool === 'global-markets') return <SicretyFXPreview key={`${networkKey}-${tool}`} networkKey={networkKey} initialTab={tool === 'fx' ? 'fx' : 'other'} />
   if (tool === 'vrf') return <SicretyVrfPreview key={networkKey} networkKey={networkKey} />
   if (tool === 'faucet') return <SicretyFaucetPreview key={networkKey} networkKey={networkKey} />
   if (['animal-draw','animal-draw-pool'].includes(tool)) {
     const entry = tools[tool]; const Icon = entry.icon
-    return <div className="product-panel"><div className="product-panel-title"><div><Icon size={20}/><span>{entry.label}</span></div><b>PRE-LAUNCH</b></div><div className="product-empty"><Icon size={34}/><h3>{entry.title}</h3><p>{entry.intro}</p><p>Public data and contract interactions are unavailable until SICRETY configuration is verified.</p>{tool==='vrf' && <Link className="button primary" to="/vrf">Native VRF overview</Link>}</div></div>
+    return <div className="product-panel"><div className="product-panel-title"><div><Icon size={20}/><span>{entry.label}</span></div><b>PRE-LAUNCH</b></div><div className="product-empty"><Icon size={34}/><h3>{entry.title}</h3><p>{entry.intro}</p><p>Public data and contract interactions are unavailable until SICRETY configuration is verified.</p></div></div>
   }
-  if (tool === 'animal-draw-pool') return <RabbitAnimalDrawInvestorPanel walletState={walletState} walletProvider={walletProvider} onConnect={onConnect} networkKey={networkKey} />
-  if (tool === 'animal-draw') return <RabbitAnimalDrawPanel walletState={walletState} walletProvider={walletProvider} onConnect={onConnect} onSwitchNetwork={onSwitchNetwork} networkKey={networkKey} />
   const entry = tools[tool]
   const Icon = entry.icon
   const network = PLATFORM_NETWORKS[networkKey] || PLATFORM_NETWORKS.testnet
   const statusText = platformModuleStatus(networkKey, tool)
-
-  if (tool === 'fx') {
-    return (
-      <RabbitFXPanel
-        walletState={walletState}
-        onConnect={onConnect}
-        onSwitchNetwork={() => onSwitchNetwork?.(NETWORKS.testnet)}
-        networkKey={networkKey}
-      />
-    )
-  }
 
   if (tool === 'swap') {
     return (
@@ -109,25 +91,6 @@ function ToolPanel({ tool, walletState, walletProvider, onConnect, onSwitchNetwo
       <div className="product-panel">
         <div className="product-panel-title"><div><Icon size={20} /><span>{entry.label}</span></div><b>{statusText}</b></div>
         <div className="product-empty"><Waves size={34} /><h3>No public pools yet.</h3><p>Official {network.name} markets will appear here after contracts and liquidity are activated for this network.</p><button onClick={onConnect}>{walletState?.account ? 'Wallet connected' : 'Connect wallet'}</button></div>
-      </div>
-    )
-  }
-
-  if (tool === 'launchpool' && networkKey === 'testnet') {
-    return <RabbitLaunchpoolPanel
-      walletState={walletState}
-      walletProvider={walletProvider}
-      onConnect={onConnect}
-      onSwitchNetwork={onSwitchNetwork}
-      toast={toast}
-    />
-  }
-
-  if (tool === 'launchpool') {
-    return (
-      <div className="product-panel">
-        <div className="product-panel-title"><div><Icon size={20} /><span>{entry.label}</span></div><b>{statusText}</b></div>
-        <div className="product-empty compact"><h3>Launchpool is not available on this network.</h3></div>
       </div>
     )
   }
@@ -240,260 +203,6 @@ function ToolPanel({ tool, walletState, walletProvider, onConnect, onSwitchNetwo
     )
   }
 
-
-  if (tool === 'vrf') {
-    const connected = Boolean(walletState?.account)
-    const walletNetwork = NETWORKS[networkKey]
-    const correctNetwork = connected && walletState?.chainId === Number(walletNetwork?.chainId)
-
-    let actionLabel = 'Request Randomness · Activates at 136193'
-    let actionDisabled = true
-    let actionHandler
-
-    if (!connected) {
-      actionLabel = 'Connect wallet'
-      actionDisabled = false
-      actionHandler = onConnect
-    } else if (!correctNetwork && walletNetwork?.walletEnabled) {
-      actionLabel = `Add / switch ${walletNetwork.shortName}`
-      actionDisabled = false
-      actionHandler = () => onSwitchNetwork?.(walletNetwork)
-    }
-
-    const coordinator = `${RABBIT_VRF.coordinator.slice(0, 10)}…${RABBIT_VRF.coordinator.slice(-8)}`
-
-    return (
-      <div className="product-panel">
-        <div className="product-panel-title">
-          <div><ShieldCheck size={20} /><span>{entry.label}</span></div>
-          <b>{statusText}</b>
-        </div>
-
-        <div className="launchpool-card">
-          <span>VERIFIABLE RANDOMNESS · NATIVE TO RABBIT CHAIN</span>
-          <h3>Native VRF</h3>
-          <p>
-            Randomness secured by Rabbit Chain consensus. No trusted oracle operator.
-            No centralized randomness API.
-          </p>
-
-          <div>
-            <small>{networkKey === 'testnet' ? 'TESTNET VRF' : 'NATIVE VRF'}</small>
-            <strong>{RABBIT_VRF.status}</strong>
-          </div>
-        </div>
-
-        <div className="factory-form">
-          <div>
-            <label>
-              <span>BASE PROTOCOL FEE</span>
-              <input disabled value="0.005 tRUSD from block 320,000 / request" readOnly />
-            </label>
-            <label>
-              <span>COORDINATOR</span>
-              <input disabled value={coordinator} readOnly />
-            </label>
-          </div>
-        </div>
-
-        <div style={{ marginTop: '26px' }}>
-          <small>USE CASES</small>
-          <h3 style={{ margin: '6px 0 8px' }}>
-            What can you build with Native VRF?
-          </h3>
-          <p style={{ marginBottom: '16px' }}>
-            Verifiable randomness for casinos, games, NFTs, rewards, draws,
-            markets and any EVM application that needs unpredictable outcomes.
-          </p>
-
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
-            gap: '12px',
-          }}>
-            <div style={{
-              border: '1px solid rgba(120,120,140,.22)',
-              borderRadius: '12px',
-              padding: '16px',
-            }}>
-              <strong>Online Casinos &amp; iGaming</strong>
-              <p>
-                Verifiable randomness for dice, roulette, card shuffles,
-                slots, jackpots, bonus rounds and game outcomes.
-              </p>
-            </div>
-
-            <div style={{
-              border: '1px solid rgba(120,120,140,.22)',
-              borderRadius: '12px',
-              padding: '16px',
-            }}>
-              <strong>Games</strong>
-              <p>
-                Critical hits, matchmaking seeds, procedural maps,
-                item drops, spawn logic and unpredictable mechanics.
-              </p>
-            </div>
-
-            <div style={{
-              border: '1px solid rgba(120,120,140,.22)',
-              borderRadius: '12px',
-              padding: '16px',
-            }}>
-              <strong>NFTs</strong>
-              <p>
-                Random traits, rarity distribution, reveal order,
-                mint selection and generative collections.
-              </p>
-            </div>
-
-            <div style={{
-              border: '1px solid rgba(120,120,140,.22)',
-              borderRadius: '12px',
-              padding: '16px',
-            }}>
-              <strong>Loot &amp; Rewards</strong>
-              <p>
-                Mystery boxes, prizes, quests, reward tiers
-                and randomized promotional drops.
-              </p>
-            </div>
-
-            <div style={{
-              border: '1px solid rgba(120,120,140,.22)',
-              borderRadius: '12px',
-              padding: '16px',
-            }}>
-              <strong>Draws &amp; Raffles</strong>
-              <p>
-                Transparent winner selection for raffles,
-                giveaways, contests and community campaigns.
-              </p>
-            </div>
-
-            <div style={{
-              border: '1px solid rgba(120,120,140,.22)',
-              borderRadius: '12px',
-              padding: '16px',
-            }}>
-              <strong>Random Selection</strong>
-              <p>
-                Fair selection of wallets, participants,
-                committees, allowlists and other on-chain actors.
-              </p>
-            </div>
-
-            <div style={{
-              border: '1px solid rgba(120,120,140,.22)',
-              borderRadius: '12px',
-              padding: '16px',
-            }}>
-              <strong>Prediction &amp; Markets</strong>
-              <p>
-                Verifiable random inputs for applications
-                requiring unpredictable settlement conditions.
-              </p>
-            </div>
-
-            <div style={{
-              border: '1px solid rgba(120,120,140,.22)',
-              borderRadius: '12px',
-              padding: '16px',
-            }}>
-              <strong>On-chain Apps</strong>
-              <p>
-                General-purpose randomness for EVM protocols,
-                smart contracts and autonomous applications.
-              </p>
-            </div>
-
-            <div style={{
-              border: '1px solid rgba(120,120,140,.22)',
-              borderRadius: '12px',
-              padding: '16px',
-            }}>
-              <strong>Custom Integration</strong>
-              <p>
-                Integrate directly from Solidity without relying
-                on a centralized randomness API.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div style={{ marginTop: '28px' }}>
-          <small>HOW IT WORKS</small>
-          <h3 style={{ margin: '6px 0 12px' }}>
-            From request to verifiable randomness.
-          </h3>
-
-          <div style={{
-            border: '1px solid rgba(120,120,140,.22)',
-            borderRadius: '12px',
-            padding: '18px',
-            textAlign: 'center',
-          }}>
-            <strong>
-              Request → Rabbit Chain Consensus → Verifiable Randomness → Smart Contract
-            </strong>
-          </div>
-        </div>
-
-        <div style={{ marginTop: '28px' }}>
-          <small>WHY NATIVE VRF</small>
-          <h3 style={{ margin: '6px 0 12px' }}>
-            Randomness native to Rabbit Chain.
-          </h3>
-
-          <p>
-            Consensus-secured · No trusted oracle operator ·
-            No centralized randomness API · Base fee 0.005 tRUSD/request from block 320,000 · Transparent protocol pricing ·
-            EVM-native integration
-          </p>
-        </div>
-
-        <div style={{ marginTop: '28px' }}>
-          <small>DEVELOPER INTEGRATION</small>
-          <h3 style={{ margin: '6px 0 8px' }}>
-            Built for Solidity and EVM applications.
-          </h3>
-
-          <p>
-            Developers can test the Native VRF coordinator at
-            0xdFc21aeA108e3F527E5f236ebf354dc8262719da. Use the playground to
-            quote fees, submit experimental requests and inspect canonical fulfillment.
-          </p>
-        </div>
-
-        <button
-          type="button"
-          className="product-action"
-          disabled={actionDisabled}
-          onClick={actionHandler}
-        >
-          {actionLabel}
-        </button>
-
-        <p className="product-disclaimer">
-          Native VRF protocol rules activated at block 136193 after DKG preparation at 136065.
-          V2.4.27 retains authenticated VRF relay, DKG artifact replay and verified finalization gossip. VRF economics and WorkSeat admission remain active from Testnet block 320,000; WorkSeat liveness V2 remains active from block 323,800. No new fork is introduced. Any user or contract can request randomness without mining. Testnet requests can remain pending;
-          use randomness only after canonical completion has been verified.
-        </p>
-      </div>
-    )
-  }
-
-  if (tool === 'faucet') {
-    return (
-      <RabbitFaucetPanel
-        walletState={walletState}
-        walletProvider={walletProvider}
-        onConnect={onConnect}
-        onSwitchNetwork={onSwitchNetwork}
-        toast={toast}
-      />
-    )
-  }
 
   return (
     <div className="product-panel">

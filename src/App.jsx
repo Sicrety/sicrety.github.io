@@ -1,13 +1,9 @@
 import SicretyNetworkInfo from './pages/SicretyNetworkInfo'
 import SicretyPinkShell from './components/SicretyPinkShell'
 import { canonicalFor, metaFor } from './config/route-meta'
-import ReleaseNotice from './components/ReleaseNotice'
-import RabbitLaunchpoolPanel from './components/RabbitLaunchpoolPanel'
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Route, Routes, useLocation, Navigate } from 'react-router-dom'
-import Header from './components/Header'
-import Footer from './components/Footer'
 import SicretyWalletPreview from './components/SicretyWalletPreview'
 import WalletDrawer from './components/WalletDrawer'
 import SearchPalette from './components/SearchPalette'
@@ -26,28 +22,9 @@ import {
 import { connectWalletConnect } from './lib/walletconnect'
 
 const Home = lazy(() => import('./pages/Home'))
-const Testnet = lazy(() => import('./pages/Testnet'))
-const Mainnet = lazy(() => import('./pages/Mainnet'))
-const Lcq = lazy(() => import('./pages/Lcq'))
-const Mining = lazy(() => import('./pages/Mining'))
-const Nodes = lazy(() => import('./pages/Nodes'))
-const Developers = lazy(() => import('./pages/Developers'))
-const Docs = lazy(() => import('./pages/Docs'))
-const Community = lazy(() => import('./pages/Community'))
 const Platform = lazy(() => import('./pages/Platform'))
-const Vrf = lazy(() => import('./pages/Vrf'))
-const ExplorerSwap = lazy(() => import('./pages/ExplorerSwap'))
-const ExplorerPlatformTools = lazy(() => import('./pages/ExplorerPlatformTools'))
-const Whitepaper = lazy(() => import('./pages/Whitepaper'))
-const Status = lazy(() => import('./pages/Status'))
-const Rab = lazy(() => import('./pages/Rab'))
 const About = lazy(() => import('./pages/About'))
-const Security = lazy(() => import('./pages/Security'))
-const Releases = lazy(() => import('./pages/Releases'))
 const NotFound = lazy(() => import('./pages/NotFound'))
-const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'))
-const TermsConditions = lazy(() => import('./pages/TermsConditions'))
-const RiskDisclosure = lazy(() => import('./pages/RiskDisclosure'))
 
 function updateMeta(pathname) {
   const [title, description] = metaFor(pathname)
