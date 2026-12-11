@@ -353,8 +353,7 @@ export default function App() {
             <Route path="/docs" element={<Page><SicretyNetworkInfo /></Page>} />
             <Route path="/community" element={<Page><SicretyNetworkInfo /></Page>} />
             <Route path="/platform" element={<Page><Platform walletState={walletState} walletProvider={provider} onConnect={openWallet} onAddNetwork={switchNetwork} toast={toast} /></Page>} />
-            <Route path="/vrf" element={<Page><SicretyNetworkInfo /></Page>} />
-            <Route path="/platform/vrf" element={<Page><SicretyNetworkInfo /></Page>} />
+            <Route path="/vrf" element={<Navigate to="/platform/vrf" replace />} />
             <Route path="/platform/:tool" element={<Page><Platform walletState={walletState} walletProvider={provider} onConnect={openWallet} onAddNetwork={switchNetwork} toast={toast} /></Page>} />
             <Route path="/embed/swap" element={<Navigate to="/platform/swap" replace />} />
             <Route path="/rab" element={<Navigate to="/native-asset" replace />} />

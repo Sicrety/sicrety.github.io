@@ -16,6 +16,7 @@ import RabbitLiquidityPanel from '../components/RabbitLiquidityPanel'
 import RabbitTokenFactoryPanel from '../components/RabbitTokenFactoryPanel'
 import RabbitLaunchpoolPanel from '../components/RabbitLaunchpoolPanel'
 import RabbitFXPanel from '../components/RabbitFXPanel'
+import { SicretyVrfPreview, SicretyFaucetPreview } from '../components/SicretyServicePreview'
 import { SicretyLaunchPreview, SicretyFXPreview } from '../components/SicretyMarketPreview'
 import RabbitAnimalDrawPanel from '../components/RabbitAnimalDrawPanel'
 
@@ -51,7 +52,9 @@ const testnetToolOrder = ['swap', 'liquidity', 'factory', 'fx', 'launchpool', 'v
 function ToolPanel({ tool, walletState, walletProvider, onConnect, onSwitchNetwork, networkKey, toast }) {
   if (tool === 'launchpool') return <SicretyLaunchPreview key={networkKey} networkKey={networkKey} />
   if (tool === 'fx') return <SicretyFXPreview key={networkKey} networkKey={networkKey} />
-  if (['animal-draw','animal-draw-pool','faucet','vrf'].includes(tool)) {
+  if (tool === 'vrf') return <SicretyVrfPreview key={networkKey} networkKey={networkKey} />
+  if (tool === 'faucet') return <SicretyFaucetPreview key={networkKey} networkKey={networkKey} />
+  if (['animal-draw','animal-draw-pool'].includes(tool)) {
     const entry = tools[tool]; const Icon = entry.icon
     return <div className="product-panel"><div className="product-panel-title"><div><Icon size={20}/><span>{entry.label}</span></div><b>PRE-LAUNCH</b></div><div className="product-empty"><Icon size={34}/><h3>{entry.title}</h3><p>{entry.intro}</p><p>Public data and contract interactions are unavailable until SICRETY configuration is verified.</p>{tool==='vrf' && <Link className="button primary" to="/vrf">Native VRF overview</Link>}</div></div>
   }
@@ -514,7 +517,6 @@ export default function Platform({ walletState, walletProvider, onConnect, onAdd
   const selectedNetwork = NETWORKS[platformNetwork]
 
   const visibleTools = (platformNetwork === 'testnet' ? testnetToolOrder : toolOrder).filter((key) => {
-    if (key === 'faucet' && !platformConfig.showFaucet) return false
     if (key === 'bridge' && platformNetwork === 'testnet') return false
     if (platformNetwork === 'testnet' && (key === 'staking' || key === 'p2p')) return false
     return true
@@ -524,7 +526,7 @@ export default function Platform({ walletState, walletProvider, onConnect, onAdd
   const networkChainId = platformConfig.chainId
 
   useEffect(() => {
-    const faucetUnavailable = tool === 'faucet' && !platformConfig.showFaucet
+    const faucetUnavailable = false
     const bridgeUnavailable = tool === 'bridge' && platformNetwork === 'testnet'
     const deferredOnTestnet = platformNetwork === 'testnet' && (tool === 'staking' || tool === 'p2p')
     if (faucetUnavailable || bridgeUnavailable || deferredOnTestnet) navigate('/platform/swap', { replace: true })
@@ -533,13 +535,13 @@ export default function Platform({ walletState, walletProvider, onConnect, onAdd
   function selectPlatformNetwork(key) {
     setPlatformNetwork(key)
 
-    const faucetUnavailable = !PLATFORM_NETWORKS[key]?.showFaucet && activeTool === 'faucet'
+    const faucetUnavailable = false
     const bridgeUnavailable = key === 'testnet' && activeTool === 'bridge'
     const deferredOnTestnet = key === 'testnet' && (activeTool === 'staking' || activeTool === 'p2p')
     if (faucetUnavailable || bridgeUnavailable || deferredOnTestnet) navigate('/platform/swap')
   }
 
-  if ((activeTool === 'faucet' && !platformConfig.showFaucet) || (activeTool === 'bridge' && platformNetwork === 'testnet') || (platformNetwork === 'testnet' && (activeTool === 'staking' || activeTool === 'p2p'))) return null
+  if ((activeTool === 'bridge' && platformNetwork === 'testnet') || (platformNetwork === 'testnet' && (activeTool === 'staking' || activeTool === 'p2p'))) return null
 
   if (activeTool) {
     const entry = tools[activeTool]
