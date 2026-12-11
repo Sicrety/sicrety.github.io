@@ -201,3 +201,17 @@
 .sicrety-pink .pink-mobile-network{display:none}
 .sicrety-pink :is(button,a,select,input):focus-visible{outline:2px solid #c90049;outline-offset:3px}
 @media(max-width:480px){.sicrety-pink .pink-mobile-network{display:grid;gap:6px;padding:0 12px 12px;font-size:12px;color:#55454f}.sicrety-pink .pink-mobile-network select{width:100%;padding:8px;background:#fff;color:#251724}.sicrety-pink .pink-main{min-width:0}}
+
+/* V019: blend the approved portrait into the page on both axes. */
+.sicrety-pink .pink-home .hero-photo{
+  -webkit-mask-image:linear-gradient(to right,transparent 0%,#000 24%,#000 82%,transparent 100%),linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.45) 7%,#000 19%,#000 88%,transparent 100%);
+  mask-image:linear-gradient(to right,transparent 0%,#000 24%,#000 82%,transparent 100%),linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.45) 7%,#000 19%,#000 88%,transparent 100%);
+  -webkit-mask-composite:source-in;mask-composite:intersect;
+}
+.sicrety-pink .pink-home .rabbit-token-logo img,.sicrety-pink .rabbit-token-logo img{object-fit:contain}
+.sicrety-pink .sm-asset-choice{display:flex;align-items:center;gap:10px}
+.sicrety-pink .sm-asset-choice img{width:28px;height:28px;object-fit:contain}
+.sicrety-pink .pink-header nav button{transition:color .15s ease}
+.sicrety-pink .pink-header nav button:hover{color:#ed0054}
+.sicrety-pink .pink-home .cards .card{transition:border-color .15s ease,box-shadow .15s ease}
+.sicrety-pink .pink-home .cards .card:hover{border-color:#f0b4cb;box-shadow:0 6px 22px #ed00540e}

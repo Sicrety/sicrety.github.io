@@ -3,8 +3,8 @@ import { NETWORKS } from './networks'
 export const PLATFORM_DEFAULT_NETWORK = 'testnet'
 
 const previewTokens = (testnet) => [
- {key:'sicrety-native',symbol:'SICRETY',name:'Native asset · preview',native:true,decimals:18,address:null,logo:'/sicrety-mark.webp',description:'Symbol pending confirmation'},
- {key:'usdx-preview',symbol:testnet?'tUSDX':'USDX',name:'USDX · planned',native:false,decimals:18,address:null,description:'Contract pending'},
+ {key:'sicrety-native',symbol:testnet?'tSICY':'SICY',name:'SICRETY native asset',native:true,decimals:18,address:null,logo:'/sicrety-mark.webp',description:'Native asset · pre-launch'},
+ {key:'usdx-preview',symbol:testnet?'tUSDX':'USDX',name:'USDX · planned',native:false,decimals:18,address:null,logo:'/usdx.webp',description:'Contract pending'},
 ]
 const TOKENS = {testnet:previewTokens(true),mainnet:previewTokens(false)}
 

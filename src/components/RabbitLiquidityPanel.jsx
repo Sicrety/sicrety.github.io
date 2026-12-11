@@ -871,7 +871,7 @@ export default function RabbitLiquidityPanel({ walletState, walletProvider, onCo
                 <strong>1 {tokenA.symbol} = {initialPricePreview.aInB} {tokenB.symbol}</strong>
                 <strong>1 {tokenB.symbol} = {initialPricePreview.bInA} {tokenA.symbol}</strong>
               </div>
-              <small>This is an illustrative ratio based on your amounts, not a live quote.{tokenA.symbol === 'tRUSD' || tokenB.symbol === 'tRUSD' ? ' tRUSD is a Testnet reference asset; this quote is not a guaranteed fiat value.' : ''}</small>
+              <small>This is an illustrative ratio based on your amounts, not a live quote.{tokenA.symbol === 'tUSDX' || tokenB.symbol === 'tUSDX' ? ' tUSDX is a Testnet reference asset; this quote is not a guaranteed fiat value.' : ''}</small>
             </div>
           )}
 

@@ -175,8 +175,8 @@ function ToolPanel({ tool, walletState, walletProvider, onConnect, onSwitchNetwo
         <div className="staking-product-grid">
           <div>
             <span>ASSET</span>
-            <strong>Native asset</strong>
-            <small>Native asset · symbol pending</small>
+            <strong>{network.tokens[0].symbol}</strong>
+            <small>SICRETY native asset</small>
           </div>
 
           <div>
@@ -187,7 +187,7 @@ function ToolPanel({ tool, walletState, walletProvider, onConnect, onSwitchNetwo
 
           <div>
             <span>STATUS</span>
-            <strong>{statusText === 'LIVE' ? 'Live' : statusText === 'COMING LATER' ? 'Coming later' : statusText === 'ACTIVATION 136193' ? 'Activation 136193' : 'Pre-launch'}</strong>
+            <strong>{statusText === 'LIVE' ? 'Live' : statusText === 'COMING LATER' ? 'Coming later' : 'Pre-launch'}</strong>
             <small>Contracts not published yet</small>
           </div>
         </div>

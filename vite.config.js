@@ -7,7 +7,7 @@ import { resolve } from 'node:path'
 const publicDir = resolve('.sicrety-public')
 rmSync(publicDir, { recursive: true, force: true })
 mkdirSync(publicDir, { recursive: true })
-for (const name of ['sicrety-logo.webp','sicrety-mark.webp','sicrety-pink-hero.webp','robots.txt','site.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png','llms.txt']) {
+for (const name of ['sicrety-logo.webp','sicrety-mark.webp','usdx.webp','sicrety-pink-hero.webp','robots.txt','site.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png','llms.txt']) {
   copyFileSync(resolve('public', name), resolve(publicDir, name))
 }
 export default defineConfig({ plugins: [react()], publicDir, server: { host: '127.0.0.1', fs: { deny: ['.env', '.env.*', '*.{crt,pem}', '**/.git/**', '**/public/**'] } } })

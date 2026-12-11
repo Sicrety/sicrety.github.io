@@ -4,7 +4,9 @@ import { SICRETY_DEPLOYMENT, deploymentFor } from '../src/config/sicrety-deploym
 test('preview contains no active network or contract', () => {
  assert.equal(SICRETY_DEPLOYMENT.mode,'preview')
  for (const key of ['testnet','mainnet']) {
-   const { contracts, ...network } = deploymentFor(key)
+   const { contracts, currency, currencyName, ...network } = deploymentFor(key)
+   assert.equal(currency, key === 'testnet' ? 'tSICY' : 'SICY')
+   assert.ok(currencyName)
    assert.ok(Object.values(network).every(x=>x===null))
    assert.ok(Object.values(contracts).every(x=>x===null))
    assert.ok(Object.isFrozen(contracts))
