@@ -258,12 +258,14 @@ export default function Platform({ walletState, walletProvider, onConnect, onAdd
       <main className="platform-product-page sicrety-product-page">
         <section className="platform-product-shell shell">
           <section className={`platform-workspace${platformNetwork === 'testnet' ? ' platform-workspace-testnet' : ''}`}>
-            {platformNetwork !== 'testnet' && (
-              <div className="platform-workspace-head">
-                <div><span>{entry.label}</span><h1>{entry.title}</h1><p>{entry.intro}</p></div>
-                <button className="button secondary" onClick={onConnect}><Wallet size={15} />{walletState?.account ? 'Manage wallet' : 'Connect wallet'}</button>
+            <header className="sicrety-module-heading">
+              <div className="sicrety-module-heading-copy">
+                <span>{entry.label}</span>
+                <h1>{entry.title}</h1>
+                <p>{entry.intro}</p>
               </div>
-            )}
+              <span className="sicrety-module-network">{platformNetwork === 'testnet' ? 'Testnet' : 'Mainnet'} · Pre-launch</span>
+            </header>
             <div className={`platform-product-grid${platformNetwork === 'testnet' ? ' platform-product-grid-testnet' : ''}`}><ToolPanel tool={activeTool} walletState={walletState} walletProvider={walletProvider} onConnect={onConnect} onSwitchNetwork={onAddNetwork} networkKey={platformNetwork} toast={toast} />{platformNetwork !== 'testnet' && <aside className="product-context"><span>SICRETY PLATFORM</span><h3>Product interface first. Services only when verified.</h3><p>These screens are the official application surface, but they stay explicit about availability. No module or contract is presented as live before its release gate is complete.</p><div><ShieldCheck size={17} /><span><b>No seed phrase</b><small>Wallet connection uses the public account only.</small></span></div><div><Network size={17} /><span><b>{networkName}</b><small>Chain ID {networkChainId} · {platformConfig.status}</small></span></div><button
       className="button primary"
       disabled={!selectedNetwork?.walletEnabled}

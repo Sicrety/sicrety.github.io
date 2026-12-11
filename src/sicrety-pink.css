@@ -225,3 +225,17 @@
 .sicrety-pink .sicrety-extra-tools{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;padding:16px 8px;font-size:12px}
 .sicrety-pink .sicrety-extra-tools a{color:#745965;text-decoration:none;padding:5px;overflow-wrap:anywhere}
 .sicrety-pink .sicrety-extra-tools a:hover,.sicrety-pink .sicrety-extra-tools a[aria-current=page]{color:#c80049;text-decoration:underline}
+
+/* V022: a shared heading for every application, independent of network. */
+.sicrety-pink .sicrety-product-page .sicrety-module-heading{box-sizing:border-box;display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;width:100%;max-width:1180px;margin:0 auto 24px;padding:0 0 22px;border-bottom:1px solid #eadde5;color:#191219}
+.sicrety-pink .sicrety-module-heading-copy{flex:1 1 260px;min-width:0}
+.sicrety-pink .sicrety-module-heading-copy>span{display:block;color:#c60047;font-size:11px;font-weight:800;letter-spacing:.12em;line-height:1.5}
+.sicrety-pink .sicrety-module-heading h1{font-family:Montserrat,Inter,sans-serif;font-size:clamp(26px,3vw,36px);font-weight:800;line-height:1.15;letter-spacing:-.035em;margin:6px 0 8px;color:#191219;overflow-wrap:anywhere}
+.sicrety-pink .sicrety-module-heading p{max-width:75ch;margin:0;color:#695963;font-size:13px;line-height:1.65}
+.sicrety-pink .sicrety-module-network{display:inline-flex;align-items:center;max-width:100%;padding:7px 12px;background:#fff0f6;border:1px solid #f3d1df;border-radius:999px;color:#b60043;font-size:11px;font-weight:700;white-space:normal}
+.sicrety-pink .sicrety-product-page .product-panel-title>b,.sicrety-pink .sicrety-product-page .rabbit-liquidity-panel .faucet-live-badge{background:#fff0f6!important;color:#c60047!important;border-color:#f3d1df!important}
+.sicrety-pink .sicrety-product-page .rabbit-liquidity-panel .rabbit-beta-strip{background:#fff5f9!important;border-color:#f1d8e3!important;color:#745965!important}
+.sicrety-pink .sicrety-product-page .rabbit-liquidity-panel :is(.rabbit-beta-strip svg,.rabbit-my-liquidity-head span,.rabbit-liquidity-manager-head>span,.liquidity-pair-selectors>span,.liquidity-token-search-target button.active){color:#c60047!important}
+.sicrety-pink .sicrety-product-page .rabbit-liquidity-panel .liquidity-token-search-target button.active{background:#fff0f6!important;border-color:#f0b4cb!important}
+.sicrety-pink .sicrety-product-page .product-context>span{color:#c60047!important}
+@media(max-width:680px){.sicrety-pink .sicrety-product-page .sicrety-module-heading{gap:10px;padding-bottom:16px;margin-bottom:16px}.sicrety-pink .sicrety-module-heading-copy{flex-basis:100%}.sicrety-pink .sicrety-module-heading p{font-size:12px}}
