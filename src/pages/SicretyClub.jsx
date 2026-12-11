@@ -29,61 +29,41 @@ const passes = [
   ['Business', 'Business membership'], ['Venue', 'Venue membership'],
   ['Studio', 'Production community membership'], ['Collector', 'Digital collection membership'],
 ]
-const features = [
-  ['01', 'Discover', 'Explore creator spaces when the club opens.'],
-  ['02', 'Own your pass', 'Membership is planned to be linked to an eligible NFT.'],
-  ['03', 'Enter the club', 'Access will require ownership verification and adult eligibility.'],
-]
-
+// V036: approved numbered editorial images; remaining slots stay reserved.
+const editorialPhotos = {
+  "01": new URL("../assets/club-editorial/01.webp", import.meta.url).href,
+  "02": new URL("../assets/club-editorial/02.webp", import.meta.url).href,
+  "03": new URL("../assets/club-editorial/03.webp", import.meta.url).href,
+  "04": new URL("../assets/club-editorial/04.webp", import.meta.url).href,
+  "05": new URL("../assets/club-editorial/05.webp", import.meta.url).href,
+  "06": new URL("../assets/club-editorial/06.webp", import.meta.url).href,
+  "07": new URL("../assets/club-editorial/07.webp", import.meta.url).href,
+  "08": new URL("../assets/club-editorial/08.webp", import.meta.url).href,
+  "09": new URL("../assets/club-editorial/09.webp", import.meta.url).href,
+  "10": new URL("../assets/club-editorial/10.webp", import.meta.url).href,
+  "11": new URL("../assets/club-editorial/11.webp", import.meta.url).href,
+  "12": new URL("../assets/club-editorial/12.webp", import.meta.url).href,
+  "13": new URL("../assets/club-editorial/13.webp", import.meta.url).href,
+}
+function PhotoSlot({ number, ratio, label }) {
+  const photo = editorialPhotos[number]
+  if (photo) return <div className="clean-photo" style={{border:0,background:"transparent",aspectRatio:"auto",overflow:"hidden"}}><img src={photo} alt="" loading={number === "01" ? "eager" : "lazy"} decoding="async" style={{display:"block",width:"100%",height:"auto",aspectRatio:"auto",objectFit:"contain"}} /></div>
+  return <div className="clean-photo" style={{aspectRatio:ratio}} role="img" aria-label={`Reserved photograph ${number}: ${label}`}><span className="clean-slot-number">PHOTO {number}</span><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m3 17 5-5 4 4 4-6 5 7"/></svg><strong>{label}</strong><small>{ratio.replace('/', ':')}</small></div>
+}
 export default function SicretyClub() {
-  const titleId = useId()
-  return <main className="sicrety-club" aria-labelledby={titleId}>
-    <section className="club-hero club-editorial-hero">
-      <div className="club-intro">
-        <span className="club-eyebrow"><span aria-hidden="true"/> SICRETY CLUB · PRE-LAUNCH</span>
-        <h1 id={titleId}>Beyond desire.<br/><em>Beyond ordinary.</em></h1>
-        <p>All identities. All expressions. One exclusive club. A private adult members’ club with creative communities, digital collectibles and exclusive experiences.</p>
-        <div className="club-actions"><a href="#club-discover" className="club-primary">Discover the Club <span aria-hidden="true">↗</span></a><a href="#club-membership" className="club-secondary">NFT membership</a></div>
-        <span className="club-note">18+ concept · Membership is not yet available</span>
-      </div>
-      <div className="club-editorial-art" aria-hidden="true"><span className="club-art-monogram">S</span><span className="club-art-caption">SICRETY / THE PRIVATE EDITION</span></div>
-    </section>
-    <section id="club-discover" className="club-membership" aria-labelledby="club-discover-title">
-      <div className="club-section-heading"><span className="club-eyebrow">THE CREATOR EDIT</span><h2 id="club-discover-title">Discover exclusive creators.</h2><p>All adult identities and orientations are welcome. Categories are optional, self-described and may overlap. No profiles are live yet.</p></div>
-      <div className="club-gallery">{categories.map(([number,title,description,key])=><article className={`club-gallery-card club-gallery-${key}`} key={key}><div className="club-gallery-art" aria-hidden="true"><span>{number}</span></div><div className="club-gallery-copy"><span>COMING SOON</span><h3>{title}</h3><p>{description}</p></div></article>)}</div>
-    </section>
-    <section className="club-experience" aria-labelledby="club-experience-title">
-      <div className="club-experience-art" aria-hidden="true"><div className="club-orbit"/><span>THE CLUB<br/>EXPERIENCE</span></div>
-      <div className="club-experience-copy"><span className="club-eyebrow">BEHIND THE DOOR</span><h2 id="club-experience-title">A world beyond<br/>the ordinary.</h2><p>A private club, not a public social network. Planned member features include profiles, follows, posts, reactions and community conversations.</p><div className="club-steps">{features.map(([number,title,description])=><div key={number}><span>{number}</span><div><h3>{title}</h3><p>{description}</p></div></div>)}</div></div>
-    </section>
-    <section className="club-membership club-experience-catalog" aria-labelledby="club-catalog-title">
-      <div className="club-section-heading"><span className="club-eyebrow">THE NEXT CHAPTER</span><h2 id="club-catalog-title">One club. More possibilities.</h2><p>Explore the planned digital experience. All services are in development.</p></div>
-      <div className="club-features">{experiences.map(([number,title,description])=><article key={number}><span>{number}</span><h3>{title}</h3><p>{description}</p><small>PLANNED</small></article>)}</div>
-    </section>
-    <section className="club-membership club-ecosystem" aria-labelledby="club-ecosystem-title">
-      <div className="club-section-heading"><span className="club-eyebrow">THE CLUB COMMUNITY</span><h2 id="club-ecosystem-title">Different worlds. One club.</h2><p>Planned spaces for adults, creative teams, businesses and lawful entertainment venues. Participation and publishing require verification and consent.</p></div>
-      <div className="club-participant-grid">{participants.map(([number,title,description])=><article key={number}><span>{number} / COMMUNITY</span><h3>{title}</h3><p>{description}</p><small>IN DEVELOPMENT</small></article>)}</div>
-      <div className="club-community-note"><h3>Create. Connect. Own. Belong.</h3><p>Planned club features include individual and business pages, followers, community updates, live creative broadcasts and original digital collectibles. Venue pages may present authorized images, consenting teams and lawful events. No booking or paid sexual service listings are offered.</p></div>
-    </section>
-    <section id="club-membership" className="club-access club-membership-dark" aria-labelledby="club-access-title"><div><span className="club-eyebrow">THE DIGITAL KEY</span><h2 id="club-access-title">Your NFT.<br/><em>Your access.</em></h2><p>A planned membership pass for verified adults. Private content will require separate authorization; NFT ownership alone does not guarantee privacy or establish age.</p><span className="club-note">Membership is not open. No purchases or minting are available.</span></div><div className="club-art" aria-label="Conceptual membership pass"><div className="club-pass"><div className="club-pass-top"><img src="/sicrety-mark.webp" alt=""/><span>MEMBERS ONLY</span></div><div className="club-pass-title">SICRETY<br/><strong>CLUB</strong></div><div className="club-pass-bottom"><span>NFT MEMBERSHIP</span><span>CONCEPT</span></div></div></div></section>
-    <section className="club-membership club-pass-section" aria-labelledby="club-pass-types-title">
-      <div className="club-section-heading"><span className="club-eyebrow">MEMBERSHIP CONCEPT</span><h2 id="club-pass-types-title">A pass for every purpose.</h2><p>Proposed NFT membership categories. Ownership and active membership periods are separate concepts; access also requires verified adult eligibility.</p></div>
-      <div className="club-pass-grid">{passes.map(([title,description],i)=><article key={title}><div><span>SICRETY CLUB</span><span>0{i+1}</span></div><h3>{title} Pass</h3><p>{description}</p><small>CONCEPT · NOT FOR SALE</small></article>)}</div>
-      <div className="club-membership-details"><article><h3>Renewable membership</h3><p>Proposed renewal periods: 7, 30, 90, 180 or 365 days. Durations, eligibility and terms are not final.</p></article><article><h3>SICRETY Boost</h3><p>Proposed, clearly labelled sponsored visibility for eligible non-explicit creative work and lawful events. No paid ranking in EROS consensus.</p></article><article><h3>Digital economy</h3><p>Planned SICY and USDX support for eligible digital collectibles and membership. No guaranteed earnings, sales or payments are available.</p></article></div>
-    </section>
-    <section className="club-membership club-utility" aria-labelledby="club-utility-title">
-      <div className="club-section-heading"><span className="club-eyebrow">DIGITAL OWNERSHIP</span><h2 id="club-utility-title">More than a collectible.</h2><p>Three planned NFT categories, each with a distinct purpose. No collections are available for purchase yet.</p></div>
-      <div className="club-utility-grid">
-        {[
-          ['01', 'Membership NFT', 'Renewable club membership for verified adults.', 'ACCESS'],
-          ['02', 'Creator NFT', 'Original, authorized non-explicit art and digital collectibles from participating creative teams.', 'COLLECT'],
-          ['03', 'Utility NFT', 'Proposed perks for eligible merchandise, digital art and lawful cultural events.', 'BENEFITS'],
-        ].map(([number,title,description,label])=><article key={number}><div className="club-utility-card"><img src="/sicrety-mark.webp" alt=""/><span>{number} / {label}</span><strong>{title}</strong><small>CONCEPT · NOT FOR SALE</small></div><p>{description}</p></article>)}
-      </div>
-      <div className="club-utility-perks"><h3>Collect. Discover. Belong.</h3><p>Illustrative perks include merchandise discounts, early access to digital art releases and tickets to lawful cultural events. Terms, eligibility and availability will be defined before launch. No entitlement to personal or sexual services is offered.</p></div>
-    </section>
-    <section className="club-creator-call" aria-labelledby="club-creator-title"><div><span className="club-eyebrow">FOR CREATORS</span><h2 id="club-creator-title">Make it yours.</h2><p>Your creativity. Your identity. Your community. Creator onboarding is planned for a future release.</p></div><span className="club-quiet-label">COMING SOON</span></section>
-    <section className="club-trust" aria-labelledby="club-trust-title"><div><span className="club-eyebrow">BUILT AROUND RESPECT</span><h2 id="club-trust-title">Privacy. Consent. Inclusion.</h2><p>Future membership will require adult eligibility and consent safeguards. Privacy controls, reporting and moderation must be in place before member services open.</p></div><div className="club-trust-tags"><span>18+ only</span><span>Self-described identities</span><span>Consent-first</span><span>Pre-launch</span></div></section>
-    <footer className="club-local-footer"><span> SICRETY CLUB · 18+ · PRE-LAUNCH</span><Link to="/">Explore SICRETY ↗</Link></footer>
-  </main>
+ const titleId = useId()
+ return <main className="sicrety-club-clean" aria-labelledby={titleId}>
+  <section className="clean-panel clean-hero"><div className="clean-copy"><span className="clean-kicker">SICRETY CLUB / PRIVATE MEMBERSHIP</span><h1 id={titleId}>Beyond desire.<br/><em>Beyond ordinary.</em></h1><p>A private club for creative expression, exclusive experiences and digital ownership. All identities are welcome.</p><div className="clean-actions"><a href="#club-discover">Explore the Club ↗</a><a href="#club-membership">Discover membership</a></div><small>18+ · Pre-launch · Membership not yet available</small></div><PhotoSlot number="01" ratio="16/9" label="Main editorial banner"/></section>
+  <section id="club-discover" className="clean-section"><header><span className="clean-kicker">THE CREATOR EDIT</span><h2>Discover <em>exclusive creators.</em></h2><p>All adult identities and orientations are welcome. Categories are optional and self-described. No profiles are live yet.</p></header><div className="clean-gallery">{categories.slice(0,5).map(([number,title,description,key],i)=><article key={key}><PhotoSlot number={String(i+2).padStart(2,'0')} ratio="4/5" label={title}/><h3>{title}</h3><p>{description}</p></article>)}</div></section>
+  <section className="clean-panel clean-split"><PhotoSlot number="07" ratio="16/9" label="All creators / community"/><div className="clean-copy"><span className="clean-kicker">ALL CREATORS</span><h2>Every identity.<br/><em>One club.</em></h2><p>Planned member profiles, followers, posts, reactions and community conversations, inside a private club rather than a public social network.</p><p>Illustrative editorial spaces, not actual member profiles.</p></div></section>
+  <section className="clean-section"><header><span className="clean-kicker">THE EXPERIENCE</span><h2>One club. <em>More possibilities.</em></h2></header><div className="clean-feature-grid">{experiences.map(([number,title,description])=><article key={number}><span className="clean-index">{number}</span><h3>{title}</h3><p>{description}</p></article>)}</div></section>
+  <section className="clean-panel clean-split"><div className="clean-copy"><span className="clean-kicker">THE VENUE EDIT</span><h2>Different worlds.<br/><em>One club.</em></h2><p>Planned spaces for independent creators, studios, businesses and lawful entertainment venues.</p><div className="clean-lines">{participants.map(([number,title,description])=><div key={number}><strong>{title}</strong><p>{description}</p></div>)}</div></div><PhotoSlot number="08" ratio="16/9" label="Nightclubs & lounges"/></section>
+  <section id="club-membership" className="clean-panel clean-split"><PhotoSlot number="09" ratio="16/9" label="Members only / access"/><div className="clean-copy"><span className="clean-kicker">THE DIGITAL KEY</span><h2>Your NFT.<br/><em>Your access.</em></h2><p>Proposed renewable NFT memberships for verified adults. Ownership alone does not establish age or guarantee privacy.</p><div className="clean-tags">{[7,30,90,180,365].map(n=><span key={n}>{n} days</span>)}</div><small>Concept only · No purchases or minting available</small></div></section>
+  <section className="clean-section"><header><span className="clean-kicker">MEMBERSHIP CONCEPT</span><h2>A pass for <em>every purpose.</em></h2></header><div className="clean-pass-grid">{passes.map(([title,description])=><article key={title}><img src="/sicrety-mark.webp" alt=""/><small>SICRETY CLUB</small><h3>{title} Pass</h3><p>{description}</p></article>)}</div></section>
+  <section className="clean-panel clean-split"><div className="clean-copy"><span className="clean-kicker">DIGITAL OWNERSHIP</span><h2>More than <em>a collectible.</em></h2><div className="clean-lines"><div><strong>Membership NFT</strong><p>Renewable club access.</p></div><div><strong>Creator NFT</strong><p>Authorized non-explicit digital art and collectibles.</p></div><div><strong>Utility NFT</strong><p>Eligible merchandise and lawful event benefits.</p></div></div></div><PhotoSlot number="10" ratio="16/9" label="Digital art collections"/></section>
+  <section className="clean-duo"><article className="clean-panel"><PhotoSlot number="11" ratio="4/3" label="VIP benefits"/><div className="clean-copy"><h2>Exclusive benefits.</h2><p>Proposed perks for eligible merchandise, digital art and lawful cultural events.</p></div></article><article className="clean-panel"><PhotoSlot number="12" ratio="16/9" label="Creative spotlight"/><div className="clean-copy"><h2>SICRETY Boost.</h2><p>Clearly labelled sponsored visibility for eligible non-explicit creative work and lawful events. Separate from EROS consensus.</p></div></article></section>
+  <section className="clean-panel clean-strip"><div><span className="clean-kicker">DIGITAL ECONOMY</span><h2>Powered by SICRETY.</h2><p>Planned SICY and USDX support. No payments or guaranteed earnings.</p></div><div className="clean-tags"><span>SICY</span><span>USDX</span><span>NFT</span></div></section>
+  <section className="clean-panel clean-split"><div className="clean-copy"><span className="clean-kicker">BUILT AROUND RESPECT</span><h2>Privacy. Consent.<br/><em>Inclusion.</em></h2><p>Adult eligibility, consent safeguards, moderation and reporting must be in place before member services open. No paid sexual service listings or bookings.</p><a className="clean-link" href="#club-membership">Explore membership ↗</a></div><PhotoSlot number="13" ratio="16/9" label="Closing editorial"/></section>
+  <footer className="clean-footer"><span>SICRETY CLUB · 18+ · PRE-LAUNCH</span><Link to="/">Explore SICRETY ↗</Link></footer>
+ </main>
 }
