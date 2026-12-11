@@ -69,3 +69,15 @@
 .sicrety-club .club-local-footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:#695763;font-size:11px;letter-spacing:.07em;padding:12px 0}.sicrety-club .club-local-footer a{color:#a5003a;font-weight:700}
 @media(max-width:900px){.sicrety-club .club-editorial-hero,.sicrety-club .club-experience{grid-template-columns:1fr}.sicrety-club .club-editorial-hero{min-height:0}.sicrety-club .club-editorial-art{min-height:230px}.sicrety-club .club-gallery-card{min-height:240px}.sicrety-club .club-experience-art{min-height:240px}}
 @media(max-width:600px){.sicrety-club .club-gallery{grid-template-columns:1fr}.sicrety-club .club-gallery-card{aspect-ratio:5/4}.sicrety-club .club-creator-call{align-items:flex-start;flex-direction:column}.sicrety-pink .sicrety-club{gap:22px}.sicrety-club .club-editorial-hero .club-intro{padding:26px}}
+
+/* V027: inclusive editorial categories and planned digital experiences. */
+.sicrety-club .club-gallery-trans .club-gallery-art{background:radial-gradient(ellipse at 25% 20%,#c26799,transparent 65%),linear-gradient(145deg,#53314e,#201321 78%)}
+.sicrety-club .club-gallery-nonbinary .club-gallery-art{background:radial-gradient(ellipse at 75% 20%,#ad795d,transparent 65%),linear-gradient(145deg,#57304b,#21131d 78%)}
+.sicrety-club .club-gallery-all .club-gallery-art{background:radial-gradient(ellipse at 50% 20%,#e43a86,transparent 65%),linear-gradient(145deg,#552345,#201321 78%)}
+.sicrety-club .club-experience-catalog .club-features article{display:flex;flex-direction:column;align-items:flex-start;min-height:190px}
+.sicrety-club .club-experience-catalog small{margin-top:auto;padding-top:12px;color:#a5003a;font-size:10px;font-weight:800;letter-spacing:.12em}
+.sicrety-club .club-trust{display:grid;grid-template-columns:1.5fr 1fr;gap:24px;align-items:center;background:#fff;border:1px solid #eedde5;border-radius:18px;padding:clamp(22px,3vw,40px)}
+.sicrety-club .club-trust-tags{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.sicrety-club .club-trust-tags span{border:1px solid #f0cadc;border-radius:30px;background:#fff3f8;color:#a5003a;padding:9px 14px;font-size:12px;font-weight:700}
+@media(max-width:900px){.sicrety-club .club-gallery,.sicrety-club .club-experience-catalog .club-features{grid-template-columns:repeat(2,minmax(0,1fr))}.sicrety-club .club-trust{grid-template-columns:1fr}.sicrety-club .club-trust-tags{justify-content:flex-start}}
+@media(max-width:600px){.sicrety-club .club-gallery,.sicrety-club .club-experience-catalog .club-features{grid-template-columns:1fr}}
