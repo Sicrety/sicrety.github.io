@@ -239,3 +239,15 @@
 .sicrety-pink .sicrety-product-page .rabbit-liquidity-panel .liquidity-token-search-target button.active{background:#fff0f6!important;border-color:#f0b4cb!important}
 .sicrety-pink .sicrety-product-page .product-context>span{color:#c60047!important}
 @media(max-width:680px){.sicrety-pink .sicrety-product-page .sicrety-module-heading{gap:10px;padding-bottom:16px;margin-bottom:16px}.sicrety-pink .sicrety-module-heading-copy{flex-basis:100%}.sicrety-pink .sicrety-module-heading p{font-size:12px}}
+
+/* V023 — institutional header; product navigation stays in the sidebar. */
+.sicrety-pink .pink-header .pink-institution{display:flex;align-items:center;justify-content:center;gap:clamp(12px,1.65vw,28px);flex:1;min-width:0}
+.sicrety-pink .pink-institution a,.sicrety-pink .pink-institution button{font-size:13px;font-weight:650;color:#251724;text-decoration:none;white-space:nowrap;display:inline-flex;align-items:center;gap:5px;padding:12px 0;border:0;background:none}
+.sicrety-pink .pink-nav-group{position:relative}
+.sicrety-pink .pink-nav-dropdown{position:absolute;top:100%;left:0;min-width:190px;padding:7px;background:#fff;border:1px solid #f0dce5;border-radius:12px;box-shadow:0 12px 32px #5b00201a;z-index:110}
+.sicrety-pink .pink-nav-dropdown a{display:block;padding:10px 12px;border-radius:7px;font-size:13px}
+.sicrety-pink .pink-nav-dropdown a:hover,.sicrety-pink .pink-nav-dropdown a[aria-current=page]{background:#fff0f6;color:#c90049}
+.sicrety-pink .pink-institution .pink-club-link{color:#c90049}
+.sicrety-pink .pink-institution a:focus-visible,.sicrety-pink .pink-institution button:focus-visible{outline:2px solid #fb025a;outline-offset:3px}
+.sicrety-pink .pink-institution-mobile{display:none}
+@media(max-width:1100px){.sicrety-pink .pink-header .pink-institution{display:none}.sicrety-pink .pink-header{justify-content:space-between}.sicrety-pink .pink-menu-toggle{display:inline-flex!important}.sicrety-pink .pink-sidebar.is-open{display:block;position:fixed;top:64px;left:0;width:min(260px,90vw);z-index:101;box-shadow:0 20px 50px #24001033}.sicrety-pink .pink-sidebar.is-open .pink-institution-mobile{display:grid;gap:4px;padding:12px 0;border-top:1px solid #eadde5;margin-top:12px}.sicrety-pink .pink-institution-mobile>a,.sicrety-pink .pink-institution-mobile .pink-nav-dropdown a{display:block;padding:10px 12px;color:#251724;text-decoration:none;font-size:13px}.sicrety-pink .pink-institution-mobile .pink-nav-dropdown{position:static;min-width:0;box-shadow:none}.sicrety-pink .pink-institution-mobile button{justify-content:space-between}.sicrety-pink .pink-institution-mobile .active{color:#fff;background:#ed0054;border-radius:8px}}

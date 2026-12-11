@@ -5,6 +5,7 @@ import { canonicalFor, metaFor } from '../src/config/route-meta.js'
 const routes = [
   '/about',
   '/community',
+  '/club',
   '/developers',
   '/docs',
   '/embed/factory',
