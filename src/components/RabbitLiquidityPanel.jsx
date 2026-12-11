@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { ArrowDown, ArrowUpRight, CheckCircle2, Droplets, RefreshCw, Search, Waves } from 'lucide-react'
+import { PLATFORM_NETWORKS } from '../config/platform'
 import { NETWORKS } from '../config/networks'
 import {
   RABBIT_SWAP_ERC20_ABI,
@@ -47,7 +48,7 @@ function LiquidityTokenSelect({ token, otherToken, tokens, onChange }) {
       <TokenLogo token={token} />
       <span><b>{token.symbol}</b><small>{token.name}</small></span>
       <select value={tokenKey(token)} onChange={(event) => onChange(event.target.value)}>
-        {tokens.filter((item) => canonicalSwapAddress(item)?.toLowerCase() !== otherCanonical).map((item) => (
+        {tokens.filter((item) => tokenKey(item) !== tokenKey(otherToken) && (!otherCanonical || canonicalSwapAddress(item)?.toLowerCase() !== otherCanonical)).map((item) => (
           <option key={tokenKey(item)} value={tokenKey(item)}>{item.symbol}</option>
         ))}
       </select>
@@ -128,16 +129,17 @@ function LiquidityPositionCard({ position, tokens, onAdd, onRemove }) {
   )
 }
 
-export default function RabbitLiquidityPanel({ walletState, walletProvider, onConnect, onSwitchNetwork, toast }) {
-  const account = walletState?.account || null
+export default function RabbitLiquidityPanel({ walletState, walletProvider, onConnect, onSwitchNetwork, toast, preview = true, networkKey = 'testnet' }) {
+  const account = preview ? null : walletState?.account || null
   const connected = Boolean(account)
   const correctNetwork = connected && walletState?.chainId === TESTNET.chainId
   const provider = correctNetwork && walletProvider?.request ? walletProvider : null
-  const { tokens, importToken, pools, poolsLoading, refreshPools } = useRabbitSwapTokens(provider, true)
-  const protocolFee = useRabbitSwapProtocolFee(provider, true)
+  const { tokens: liveTokens, importToken, pools, poolsLoading, refreshPools } = useRabbitSwapTokens(provider, !preview)
+  const tokens = preview ? PLATFORM_NETWORKS[networkKey].tokens : liveTokens
+  const protocolFee = useRabbitSwapProtocolFee(provider, !preview)
   const { slippageBps, slippageLabel, setSlippageBps } = useRabbitSlippage()
-  const [tokenAKey, setTokenAKey] = useState('tRAB')
-  const [tokenBKey, setTokenBKey] = useState('tRUSD')
+  const [tokenAKey, setTokenAKey] = useState(preview ? 'sicrety-native' : 'tRAB')
+  const [tokenBKey, setTokenBKey] = useState(preview ? 'usdx-preview' : 'tRUSD')
   const [tokenSearch, setTokenSearch] = useState('')
   const [tokenSearchSide, setTokenSearchSide] = useState('A')
   const [importingToken, setImportingToken] = useState(false)
@@ -154,7 +156,7 @@ export default function RabbitLiquidityPanel({ walletState, walletProvider, onCo
   const [myPositionsLoading, setMyPositionsLoading] = useState(false)
 
   const tokenA = tokens.find((item) => tokenKey(item) === tokenAKey || item.symbol === tokenAKey) || tokens[0]
-  const tokenB = tokens.find((item) => tokenKey(item) === tokenBKey || item.symbol === tokenBKey) || tokens[2]
+  const tokenB = tokens.find((item) => tokenKey(item) === tokenBKey || item.symbol === tokenBKey) || tokens[1]
 
   const refreshMyPositions = useCallback(async () => {
     if (!account || !correctNetwork || !pools.length) {
@@ -190,6 +192,7 @@ export default function RabbitLiquidityPanel({ walletState, walletProvider, onCo
   }, [establishesInitialPrice, rawA, rawB, tokenA, tokenB])
 
   const refresh = useCallback(async () => {
+    if (preview) { setLoading(false); return }
     setLoading(true)
     const activeProvider = provider
     const pairPromise = getPairSnapshot(tokenA, tokenB, account, activeProvider)
@@ -218,7 +221,7 @@ export default function RabbitLiquidityPanel({ walletState, walletProvider, onCo
       setAllowances({ A: 0n, B: 0n })
     }
     setLoading(false)
-  }, [tokenA, tokenB, account, provider])
+  }, [tokenA, tokenB, account, provider, preview])
 
   useEffect(() => { refresh() }, [refresh])
 
@@ -276,6 +279,7 @@ export default function RabbitLiquidityPanel({ walletState, walletProvider, onCo
   }
 
   async function importSearchToken() {
+    if (preview) { toast?.('Contract import awaits network activation.'); return }
     const query = tokenSearch.trim()
     if (!query) return
 
@@ -499,6 +503,7 @@ export default function RabbitLiquidityPanel({ walletState, walletProvider, onCo
   }
 
   async function addAction() {
+    if (preview) return
     if (!connected) return onConnect?.()
     if (!correctNetwork) return onSwitchNetwork?.(TESTNET)
     if (!canAdd || pending) return
@@ -658,6 +663,7 @@ export default function RabbitLiquidityPanel({ walletState, walletProvider, onCo
   }
 
   async function removeAction() {
+    if (preview) return
     if (!connected) return onConnect?.()
     if (!correctNetwork) return onSwitchNetwork?.(TESTNET)
     if (rawLP <= 0n || lpInsufficient || !removalEstimate || pending) return
@@ -742,18 +748,18 @@ export default function RabbitLiquidityPanel({ walletState, walletProvider, onCo
     <div className="product-panel rabbit-liquidity-panel">
       <div className="product-panel-title">
         <div><Waves size={20} /><span>LIQUIDITY</span></div>
-        <b className="faucet-live-badge">TESTNET BETA</b>
+        <b className="faucet-live-badge">{preview ? 'PRE-LAUNCH' : 'TESTNET BETA'}</b>
       </div>
 
       <div className="liquidity-intro">
-        <div><h3>Rabbit Swap Liquidity</h3><p>Create and manage permissionless RabbitSwap pairs. Use verified Testnet assets, future Token Factory assets, or import any compatible Rabbit Testnet ERC-20 by contract address.</p></div>
+        <div><h3>SICRETY Liquidity</h3><p>Prepare a token pair and review your proposed deposit ratio. Public pools and contract import are unavailable before activation.</p></div>
         <button onClick={refreshAll} disabled={loading || poolsLoading}><RefreshCw className={loading || poolsLoading ? 'spin' : ''} size={15} /> Refresh</button>
       </div>
 
       <div className="rabbit-beta-strip liquidity-beta-strip">
         <CheckCircle2 size={15} />
-        <span>Live Factory pools · automatically indexed for Swap and My Liquidity</span>
-        <a href={`${TESTNET.explorerUrl}/address/${RABBIT_SWAP_TESTNET.factory}`} target="_blank" rel="noreferrer">Factory <ArrowUpRight size={12} /></a>
+        <span>Pool data and fees pending deployment</span>
+        {!preview && <a href={`${TESTNET.explorerUrl}/address/${RABBIT_SWAP_TESTNET.factory}`} target="_blank" rel="noreferrer">Factory <ArrowUpRight size={12} /></a>}
       </div>
 
       <section className="rabbit-my-liquidity">
@@ -761,7 +767,7 @@ export default function RabbitLiquidityPanel({ walletState, walletProvider, onCo
           <div>
             <span>YOUR LIQUIDITY</span>
             <h3>Wallet positions</h3>
-            <p>{connected ? `Pools where ${shortAddress(account)} currently holds RABBIT-LP.` : 'Connect a wallet to see every RabbitSwap LP position held by that wallet.'}</p>
+            <p>{connected ? `Pools where ${shortAddress(account)} currently holds RABBIT-LP.` : 'Connect a wallet to see every liquidity position held by that wallet.'}</p>
           </div>
           {connected && correctNetwork && !myPositionsLoading && !poolsLoading && <b>{myPositions.length} {myPositions.length === 1 ? 'POSITION' : 'POSITIONS'}</b>}
         </div>
@@ -814,7 +820,7 @@ export default function RabbitLiquidityPanel({ walletState, walletProvider, onCo
         <div className="liquidity-token-search">
           <Search size={14} />
           <input value={tokenSearch} onChange={(event) => setTokenSearch(event.target.value)} onKeyDown={(event) => { if (event.key === 'Enter') importSearchToken() }} placeholder="Search known token or paste ERC-20 contract address" />
-          <button type="button" onClick={importSearchToken} disabled={importingToken}>{importingToken ? 'Reading…' : 'Find / import'}</button>
+          <button type="button" onClick={importSearchToken} disabled={preview || importingToken}>{importingToken ? 'Reading…' : 'Find / import'}</button>
         </div>
         {tokenSearch.trim() && tokenSearchMatches.length > 0 && (
           <div className="liquidity-token-results">
@@ -827,14 +833,14 @@ export default function RabbitLiquidityPanel({ walletState, walletProvider, onCo
             ))}
           </div>
         )}
-        <p className="liquidity-token-finder-note">External token? Paste its Rabbit Testnet ERC-20 contract address. Tokens from existing Factory pools are indexed automatically in both Liquidity and Swap. Manual address import is only needed for a token that does not have a pool yet. If the selected pair does not exist, RabbitSwap creates it automatically with the first liquidity deposit.</p>
+        <p className="liquidity-token-finder-note">Search planned assets locally. Contract import will be enabled after deployment.</p>
       </div>
 
       <div className="rabbit-fee-policy">
-        <span><b>Swap fee</b> 0.30%</span>
-        <span><b>LP fee</b> {lpFeeText}</span>
-        <span><b>Rabbit protocol</b> {protocolFeeText}</span>
-        <span><b>Create pair</b> gas only</span>
+        <span><b>Swap fee</b> {preview ? 'Pending' : '0.30%'}</span>
+        <span><b>LP fee</b> {preview ? 'Pending' : lpFeeText}</span>
+        <span><b>Protocol fee</b> {preview ? 'Pending' : protocolFeeText}</span>
+        <span><b>Create pair</b> {preview ? 'Pending' : 'gas only'}</span>
       </div>
 
       <div className="liquidity-transaction-settings">
@@ -843,10 +849,10 @@ export default function RabbitLiquidityPanel({ walletState, walletProvider, onCo
       </div>
 
       <div className="liquidity-metrics-grid">
-        <PairMetric label="PAIR" value={snapshot.pair ? 'ACTIVE' : 'NEW PAIR'} detail={snapshot.pair ? shortAddress(snapshot.pair) : 'Created automatically on first liquidity'} />
-        <PairMetric label={`${tokenA.symbol} RESERVE`} value={`${reserveAText} ${tokenA.symbol}`} />
-        <PairMetric label={`${tokenB.symbol} RESERVE`} value={`${reserveBText} ${tokenB.symbol}`} />
-        <PairMetric label="YOUR RABBIT-LP" value={connected ? `${lpText} LP` : 'Connect wallet'} detail={connected && snapshot.pair ? `Pool share ${poolShare.toFixed(poolShare < 0.01 ? 4 : 2)}%` : null} />
+        <PairMetric label="PAIR" value={preview ? 'Pending' : snapshot.pair ? 'ACTIVE' : 'NEW PAIR'} detail={preview ? 'Contracts pending' : snapshot.pair ? shortAddress(snapshot.pair) : 'Created automatically on first liquidity'} />
+        <PairMetric label={`${tokenA.symbol} RESERVE`} value={preview ? '—' : `${reserveAText} ${tokenA.symbol}`} />
+        <PairMetric label={`${tokenB.symbol} RESERVE`} value={preview ? '—' : `${reserveBText} ${tokenB.symbol}`} />
+        <PairMetric label="YOUR LP" value={connected ? `${lpText} LP` : 'Connect wallet'} detail={connected && snapshot.pair ? `Pool share ${poolShare.toFixed(poolShare < 0.01 ? 4 : 2)}%` : null} />
       </div>
 
       {mode === 'add' ? (
@@ -859,35 +865,35 @@ export default function RabbitLiquidityPanel({ walletState, walletProvider, onCo
             <div className="rabbit-initial-price-preview">
               <div className="rabbit-initial-price-head">
                 <span>INITIAL POOL PRICE</span>
-                <b>SET BY FIRST LIQUIDITY</b>
+                <b>PROPOSED RATIO</b>
               </div>
               <div className="rabbit-initial-price-rates">
                 <strong>1 {tokenA.symbol} = {initialPricePreview.aInB} {tokenB.symbol}</strong>
                 <strong>1 {tokenB.symbol} = {initialPricePreview.bInA} {tokenA.symbol}</strong>
               </div>
-              <small>The first liquidity deposit defines this pair&apos;s starting AMM price. Review the ratio before confirming. After trading starts, swaps can move the pool price.{tokenA.symbol === 'tRUSD' || tokenB.symbol === 'tRUSD' ? ' tRUSD is a Testnet reference asset; this quote is not a guaranteed fiat value.' : ''}</small>
+              <small>This is an illustrative ratio based on your amounts, not a live quote.{tokenA.symbol === 'tRUSD' || tokenB.symbol === 'tRUSD' ? ' tRUSD is a Testnet reference asset; this quote is not a guaranteed fiat value.' : ''}</small>
             </div>
           )}
 
           {snapshot.pair && snapshot.reserveA > 0n && snapshot.reserveB > 0n && <p className="liquidity-ratio-note">Existing pool ratio is applied automatically when you edit either amount. Router slippage protection: {slippageLabel}%.</p>}
 
-          <button className="rabbit-swap-action" disabled={addDisabled} onClick={addAction}>{pending ? <RefreshCw className="spin" size={16} /> : <Droplets size={16} />}{addLabel}</button>
+          <button className="rabbit-swap-action" disabled={preview || addDisabled} onClick={addAction}>{pending ? <RefreshCw className="spin" size={16} /> : <Droplets size={16} />}{preview ? 'Deployment pending' : addLabel}</button>
         </div>
       ) : (
         <div className="liquidity-form">
-          <div className="liquidity-remove-balance"><span>Your liquidity</span><strong>{lpText} RABBIT-LP</strong><div>{[25, 50, 100].map((pct) => <button key={pct} disabled={!snapshot.lpBalance} onClick={() => setLpAmount(formatInputAmount((snapshot.lpBalance * BigInt(pct)) / 100n, 18, 18))}>{pct}%</button>)}</div></div>
-          <div className="liquidity-amount-row"><div><span>RABBIT-LP</span><small>18 decimals</small></div><input inputMode="decimal" value={lpAmount} onChange={(event) => setLpAmount(cleanDecimalInput(event.target.value))} placeholder="0.00" /></div>
+          <div className="liquidity-remove-balance"><span>Your liquidity</span><strong>{preview ? '—' : lpText} LP</strong><div>{[25, 50, 100].map((pct) => <button key={pct} disabled={!snapshot.lpBalance} onClick={() => setLpAmount(formatInputAmount((snapshot.lpBalance * BigInt(pct)) / 100n, 18, 18))}>{pct}%</button>)}</div></div>
+          <div className="liquidity-amount-row"><div><span>LP token</span><small>18 decimals</small></div><input inputMode="decimal" value={lpAmount} onChange={(event) => setLpAmount(cleanDecimalInput(event.target.value))} placeholder="0.00" /></div>
           {removalEstimate && <div className="liquidity-remove-preview"><span>You receive approximately</span><b>{formatTokenAmount(removalEstimate.A, tokenA.decimals, 8)} {tokenA.symbol}</b><b>{formatTokenAmount(removalEstimate.B, tokenB.decimals, 8)} {tokenB.symbol}</b><small>Minimums use {slippageLabel}% slippage protection.</small></div>}
-          <button className="rabbit-swap-action" disabled={removeDisabled} onClick={removeAction}>{pending ? <RefreshCw className="spin" size={16} /> : <Waves size={16} />}{removeLabel}</button>
+          <button className="rabbit-swap-action" disabled={preview || removeDisabled} onClick={removeAction}>{pending ? <RefreshCw className="spin" size={16} /> : <Waves size={16} />}{preview ? 'Deployment pending' : removeLabel}</button>
         </div>
       )}
 
-      <div className="liquidity-contracts">
+      {!preview && <div className="liquidity-contracts">
         <span>FACTORY <a href={`${TESTNET.explorerUrl}/address/${RABBIT_SWAP_TESTNET.factory}`} target="_blank" rel="noreferrer">{shortAddress(RABBIT_SWAP_TESTNET.factory)} <ArrowUpRight size={11} /></a></span>
         <span>ROUTER <a href={`${TESTNET.explorerUrl}/address/${RABBIT_SWAP_TESTNET.router}`} target="_blank" rel="noreferrer">{shortAddress(RABBIT_SWAP_TESTNET.router)} <ArrowUpRight size={11} /></a></span>
-      </div>
+      </div>}
 
-      <p className="product-disclaimer">Rabbit Swap is permissionless at the contract level: any compatible ERC-20/ERC-20 pair can be created with no protocol pair-creation fee beyond network gas. LPs earn the pool's trading fees pro-rata; fees accrue in pool reserves and are realized through LP value/liquidity removal. Paste a token contract address to use an external Rabbit Testnet ERC-20 on either side of a pair. Existing Factory pool tokens are indexed automatically. Manually imported tokens are stored locally and are not endorsed. Testnet assets and liquidity have no guaranteed monetary value.</p>
+      <p className="product-disclaimer">Preview only. Ratios calculated from your inputs are hypothetical, not market prices. No pool, fee or balance is verified.</p>
     </div>
   )
 }

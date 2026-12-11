@@ -114,8 +114,9 @@ export default function RabbitTokenFactoryPanel({
   onConnect,
   onSwitchNetwork,
   toast,
+  preview = true,
 }) {
-  const account = walletState?.account || null
+  const account = preview ? null : walletState?.account || null
   const connected = Boolean(account)
   const correctNetwork = connected && walletState?.chainId === TESTNET.chainId
   const provider = correctNetwork && walletProvider?.request ? walletProvider : null
@@ -215,6 +216,7 @@ export default function RabbitTokenFactoryPanel({
   }, [])
 
   const refresh = useCallback(async () => {
+    if (preview) { setLoading(false); return }
     const sequence = ++refreshSequence.current
     setLoading(true)
 
@@ -294,7 +296,7 @@ export default function RabbitTokenFactoryPanel({
     }
 
     if (sequence === refreshSequence.current) setLoading(false)
-  }, [account, provider, refreshMyTokens])
+  }, [account, provider, refreshMyTokens, preview])
 
   useEffect(() => {
     refresh()
@@ -462,6 +464,7 @@ export default function RabbitTokenFactoryPanel({
   }
 
   async function handleCreate() {
+    if (preview) return
     if (!connected) return onConnect?.()
     if (!correctNetwork) return onSwitchNetwork?.(TESTNET)
     if (!formValid || pending) return
@@ -530,17 +533,17 @@ export default function RabbitTokenFactoryPanel({
     <div className="rabbit-factory">
       <div className="rabbit-factory-topline">
         <div>
-          <span><CheckCircle2 size={14} /> DEPLOYED TESTNET FACTORY</span>
+          <span><CheckCircle2 size={14} /> TOKEN FACTORY</span>
           <strong>Fixed supply · transparent token profile</strong>
         </div>
-        <b>TESTNET BETA</b>
+        <b>{preview ? 'PRE-LAUNCH' : 'TESTNET BETA'}</b>
       </div>
 
       <div className="rabbit-factory-grid">
         <section className="rabbit-factory-card rabbit-factory-create">
           <div className="rabbit-factory-card-head">
             <div><Factory size={19} /><span>TOKEN DETAILS</span></div>
-            <small>Chain ID 9280</small>
+            <small>Network configuration pending</small>
           </div>
 
           <label className="rabbit-factory-field">
@@ -548,7 +551,7 @@ export default function RabbitTokenFactoryPanel({
             <input
               value={name}
               maxLength={64}
-              placeholder="Rabbit Test Token"
+              placeholder="My Token"
               onChange={(event) => setName(event.target.value)}
             />
             <small>{name.length}/64</small>
@@ -559,7 +562,7 @@ export default function RabbitTokenFactoryPanel({
             <input
               value={symbol}
               maxLength={16}
-              placeholder="RTT"
+              placeholder="MTK"
               onChange={(event) => setSymbol(event.target.value)}
             />
             <small>Stored as {normalizedSymbol || '—'}</small>
@@ -602,7 +605,7 @@ export default function RabbitTokenFactoryPanel({
           </div>
         </section>
 
-        <section className="rabbit-factory-card rabbit-factory-payment">
+        {preview ? <section className="rabbit-factory-card rabbit-factory-payment"><div className="rabbit-factory-card-head"><div><ShieldCheck size={19}/><span>CREATION FEE</span></div><small>Pending</small></div><p>Fee, payment assets and factory address will be confirmed after deployment.</p><p>Token draft: {name || '—'} ({normalizedSymbol || '—'}) · {decimals} decimals · {supply || '—'} supply</p><button type="button" className="rabbit-factory-action" disabled>Deployment pending</button></section> : <section className="rabbit-factory-card rabbit-factory-payment">
           <div className="rabbit-factory-card-head">
             <div><ShieldCheck size={19} /><span>CREATION FEE</span></div>
             <small>TWAP protected</small>
@@ -670,7 +673,7 @@ export default function RabbitTokenFactoryPanel({
             Native tRAB creation sends a small maximum-value buffer; the contract charges the
             exact TWAP fee and refunds any excess.
           </p>
-        </section>
+        </section>}
       </div>
 
       {createdToken && (
@@ -749,7 +752,7 @@ export default function RabbitTokenFactoryPanel({
         )}
       </section>
 
-      <div className="rabbit-factory-contracts">
+      {!preview && <div className="rabbit-factory-contracts">
         <span>
           FACTORY
           <a
@@ -770,13 +773,10 @@ export default function RabbitTokenFactoryPanel({
             {shortAddress(RABBIT_TOKEN_FACTORY_TESTNET.oracle)} <ArrowUpRight size={11} />
           </a>
         </span>
-      </div>
+      </div>}
 
       <p className="product-disclaimer">
-        Rabbit Token Factory V1 creates community ERC-20 tokens on Rabbit Testnet.
-        Factory-created does not mean audited or endorsed by Rabbit Chain. Tokens use a
-        fixed initial supply, support burning and contain no future mint, transfer tax,
-        blacklist or upgrade proxy. Testnet assets have no guaranteed monetary value.
+        Token creation preview. The final token capabilities, fees and contract addresses require verification before activation.
       </p>
     </div>
   )

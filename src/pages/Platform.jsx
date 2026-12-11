@@ -86,9 +86,10 @@ function ToolPanel({ tool, walletState, walletProvider, onConnect, onSwitchNetwo
   }
 
   if (tool === 'liquidity') {
-    if (networkKey === 'testnet' && network.modules?.liquidityLive) {
+    if (networkKey === 'testnet' || networkKey === 'mainnet') {
       return (
         <RabbitLiquidityPanel
+          key={networkKey} preview networkKey={networkKey}
           walletState={walletState}
           walletProvider={walletProvider}
           onConnect={onConnect}
@@ -126,9 +127,10 @@ function ToolPanel({ tool, walletState, walletProvider, onConnect, onSwitchNetwo
   }
 
   if (tool === 'factory') {
-    if (networkKey === 'testnet' && network.modules?.factoryLive) {
+    if (networkKey === 'testnet' || networkKey === 'mainnet') {
       return (
         <RabbitTokenFactoryPanel
+          key={networkKey} preview
           walletState={walletState}
           walletProvider={walletProvider}
           onConnect={onConnect}
