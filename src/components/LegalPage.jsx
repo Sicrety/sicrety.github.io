@@ -1,15 +1,15 @@
 import { Link } from 'react-router-dom'
 import { ArrowLeft, ShieldCheck } from 'lucide-react'
 
-export default function LegalPage({ eyebrow, title, intro, updated='August 25, 2026', sections=[] }){
+export default function LegalPage({ eyebrow, title, intro, updated='December 11, 2026', sections=[] }){
   return <main className="legal-page">
     <section className="legal-hero">
       <div className="shell legal-hero-inner">
-        <Link className="legal-back" to="/"><ArrowLeft size={14}/> Rabbit Chain</Link>
+        <Link className="legal-back" to="/"><ArrowLeft size={14}/> SICRETY</Link>
         <span className="page-kicker">{eyebrow}</span>
         <h1>{title}</h1>
         <p>{intro}</p>
-        <div className="legal-meta"><ShieldCheck size={15}/><span>Official Rabbit Chain legal information</span><b>Last updated · {updated}</b></div>
+        <div className="legal-meta"><ShieldCheck size={15}/><span>Pre-launch draft · pending legal review</span><b>Last updated · {updated}</b></div>
       </div>
     </section>
 
@@ -24,7 +24,7 @@ export default function LegalPage({ eyebrow, title, intro, updated='August 25, 2
           {section.paragraphs?.map((text,i)=><p key={i}>{text}</p>)}
           {section.items?.length>0&&<ul>{section.items.map((item,i)=><li key={i}>{item}</li>)}</ul>}
         </section>)}
-        <div className="legal-note"><strong>Important</strong><p>These pages describe the official Rabbit Chain web services and protocol interfaces. Independent nodes, wallets, exchanges, applications and other third-party services may operate under separate terms and policies.</p></div>
+        <div className="legal-note"><strong>Important</strong><p>These pages describe the official SICRETY web services and protocol interfaces. Independent nodes, wallets, exchanges, applications and other third-party services may operate under separate terms and policies.</p></div>
       </article>
     </section>
   </main>

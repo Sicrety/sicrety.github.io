@@ -25,6 +25,9 @@ const SicretyClub = lazy(() => import('./pages/SicretyClub'))
 const Home = lazy(() => import('./pages/Home'))
 const Platform = lazy(() => import('./pages/Platform'))
 const About = lazy(() => import('./pages/About'))
+const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'))
+const TermsConditions = lazy(() => import('./pages/TermsConditions'))
+const RiskDisclosure = lazy(() => import('./pages/RiskDisclosure'))
 const NotFound = lazy(() => import('./pages/NotFound'))
 
 function updateMeta(pathname) {
@@ -309,9 +312,9 @@ export default function App() {
             <Route path="/about" element={<Page><About /></Page>} />
             <Route path="/whitepaper" element={<Page><SicretyNetworkInfo /></Page>} />
             <Route path="/status" element={<Page><SicretyNetworkInfo /></Page>} />
-            <Route path="/privacy-policy" element={<Page><SicretyNetworkInfo /></Page>} />
-            <Route path="/terms-and-conditions" element={<Page><SicretyNetworkInfo /></Page>} />
-            <Route path="/risk-disclosure" element={<Page><SicretyNetworkInfo /></Page>} />
+            <Route path="/privacy-policy" element={<Page><PrivacyPolicy /></Page>} />
+            <Route path="/terms-and-conditions" element={<Page><TermsConditions /></Page>} />
+            <Route path="/risk-disclosure" element={<Page><RiskDisclosure /></Page>} />
             <Route path="/embed/liquidity" element={<Navigate to="/platform/liquidity" replace />} />
             <Route path="/embed/factory" element={<Navigate to="/platform/factory" replace />} />
             <Route path="/embed/faucet" element={<Navigate to="/platform/faucet" replace />} />

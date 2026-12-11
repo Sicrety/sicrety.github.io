@@ -1,0 +1,34 @@
+import { Link } from 'react-router-dom'
+import './sicrety-footer.css'
+
+const groups = [
+  ['Network', [['Testnet','/testnet'], ['Mainnet','/mainnet'], ['SICY','/native-asset'], ['Network status','/status'], ['Nodes','/nodes']]],
+  ['Technology', [['EROS Consensus','/eros'], ['Mining','/mining'], ['Native VRF','/platform/vrf'], ['Security','/security'], ['Whitepaper','/whitepaper']]],
+  ['Build', [['Developers','/developers'], ['Documentation','/docs'], ['Releases','/releases'], ['Faucet','/platform/faucet']]],
+  ['Platform', [['Swap','/platform/swap'], ['Liquidity','/platform/liquidity'], ['Token Factory','/platform/factory'], ['Launchpool','/platform/launchpool'], ['Global Markets','/platform/global-markets'], ['FX','/platform/fx']]],
+  ['Project', [['Community','/community'], ['About','/about'], ['Privacy Policy','/privacy-policy'], ['Terms & Conditions','/terms-and-conditions'], ['Risk Disclosure','/risk-disclosure'], ['SICRETY Club (18+)','/club'], ['GitHub','https://github.com/Sicrety']]],
+]
+
+export default function SicretyFooter() {
+  return <footer className="sicrety-global-footer" aria-label="SICRETY site footer">
+    <div className="sgf-grid">
+      <div className="sgf-brand">
+        <Link to="/" aria-label="SICRETY home"><img src="/sicrety-logo.webp" alt="SICRETY" width="156" loading="lazy"/></Link>
+        <p>A permissionless Layer 1 network powered by EROS Consensus.</p>
+        <strong>Privacy is Freedom.</strong>
+        <p>One wallet. One fair chance.</p>
+        <div className="sgf-social" aria-label="Official social channels">
+          <a href="https://x.com/sicretychain" target="_blank" rel="noopener noreferrer" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-7.4L5.5 22H2.3l7.4-8.5L2 2h6.5l4.4 6.7L18.9 2ZM17.8 20h1.7L7.5 4H5.6Z"/></svg></a>
+          <a href="https://www.reddit.com/r/SicretyChain/" target="_blank" rel="noopener noreferrer" aria-label="Reddit" title="Reddit"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#ff4500"/><g fill="white"><ellipse cx="12" cy="13.7" rx="7.2" ry="4.7"/><circle cx="5" cy="11.5" r="2"/><circle cx="19" cy="11.5" r="2"/><circle cx="17.6" cy="6.3" r="1.7"/></g><path d="m12 9 1-4 3.4 1" fill="none" stroke="white" strokeWidth="1.3"/><g fill="#ff4500"><circle cx="9" cy="13" r="1.1"/><circle cx="15" cy="13" r="1.1"/></g><path d="M9 16q3 2 6 0" fill="none" stroke="#ff4500" strokeWidth="1" strokeLinecap="round"/></svg></a>
+          <a href="https://github.com/Sicrety" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.08-.68.08-.68 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.4-1.22.72-1.5-2.5-.28-5.13-1.25-5.13-5.57 0-1.23.44-2.24 1.16-3.03-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.14-1.45 3.08-1.15 3.08-1.15.62 1.55.23 2.7.11 2.98.73.79 1.16 1.8 1.16 3.03 0 4.33-2.64 5.28-5.15 5.56.4.35.76 1.03.76 2.08v3.09c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .8Z"/></svg></a>
+        </div>
+      </div>
+      {groups.map(([title,links])=><nav key={title} aria-label={title+' footer links'} className="sgf-column"><h2>{title}</h2>{links.map(([label,to])=>to.startsWith('https://')?<a key={to} href={to} target="_blank" rel="noopener noreferrer">{label} ↗</a>:<Link key={to} to={to}>{label}</Link>)}</nav>)}
+    </div>
+    <div className="sgf-bottom">
+      <span>© {new Date().getFullYear()} SICRETY</span>
+      <nav aria-label="Legal information"><Link to="/privacy-policy">Privacy Policy</Link><Link to="/terms-and-conditions">Terms &amp; Conditions</Link><Link to="/risk-disclosure">Risk Disclosure</Link></nav>
+      <span>Official pre-launch preview</span>
+    </div>
+  </footer>
+}
