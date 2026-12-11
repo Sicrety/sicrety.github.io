@@ -71,6 +71,17 @@ export default function SicretyClub() {
       <div className="club-pass-grid">{passes.map(([title,description],i)=><article key={title}><div><span>SICRETY CLUB</span><span>0{i+1}</span></div><h3>{title} Pass</h3><p>{description}</p><small>CONCEPT · NOT FOR SALE</small></article>)}</div>
       <div className="club-membership-details"><article><h3>Renewable membership</h3><p>Proposed renewal periods: 7, 30, 90, 180 or 365 days. Durations, eligibility and terms are not final.</p></article><article><h3>SICRETY Boost</h3><p>Proposed, clearly labelled sponsored visibility for eligible non-explicit creative work and lawful events. No paid ranking in EROS consensus.</p></article><article><h3>Digital economy</h3><p>Planned SICY and USDX support for eligible digital collectibles and membership. No guaranteed earnings, sales or payments are available.</p></article></div>
     </section>
+    <section className="club-membership club-utility" aria-labelledby="club-utility-title">
+      <div className="club-section-heading"><span className="club-eyebrow">DIGITAL OWNERSHIP</span><h2 id="club-utility-title">More than a collectible.</h2><p>Three planned NFT categories, each with a distinct purpose. No collections are available for purchase yet.</p></div>
+      <div className="club-utility-grid">
+        {[
+          ['01', 'Membership NFT', 'Renewable club membership for verified adults.', 'ACCESS'],
+          ['02', 'Creator NFT', 'Original, authorized non-explicit art and digital collectibles from participating creative teams.', 'COLLECT'],
+          ['03', 'Utility NFT', 'Proposed perks for eligible merchandise, digital art and lawful cultural events.', 'BENEFITS'],
+        ].map(([number,title,description,label])=><article key={number}><div className="club-utility-card"><img src="/sicrety-mark.webp" alt=""/><span>{number} / {label}</span><strong>{title}</strong><small>CONCEPT · NOT FOR SALE</small></div><p>{description}</p></article>)}
+      </div>
+      <div className="club-utility-perks"><h3>Collect. Discover. Belong.</h3><p>Illustrative perks include merchandise discounts, early access to digital art releases and tickets to lawful cultural events. Terms, eligibility and availability will be defined before launch. No entitlement to personal or sexual services is offered.</p></div>
+    </section>
     <section className="club-creator-call" aria-labelledby="club-creator-title"><div><span className="club-eyebrow">FOR CREATORS</span><h2 id="club-creator-title">Make it yours.</h2><p>Your creativity. Your identity. Your community. Creator onboarding is planned for a future release.</p></div><span className="club-quiet-label">COMING SOON</span></section>
     <section className="club-trust" aria-labelledby="club-trust-title"><div><span className="club-eyebrow">BUILT AROUND RESPECT</span><h2 id="club-trust-title">Privacy. Consent. Inclusion.</h2><p>Future membership will require adult eligibility and consent safeguards. Privacy controls, reporting and moderation must be in place before member services open.</p></div><div className="club-trust-tags"><span>18+ only</span><span>Self-described identities</span><span>Consent-first</span><span>Pre-launch</span></div></section>
     <footer className="club-local-footer"><span> SICRETY CLUB · 18+ · PRE-LAUNCH</span><Link to="/">Explore SICRETY ↗</Link></footer>
