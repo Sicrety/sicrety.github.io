@@ -8,7 +8,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { Route, Routes, useLocation, Navigate } from 'react-router-dom'
 import Header from './components/Header'
 import Footer from './components/Footer'
-import WalletModal from './components/WalletModal'
+import SicretyWalletPreview from './components/SicretyWalletPreview'
 import WalletDrawer from './components/WalletDrawer'
 import SearchPalette from './components/SearchPalette'
 import BackToTop from './components/BackToTop'
@@ -89,7 +89,7 @@ export default function App() {
     toast._t = setTimeout(() => setToastMessage(''), 3000)
   }
 
-  const openWallet = () => toast('SICRETY preview — wallet connection is not enabled yet.')
+  const openWallet = () => setWalletModalOpen(true)
 
   function applyWallet(wallet, state, { openDrawer = true } = {}) {
     setProvider(wallet.provider)
@@ -239,39 +239,6 @@ export default function App() {
   }, [location.pathname, location.search])
 
   useEffect(() => {
-    let cancelled = false
-    ;(async () => {
-      const saved = null // Preview: never restore a Rabbit wallet session.
-      if (!saved) return
-      try {
-        let wallet = null
-
-        if (saved.kind === 'injected') {
-          const wallets =
-            await detectInjectedWallets(300)
-
-          wallet =
-            wallets.find(
-              (item) =>
-                item.rdns === saved.rdns
-            ) ||
-            wallets.find(
-              (item) =>
-                item.name === saved.name
-            )
-        } else {
-          clearWalletPreference()
-          return
-        }
-        if (!wallet || cancelled) return
-        const state = await getWalletSnapshot(wallet.provider)
-        if (state.account) applyWallet(wallet, state, { openDrawer: false })
-      } catch {}
-    })()
-    return () => { cancelled = true }
-  }, [])
-
-  useEffect(() => {
     const onKey = (event) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
         event.preventDefault()
@@ -378,16 +345,7 @@ export default function App() {
         </AnimatePresence>
       </Suspense>
       </SicretyPinkShell>
-<WalletModal
-        open={walletModalOpen}
-        onClose={() => {
-          setWalletModalOpen(false)
-          setPendingNetwork(null)
-        }}
-        onSelect={selectWallet}
-        onMetaMaskConnect={selectMetaMaskConnect}
-        onWalletConnect={selectWalletConnect}
-      />
+<SicretyWalletPreview open={walletModalOpen} onClose={() => setWalletModalOpen(false)} />
       <WalletDrawer open={walletDrawerOpen} state={walletState} walletName={walletName} onClose={() => setWalletDrawerOpen(false)} onDisconnect={disconnect} onSwitch={switchNetwork} toast={toast} />
       <SearchPalette open={searchOpen} onClose={() => setSearchOpen(false)} />
       {toastMessage && <div className="toast" role="status" aria-live="polite">{toastMessage}</div>}

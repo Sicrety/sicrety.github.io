@@ -189,3 +189,10 @@
 .sicrety-pink .pink-main .rabbit-token-menu button:hover{background:#fff0f6}
 .sicrety-pink .pink-header nav button:focus-visible,.sicrety-pink .pink-sidebar button:focus-visible{outline-offset:1px}
 .sicrety-pink .pink-sidebar button:hover:not(.active){background:#fff0f6;color:#c90049}
+
+.sicrety-wallet-preview{box-sizing:border-box;width:min(440px,calc(100% - 32px));max-height:90dvh;overflow:auto;border:1px solid #f3d3df;border-radius:24px;padding:26px;background:#fff;color:#251724;font-family:Inter,sans-serif;box-shadow:0 24px 90px #43203333}
+.sicrety-wallet-preview::backdrop{background:#23101e88;backdrop-filter:blur(5px)}
+.sicrety-wallet-preview header{display:flex;justify-content:space-between;align-items:center}.sicrety-wallet-preview header img{height:36px;width:auto}.sicrety-wallet-preview header button{border:0;background:#fff0f6;border-radius:10px;padding:8px;color:#b60043;cursor:pointer}
+.sicrety-wallet-preview h2{font-family:Montserrat,sans-serif;margin:18px 0 6px;font-size:24px;color:#251724}.sicrety-wallet-preview p{color:#725b66;font-size:13px;line-height:1.6}
+.sicrety-wallet-method{display:flex;gap:12px;align-items:center;border:1px solid #f1dce5;border-radius:14px;padding:14px;margin:10px 0;color:#b60043}.sicrety-wallet-method div{flex:1;min-width:0}.sicrety-wallet-method strong,.sicrety-wallet-method small{display:block;color:#251724}.sicrety-wallet-method small{font-size:11px;color:#725b66}.sicrety-wallet-method span{font-size:11px;color:#8e3154;background:#fff0f6;padding:5px 8px;border-radius:8px}
+.sicrety-wallet-warning{display:flex;gap:10px;background:#fff0f6;padding:12px;border-radius:12px}.sicrety-wallet-warning svg{flex-shrink:0;color:#b60043}.sicrety-wallet-close{width:100%;padding:12px;background:#c80049;color:white;border:0;border-radius:12px;font-weight:700;cursor:pointer}

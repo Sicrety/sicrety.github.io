@@ -1,3 +1,4 @@
+import { deploymentFor } from './sicrety-deployment.mjs'
 
 export const TESTNET_LIVE = false
 export const MAINNET_LIVE = false
@@ -7,9 +8,9 @@ export const NETWORKS = {
     key: 'testnet',
     name: 'SICRETY Testnet',
     shortName: 'Testnet',
-    chainId: null,
-    chainIdHex: null,
-    currency: 'TBA',
+    chainId: deploymentFor('testnet').chainId,
+    chainIdHex: deploymentFor('testnet').chainIdHex,
+    currency: deploymentFor('testnet').currency || 'TBA',
     currencyName: 'Test asset · pending',
     consensus: 'EROS',
     execution: 'EVM',
@@ -17,10 +18,10 @@ export const NETWORKS = {
     status: TESTNET_LIVE ? 'LIVE' : 'PRE-LAUNCH',
     statusTone: 'future',
     description: 'The first public SICRETY network for mining, nodes, wallet integrations, applications and protocol validation before Mainnet.',
-    rpcUrl: null,
-    wsUrl: null,
-    explorerUrl: null,
-    faucetUrl: null,
+    rpcUrl: deploymentFor('testnet').rpcUrl,
+    wsUrl: deploymentFor('testnet').wsUrl,
+    explorerUrl: deploymentFor('testnet').explorerUrl,
+    faucetUrl: deploymentFor('testnet').faucetUrl,
 
     // Launch/readiness source of truth.
     networkLive: TESTNET_LIVE,
@@ -46,19 +47,19 @@ export const NETWORKS = {
     key: 'mainnet',
     name: 'SICRETY Mainnet',
     shortName: 'Mainnet',
-    chainId: null,
-    chainIdHex: null,
-    currency: 'TBA',
+    chainId: deploymentFor('mainnet').chainId,
+    chainIdHex: deploymentFor('mainnet').chainIdHex,
+    currency: deploymentFor('mainnet').currency || 'TBA',
     consensus: 'EROS',
     execution: 'EVM',
     role: 'Production network',
     status: MAINNET_LIVE ? 'LIVE' : 'AFTER TESTNET',
     statusTone: 'future',
     description: 'The production SICRETY Chain network that follows successful public Testnet validation and final launch gates.',
-    rpcUrl: null,
-    wsUrl: null,
-    explorerUrl: null,
-    faucetUrl: null,
+    rpcUrl: deploymentFor('mainnet').rpcUrl,
+    wsUrl: deploymentFor('mainnet').wsUrl,
+    explorerUrl: deploymentFor('mainnet').explorerUrl,
+    faucetUrl: deploymentFor('mainnet').faucetUrl,
 
     // Mainnet remains unavailable until its own launch gate is complete.
     networkLive: MAINNET_LIVE,
