@@ -255,32 +255,8 @@ export default function Platform({ walletState, walletProvider, onConnect, onAdd
   if (activeTool) {
     const entry = tools[activeTool]
     return (
-      <main className="platform-product-page">
+      <main className="platform-product-page sicrety-product-page">
         <section className="platform-product-shell shell">
-          <aside className="platform-sidebar">
-            <PlatformNetworkSwitch
-              value={platformNetwork}
-              onChange={selectPlatformNetwork}
-            />
-
-            <nav>
-              {visibleTools.map((key) => {
-                const Icon = tools[key].icon
-
-                return (
-                  <Link
-                    className={activeTool === key ? 'active' : ''}
-                    to={`/platform/${key}`}
-                    key={key}
-                  >
-                    <Icon size={16} />
-                    {tools[key].title}
-                  </Link>
-                )
-              })}
-            </nav>
-          </aside>
-
           <section className={`platform-workspace${platformNetwork === 'testnet' ? ' platform-workspace-testnet' : ''}`}>
             {platformNetwork !== 'testnet' && (
               <div className="platform-workspace-head">
@@ -297,6 +273,7 @@ export default function Platform({ walletState, walletProvider, onConnect, onAdd
     </button></aside>}</div>
           </section>
         </section>
+        <nav className="sicrety-extra-tools" aria-label="Additional applications">{visibleTools.filter(key => ['animal-draw', 'animal-draw-pool', 'bridge', 'staking', 'p2p'].includes(key)).map(key => <Link key={key} to={`/platform/${key}`} aria-current={activeTool === key ? 'page' : undefined}>{tools[key].title}</Link>)}</nav>
       </main>
     )
   }

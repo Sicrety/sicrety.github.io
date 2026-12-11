@@ -215,3 +215,13 @@
 .sicrety-pink .pink-header nav button:hover{color:#ed0054}
 .sicrety-pink .pink-home .cards .card{transition:border-color .15s ease,box-shadow .15s ease}
 .sicrety-pink .pink-home .cards .card:hover{border-color:#f0b4cb;box-shadow:0 6px 22px #ed00540e}
+
+/* V021: one global network selector, no inherited product toolbar. */
+.sicrety-pink .sicrety-product-page{padding:0!important;min-height:0!important;background:transparent!important;min-width:0}
+.sicrety-pink .sicrety-product-page .platform-product-shell.shell{display:block!important;width:100%!important;max-width:100%!important;min-height:0!important;margin:0!important;padding:0!important;background:#ffffffc9!important;border:1px solid #eedde6!important;border-radius:20px!important;box-shadow:0 8px 28px #53002408!important}
+.sicrety-pink .sicrety-product-page .platform-workspace{width:100%!important;min-width:0!important;padding:clamp(12px,3vw,36px)!important;min-height:0!important}
+.sicrety-pink .sicrety-product-page .platform-workspace:has(.product-swap) .platform-product-grid{margin:12px auto!important;max-width:570px!important}
+.sicrety-pink .sicrety-product-page .rabbit-swap-field{background:#fffafd!important;border-color:#eadce5!important}
+.sicrety-pink .sicrety-extra-tools{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;padding:16px 8px;font-size:12px}
+.sicrety-pink .sicrety-extra-tools a{color:#745965;text-decoration:none;padding:5px;overflow-wrap:anywhere}
+.sicrety-pink .sicrety-extra-tools a:hover,.sicrety-pink .sicrety-extra-tools a[aria-current=page]{color:#c80049;text-decoration:underline}
