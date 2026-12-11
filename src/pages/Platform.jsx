@@ -16,6 +16,7 @@ import RabbitLiquidityPanel from '../components/RabbitLiquidityPanel'
 import RabbitTokenFactoryPanel from '../components/RabbitTokenFactoryPanel'
 import RabbitLaunchpoolPanel from '../components/RabbitLaunchpoolPanel'
 import RabbitFXPanel from '../components/RabbitFXPanel'
+import { SicretyLaunchPreview, SicretyFXPreview } from '../components/SicretyMarketPreview'
 import RabbitAnimalDrawPanel from '../components/RabbitAnimalDrawPanel'
 
 const tools = {
@@ -48,7 +49,9 @@ const testnetToolOrder = ['swap', 'liquidity', 'factory', 'fx', 'launchpool', 'v
 
 
 function ToolPanel({ tool, walletState, walletProvider, onConnect, onSwitchNetwork, networkKey, toast }) {
-  if (['animal-draw','animal-draw-pool','fx','launchpool','faucet','vrf'].includes(tool)) {
+  if (tool === 'launchpool') return <SicretyLaunchPreview key={networkKey} networkKey={networkKey} />
+  if (tool === 'fx') return <SicretyFXPreview key={networkKey} networkKey={networkKey} />
+  if (['animal-draw','animal-draw-pool','faucet','vrf'].includes(tool)) {
     const entry = tools[tool]; const Icon = entry.icon
     return <div className="product-panel"><div className="product-panel-title"><div><Icon size={20}/><span>{entry.label}</span></div><b>PRE-LAUNCH</b></div><div className="product-empty"><Icon size={34}/><h3>{entry.title}</h3><p>{entry.intro}</p><p>Public data and contract interactions are unavailable until SICRETY configuration is verified.</p>{tool==='vrf' && <Link className="button primary" to="/vrf">Native VRF overview</Link>}</div></div>
   }
