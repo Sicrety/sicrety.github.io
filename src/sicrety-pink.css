@@ -180,3 +180,12 @@
 @media(max-width:480px){.sicrety-pink .pink-home .copy{width:70%;padding-left:4px}.sicrety-pink .pink-home .hero-photo{width:65%;opacity:.55}.sicrety-pink .pink-home .hero-left{min-height:450px}}
 
 .sicrety-pink .sicrety-compat-tile{display:grid;gap:5px;margin:15px 0 0;padding:16px 20px;background:#fff;border:1px solid #eed7e3;border-radius:14px;color:#191219}.sicrety-pink .sicrety-compat-tile strong{font-size:19px;color:#d0004a}.sicrety-pink .sicrety-compat-tile small{color:#695963}
+
+/* V013: shared application surfaces */
+.sicrety-pink .pink-main .product-panel{border-color:#eadde5;background:#fff;color:#191219;border-radius:18px;box-shadow:0 8px 25px #5300240a}
+.sicrety-pink .pink-main .product-panel input,.sicrety-pink .pink-main .product-panel select{accent-color:#ed0054;color:#191219}
+.sicrety-pink .pink-main .rabbit-swap-amount input{color:#191219!important}
+.sicrety-pink .pink-main .rabbit-swap-action:disabled{background:#f5dce6;color:#8c3958;cursor:not-allowed;box-shadow:none}
+.sicrety-pink .pink-main .rabbit-token-menu button:hover{background:#fff0f6}
+.sicrety-pink .pink-header nav button:focus-visible,.sicrety-pink .pink-sidebar button:focus-visible{outline-offset:1px}
+.sicrety-pink .pink-sidebar button:hover:not(.active){background:#fff0f6;color:#c90049}

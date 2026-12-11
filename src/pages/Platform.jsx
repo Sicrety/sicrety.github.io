@@ -19,7 +19,7 @@ import RabbitFXPanel from '../components/RabbitFXPanel'
 import RabbitAnimalDrawPanel from '../components/RabbitAnimalDrawPanel'
 
 const tools = {
-  'animal-draw-pool': { icon: Coins, label: 'ANIMAL DRAW POOL', title: 'Animal Draw Liquidity', intro: 'Track capital, profits, losses and available liquidity withdrawals in the V5 testnet laboratory.' },
+  'animal-draw-pool': { icon: Coins, label: 'ANIMAL DRAW POOL', title: 'Animal Draw Liquidity', intro: 'Track capital, profits, losses and available liquidity withdrawals after the service is configured.' },
   'animal-draw': { icon: ShieldCheck, label: 'ANIMAL DRAW', title: 'Animal Draw · planned', intro: 'Planned drawing interface. Network and rules pending.' },
   fx: {
     icon: Coins,
@@ -497,7 +497,7 @@ function ToolPanel({ tool, walletState, walletProvider, onConnect, onSwitchNetwo
 
 export default function Platform({ walletState, walletProvider, onConnect, onAddNetwork, toast }) {
   const { tool } = useParams()
-  const activeTool = tools[tool] ? tool : null
+  const activeTool = Object.hasOwn(tools, tool) ? tool : null
   const navigate = useNavigate()
 
   const {
@@ -599,7 +599,7 @@ export default function Platform({ walletState, walletProvider, onConnect, onAdd
 
             <p>
               {platformNetwork === 'testnet'
-                ? 'Swap assets, manage liquidity, create tokens and access SICRETY network tools from one official Testnet workspace.'
+                ? 'Explore Swap, liquidity, token creation and network tools in the pre-launch Testnet workspace.'
                 : 'Access SICRETY application modules from one official workspace, with every service showing its real network availability.'}
             </p>
 
@@ -648,7 +648,7 @@ export default function Platform({ walletState, walletProvider, onConnect, onAdd
       </section>
 
       <section className="platform-v2-product">
-        <div className="shell platform-v2-product-head"><div><span className="section-kicker">PRODUCT SURFACE</span><h2>One product surface. Every module in one place.</h2></div><p>The Platform is a first-class part of SICRETY, while SICRETYChain.org remains the source of truth for network status, releases and documentation.</p></div>
+        <div className="shell platform-v2-product-head"><div><span className="section-kicker">PRODUCT SURFACE</span><h2>One product surface. Every module in one place.</h2></div><p>The Platform is a first-class part of SICRETY, while the official portal remains the source of truth for network status, releases and documentation.</p></div>
         <div className="shell platform-v2-grid">
           {visibleTools.map((key, index) => { const Icon = tools[key].icon; return <Link to={`/platform/${key}`} key={key}><span>0{index + 1}</span><div><Icon size={21} /><em>{platformModuleStatus(platformNetwork, key)}</em></div><h3>{tools[key].title}</h3><p>{tools[key].intro}</p><b>Open module <ArrowRight size={14} /></b></Link> })}
         </div>
@@ -656,8 +656,8 @@ export default function Platform({ walletState, walletProvider, onConnect, onAdd
 
       <section className="platform-v2-stack">
         <div className="shell platform-v2-stack-grid">
-          <div><span className="section-kicker">THE SICRETY STACK</span><h2>Applications above. Protocol below.</h2><p>SICRETY Platform uses the same wallet, RPC, EVM, EROS and P2P interfaces. Public network configuration is pending.</p><Link className="inline-link light-link" to="/lcq">Understand LCQ <ArrowRight size={14} /></Link></div>
-          <div className="platform-v2-stack-rail"><div><small>05</small><span>APPLICATIONS</span><strong>{platformNetwork === 'testnet' ? 'Swap · Liquidity · Factory · Native VRF · Launchpool' : 'Swap · Liquidity · Staking · Bridge · P2P · Launchpool · Factory'}</strong></div><i /><div><small>04</small><span>WALLET & RPC</span><strong>EVM wallet · WalletConnect · JSON-RPC</strong></div><i /><div><small>03</small><span>EXECUTION</span><strong>EVM · transactions · smart contracts</strong></div><i /><div className="accent"><small>02</small><span>CONSENSUS</span><strong>LCQ · producer · committee</strong></div><i /><div><small>01</small><span>NETWORK</span><strong>P2P · nodes · mining</strong></div></div>
+          <div><span className="section-kicker">THE SICRETY STACK</span><h2>Applications above. Protocol below.</h2><p>SICRETY Platform uses the same wallet, RPC, EVM, EROS and P2P interfaces. Public network configuration is pending.</p><Link className="inline-link light-link" to="/eros">Understand EROS <ArrowRight size={14} /></Link></div>
+          <div className="platform-v2-stack-rail"><div><small>05</small><span>APPLICATIONS</span><strong>{platformNetwork === 'testnet' ? 'Swap · Liquidity · Factory · Native VRF · Launchpool' : 'Swap · Liquidity · Staking · Bridge · P2P · Launchpool · Factory'}</strong></div><i /><div><small>04</small><span>WALLET & RPC</span><strong>EVM wallet · WalletConnect · JSON-RPC</strong></div><i /><div><small>03</small><span>EXECUTION</span><strong>EVM · transactions · smart contracts</strong></div><i /><div className="accent"><small>02</small><span>CONSENSUS</span><strong>EROS · eligibility · producer</strong></div><i /><div><small>01</small><span>NETWORK</span><strong>P2P · nodes · mining</strong></div></div>
         </div>
       </section>
 

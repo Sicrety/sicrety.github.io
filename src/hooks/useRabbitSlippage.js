@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 
-export const RABBIT_SLIPPAGE_STORAGE_KEY = 'rabbit-platform-slippage-bps'
+export const RABBIT_SLIPPAGE_STORAGE_KEY = 'sicrety-platform-slippage-bps'
 export const DEFAULT_RABBIT_SLIPPAGE_BPS = 50
 export const MIN_RABBIT_SLIPPAGE_BPS = 1
 export const MAX_RABBIT_SLIPPAGE_BPS = 5_000
@@ -34,10 +34,10 @@ export function useRabbitSlippage() {
     }
 
     window.addEventListener('storage', sync)
-    window.addEventListener('rabbit-slippage-change', sync)
+    window.addEventListener('sicrety-slippage-change', sync)
     return () => {
       window.removeEventListener('storage', sync)
-      window.removeEventListener('rabbit-slippage-change', sync)
+      window.removeEventListener('sicrety-slippage-change', sync)
     }
   }, [])
 
@@ -46,7 +46,7 @@ export function useRabbitSlippage() {
     setSlippageState(normalized)
     if (typeof window !== 'undefined') {
       window.localStorage.setItem(RABBIT_SLIPPAGE_STORAGE_KEY, String(normalized))
-      window.dispatchEvent(new Event('rabbit-slippage-change'))
+      window.dispatchEvent(new Event('sicrety-slippage-change'))
     }
   }
 

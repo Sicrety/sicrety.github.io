@@ -28,3 +28,5 @@ dist-ssr
 *.before-*
 *.navbar-backup
 *.backup
+
+.sicrety-public/

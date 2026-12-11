@@ -7,7 +7,7 @@ import {
   readTokenMetadata,
 } from '../lib/rabbitSwap'
 
-const STORAGE_KEY = 'rabbit.swap.testnet.importedTokens.v1'
+const STORAGE_KEY = 'sicrety.swap.testnet.importedTokens.v1'
 const ZERO_ADDRESS = '0x0000000000000000000000000000000000000000'
 const FACTORY_REFRESH_MS = 20_000
 

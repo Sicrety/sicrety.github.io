@@ -272,6 +272,7 @@ export default function RabbitSwapPanel({
   else if (walletConnectNeedsEnable) { actionLabel = `Enable ${fromToken.symbol} for SICRETY Swap`; actionDisabled = false }
   else if (needsApproval) { actionLabel = `Approve & swap ${fromToken.symbol}`; actionDisabled = false }
   else if (amountIn > 0n && quote) { actionLabel = `Swap ${fromToken.symbol} → ${toToken.symbol}`; actionDisabled = false }
+  if (!testnetBeta) { actionLabel = 'Awaiting deployment'; actionDisabled = true }
   if (pending) { actionLabel = pending; actionDisabled = true }
 
   async function ensureInputApproval(plan) {
@@ -405,6 +406,7 @@ export default function RabbitSwapPanel({
   }
 
   async function handleAction() {
+    if (!testnetBeta) return toast?.('SICRETY Swap: contracts are not configured yet.')
     if (!connected) return onConnect?.()
     if (wrongNetwork) return onSwitchNetwork?.(NETWORKS[networkKey])
     if (!quote || !minimumOut || !path || amountIn <= 0n || pending) return
@@ -510,7 +512,7 @@ export default function RabbitSwapPanel({
         <div className="rabbit-swap-field-label"><label>To</label><small>{loadingQuote ? 'Reading quote…' : 'Estimated output'}</small></div>
         <div className="rabbit-swap-field-main">
           <TokenSelector token={toToken} tokens={tokens} open={openSelector === 'to'} otherToken={fromToken} onToggle={() => setOpenSelector(openSelector === 'to' ? null : 'to')} onClose={() => setOpenSelector(null)} onImportToken={testnetBeta ? handleImportToken : undefined} onSelect={(key) => { setToKey(key); setOpenSelector(null); setQuote(null) }} />
-          <div className="rabbit-swap-amount"><input value={outputText} readOnly placeholder="0.00" aria-label="Estimated received amount" /><small>{toToken?.native ? 'Native asset' : `${toToken?.decimals} decimals`}</small></div>
+          <div className="rabbit-swap-amount"><input value={outputText} readOnly placeholder={testnetBeta ? "0.00" : "—"} aria-label="Estimated received amount" /><small>{toToken?.native ? 'Native asset' : `${toToken?.decimals} decimals`}</small></div>
         </div>
       </div>
 

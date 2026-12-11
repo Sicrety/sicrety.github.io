@@ -345,7 +345,8 @@ export default function App() {
             <Route path="/" element={<Page><Home walletState={walletState} walletProvider={provider} onConnect={openWallet} onAddNetwork={switchNetwork} toast={toast} /></Page>} />
             <Route path="/testnet" element={<Page><SicretyNetworkInfo /></Page>} />
             <Route path="/mainnet" element={<Page><SicretyNetworkInfo /></Page>} />
-            <Route path="/lcq" element={<Page><SicretyNetworkInfo /></Page>} />
+            <Route path="/lcq" element={<Navigate to="/eros" replace />} />
+            <Route path="/eros" element={<Page><SicretyNetworkInfo /></Page>} />
             <Route path="/mining" element={<Page><SicretyNetworkInfo /></Page>} />
             <Route path="/nodes" element={<Page><SicretyNetworkInfo /></Page>} />
             <Route path="/developers" element={<Page><SicretyNetworkInfo /></Page>} />
@@ -355,19 +356,9 @@ export default function App() {
             <Route path="/vrf" element={<Page><SicretyNetworkInfo /></Page>} />
             <Route path="/platform/vrf" element={<Page><SicretyNetworkInfo /></Page>} />
             <Route path="/platform/:tool" element={<Page><Platform walletState={walletState} walletProvider={provider} onConnect={openWallet} onAddNetwork={switchNetwork} toast={toast} /></Page>} />
-            <Route
-              path="/embed/swap"
-              element={
-                <ExplorerSwap
-                  walletState={walletState}
-                  walletProvider={provider}
-                  onConnect={openWallet}
-                  onSwitchNetwork={switchNetwork}
-                  toast={toast}
-                />
-              }
-            />
-            <Route path="/rab" element={<Page><SicretyNetworkInfo /></Page>} />
+            <Route path="/embed/swap" element={<Navigate to="/platform/swap" replace />} />
+            <Route path="/rab" element={<Navigate to="/native-asset" replace />} />
+            <Route path="/native-asset" element={<Page><SicretyNetworkInfo /></Page>} />
             <Route path="/security" element={<Page><SicretyNetworkInfo /></Page>} />
             <Route path="/releases" element={<Page><SicretyNetworkInfo /></Page>} />
             <Route path="/about" element={<Page><About /></Page>} />
@@ -376,59 +367,13 @@ export default function App() {
             <Route path="/privacy-policy" element={<Page><SicretyNetworkInfo /></Page>} />
             <Route path="/terms-and-conditions" element={<Page><SicretyNetworkInfo /></Page>} />
             <Route path="/risk-disclosure" element={<Page><SicretyNetworkInfo /></Page>} />
-            <Route
-              path="/embed/liquidity"
-              element={
-                <ExplorerPlatformTools
-                  tool="liquidity"
-                  toast={toast}
-                />
-              }
-            />
-            <Route
-              path="/embed/factory"
-              element={
-                <ExplorerPlatformTools
-                  tool="factory"
-                  toast={toast}
-                />
-              }
-            />
-            <Route
-              path="/embed/faucet"
-              element={
-                <ExplorerPlatformTools
-                  tool="faucet"
-                  toast={toast}
-                />
-              }
-            />
-            <Route
-              path="/embed/launchpool"
-              element={<ExplorerPlatformTools tool="launchpool" toast={toast} />}
-            />
-            <Route
-              path="/embed/vrf"
-              element={<ExplorerPlatformTools tool="vrf" toast={toast} />}
-            />
-            <Route
-              path="/embed/mining"
-              element={<SicretyNetworkInfo />}
-            />
-            <Route
-              path="/launchpool/*"
-              element={
-                <Page>
-                  <RabbitLaunchpoolPanel
-                    walletState={walletState}
-                    walletProvider={provider}
-                    onConnect={openWallet}
-                    onSwitchNetwork={switchNetwork}
-                    toast={toast}
-                  />
-                </Page>
-              }
-            />
+            <Route path="/embed/liquidity" element={<Navigate to="/platform/liquidity" replace />} />
+            <Route path="/embed/factory" element={<Navigate to="/platform/factory" replace />} />
+            <Route path="/embed/faucet" element={<Navigate to="/platform/faucet" replace />} />
+            <Route path="/embed/launchpool" element={<Navigate to="/platform/launchpool" replace />} />
+            <Route path="/embed/vrf" element={<Navigate to="/vrf" replace />} />
+            <Route path="/embed/mining" element={<Navigate to="/mining" replace />} />
+            <Route path="/launchpool/*" element={<Navigate to="/platform/launchpool" replace />} />
             <Route path="*" element={<Page><NotFound /></Page>} />
           </Routes>
         </AnimatePresence>

@@ -7,7 +7,7 @@ export default function PlatformNetworkSwitch({
   return (
     <div
       className="platform-network-switch"
-      aria-label="Rabbit Platform network"
+      aria-label="SICRETY Platform network"
     >
       {Object.values(PLATFORM_NETWORKS).map((network) => (
         <button
