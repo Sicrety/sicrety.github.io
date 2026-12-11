@@ -1,5 +1,5 @@
 const META = {
-  '/club': ['SICRETY Club — Coming soon', 'A new space within the SICRETY ecosystem, currently in development.'],
+  '/club': ['SICRETY Club — NFT Membership', 'A planned private digital club for adult creators and NFT members. Pre-launch preview.'],
   '/': ['SICRETY — Privacy is Freedom.', 'Permissionless EVM Layer 1 powered by EROS Consensus.'],
   '/testnet': ['SICRETY Testnet — Chain ID pending', 'Public testnet configuration and launch information. Wallet access is not enabled.'],
   '/mainnet': ['SICRETY Mainnet — Chain ID pending', 'SICRETY Mainnet is the production network planned after public Testnet validation.'],

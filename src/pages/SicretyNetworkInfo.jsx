@@ -1,7 +1,6 @@
 import { Link, useLocation } from 'react-router-dom'
 
 const info = {
-  '/club': ['SICRETY Club', 'A new space within the SICRETY ecosystem. Coming soon.', [['In development','Club features and launch details will be announced when available.']]],
   '/testnet': ['Public Testnet', 'The public testing network is being prepared. Wallet connections, RPC and public services remain disabled in this preview.', [['Network configuration','Chain ID, RPC, WebSocket and explorer will be published after validation.'],['Participation','Mining and node software will be released with verified downloads.'],['Applications','Test assets and deployed contract addresses will be published before activation.']]],
   '/mainnet': ['Mainnet', 'Production launch follows public testnet validation.', [['Execution','EVM Layer 1.'],['Consensus','EROS.'],['Launch gates','Network configuration, software and security verification are pending.']]],
   '/eros': ['EROS Consensus', 'One wallet. One fair chance. Admission and producer selection are distinct protocol steps.', [['Eligibility','Valid work establishes eligibility under protocol rules.'],['Selection','Equal selection opportunity for eligible wallets is the design objective.'],['Production','Target block interval: 5 seconds. Planned block reward allocation: 100% to the producer.']]],
