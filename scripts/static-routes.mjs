@@ -6,6 +6,7 @@ const routes = [
   '/about',
   '/community',
   '/club',
+  '/draw',
   '/developers',
   '/docs',
   '/embed/factory',
