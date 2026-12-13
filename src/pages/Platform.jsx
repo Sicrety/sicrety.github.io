@@ -1,4 +1,5 @@
 import './sicrety-platform.css'
+import SicySaleBanner from '../components/SicySaleBanner'
 import { useEffect } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import {
@@ -285,6 +286,7 @@ export default function Platform({ walletState, walletProvider, onConnect, onAdd
 
   return (
     <main className="sicrety-platform-overview">
+      <SicySaleBanner/>
       <section className="platform-v2-hero">
         <div className="shell platform-v2-hero-grid">
           <div className="platform-v2-copy">

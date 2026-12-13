@@ -21,6 +21,7 @@ import {
 } from './lib/wallet'
 import { connectWalletConnect } from './lib/walletconnect'
 
+const SicyGenesisSale = lazy(() => import('./pages/SicyGenesisSale'))
 const SicretyDraw = lazy(() => import('./pages/SicretyDraw'))
 const SicretyClub = lazy(() => import('./pages/SicretyClub'))
 const Home = lazy(() => import('./pages/Home'))
@@ -300,6 +301,7 @@ export default function App() {
             <Route path="/nodes" element={<Page><SicretyNetworkInfo /></Page>} />
             <Route path="/developers" element={<Page><SicretyNetworkInfo /></Page>} />
             <Route path="/docs" element={<Page><SicretyNetworkInfo /></Page>} />
+            <Route path="/genesis-sale" element={<Page><SicyGenesisSale /></Page>} />
             <Route path="/draw" element={<Page><SicretyDraw /></Page>} />
             <Route path="/club" element={<Page><SicretyClub /></Page>} />
             <Route path="/community" element={<Page><SicretyNetworkInfo /></Page>} />

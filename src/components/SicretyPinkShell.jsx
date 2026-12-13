@@ -7,7 +7,7 @@ import '../sicrety-pink.css'
 export const routes = {Home:'/','Sicrety Draw':'/draw','SICRETY Draw Liquidity':'/platform/draw-liquidity',Swap:'/platform/swap',Liquidity:'/platform/liquidity','Token Factory':'/platform/factory',Launchpool:'/platform/launchpool','Global Markets':'/platform/global-markets',FX:'/platform/fx','Native VRF':'/platform/vrf',Faucet:'/platform/faucet',Nodes:'/nodes',Mining:'/mining',Consensus:'/eros',Analytics:'/status',Documentation:'/docs',Docs:'/docs',Whitepaper:'/whitepaper',Security:'/security',About:'/about',Platform:'/platform'}
 export function usePinkNavigation(){const navigate=useNavigate();return (e)=>{const b=e.target.closest?.('[data-preview]');if(!b)return;const route=routes[b.dataset.preview];if(route){e.preventDefault();navigate(route)}}}
 const institutional = [
- {label:'Network',links:[['Testnet','/testnet'],['Mainnet','/mainnet'],['SICY','/native-asset'],['Network Status','/status'],['Nodes','/nodes']]},
+ {label:'Network',links:[['Testnet','/testnet'],['Mainnet','/mainnet'],['SICY','/native-asset'],['Genesis Sale','/genesis-sale'],['Network Status','/status'],['Nodes','/nodes']]},
  {label:'Technology',links:[['EROS Consensus','/eros'],['Mining','/mining'],['Native VRF','/platform/vrf'],['Security','/security']]},
  {label:'Build',links:[['Developers','/developers'],['Documentation','/docs'],['Releases','/releases'],['Faucet','/platform/faucet']]},
  {label:'Platform',to:'/platform'}, {label:'Community',to:'/community'}, {label:'Club',to:'/club'}, {label:'Whitepaper',to:'/whitepaper'},

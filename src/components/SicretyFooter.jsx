@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import './sicrety-footer.css'
 
 const groups = [
-  ['Network', [['Testnet','/testnet'], ['Mainnet','/mainnet'], ['SICY','/native-asset'], ['Network status','/status'], ['Nodes','/nodes']]],
+  ['Network', [['Testnet','/testnet'], ['Mainnet','/mainnet'], ['SICY','/native-asset'], ['Genesis Sale','/genesis-sale'], ['Network status','/status'], ['Nodes','/nodes']]],
   ['Technology', [['EROS Consensus','/eros'], ['Mining','/mining'], ['Native VRF','/platform/vrf'], ['Security','/security'], ['Whitepaper','/whitepaper']]],
   ['Build', [['Developers','/developers'], ['Documentation','/docs'], ['Releases','/releases'], ['Faucet','/platform/faucet']]],
   ['Platform', [['SICRETY Draw','/draw'], ['SICRETY Draw Liquidity','/platform/draw-liquidity'], ['Swap','/platform/swap'], ['Liquidity','/platform/liquidity'], ['Token Factory','/platform/factory'], ['Launchpool','/platform/launchpool'], ['Global Markets','/platform/global-markets'], ['FX','/platform/fx']]],

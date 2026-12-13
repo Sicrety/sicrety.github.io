@@ -1,4 +1,5 @@
 const META = {
+  '/genesis-sale': ['SICY Genesis Sale — SICRETY', 'Proposed initial sale for Mainnet liquidity formation. No purchases or payments available.'],
   '/draw': ['SICRETY Draw — Game Preview', 'Explore 25 characters and planned verifiable randomness. Pre-launch preview.'],
   '/club': ['SICRETY Club — NFT Membership', 'A planned private digital club for adult creators and NFT members. Pre-launch preview.'],
   '/': ['SICRETY — Privacy is Freedom.', 'Permissionless EVM Layer 1 powered by EROS Consensus.'],

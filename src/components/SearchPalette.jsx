@@ -3,6 +3,7 @@ import { Search, X } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 
 const items = [
+  ['SICY Genesis Sale', 'Planned Mainnet liquidity formation · no purchases available', '/genesis-sale'],
   ['SICRETY Draw', '25-symbol draw game · preview', '/draw'],
   ['SICRETY Draw Liquidity', 'Planned module · inactive', '/platform/draw-liquidity'],
   ['SICRETY Platform', 'Application previews; services pending deployment', '/platform'],
