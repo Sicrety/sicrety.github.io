@@ -23,6 +23,7 @@ import { connectWalletConnect } from './lib/walletconnect'
 
 const SicyGenesisSale = lazy(() => import('./pages/SicyGenesisSale'))
 const SicretyDraw = lazy(() => import('./pages/SicretyDraw'))
+const ClubExperience = lazy(() => import('./pages/ClubExperience'))
 const SicretyClub = lazy(() => import('./pages/SicretyClub'))
 const Home = lazy(() => import('./pages/Home'))
 const Platform = lazy(() => import('./pages/Platform'))
@@ -304,6 +305,9 @@ export default function App() {
             <Route path="/genesis-sale" element={<Page><SicyGenesisSale /></Page>} />
             <Route path="/draw" element={<Page><SicretyDraw /></Page>} />
             <Route path="/club" element={<Page><SicretyClub /></Page>} />
+            <Route path="/club/member" element={<Page><ClubExperience role="member" /></Page>} />
+            <Route path="/club/creator" element={<Page><ClubExperience role="creator" /></Page>} />
+            <Route path="/club/business" element={<Page><ClubExperience role="business" /></Page>} />
             <Route path="/community" element={<Page><SicretyNetworkInfo /></Page>} />
             <Route path="/platform" element={<Page><Platform walletState={walletState} walletProvider={provider} onConnect={openWallet} onAddNetwork={switchNetwork} toast={toast} /></Page>} />
             <Route path="/vrf" element={<Navigate to="/platform/vrf" replace />} />
