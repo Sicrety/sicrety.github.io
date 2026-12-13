@@ -3,7 +3,7 @@ import { Search, X } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 
 const items = [
-  ['SICRETY Draw', '25-character collection · preview', '/draw'],
+  ['SICRETY Draw', '25-symbol draw game · preview', '/draw'],
   ['SICRETY Draw Liquidity', 'Planned module · inactive', '/platform/draw-liquidity'],
   ['SICRETY Platform', 'Application previews; services pending deployment', '/platform'],
   ['SICRETY Testnet', 'First public network · Chain ID pending', '/testnet'],

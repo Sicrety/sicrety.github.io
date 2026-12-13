@@ -17,7 +17,7 @@ import { SicretyLaunchPreview, SicretyFXPreview } from '../components/SicretyMar
 
 const tools = {
   'draw-liquidity': { icon: Coins, label: 'SICRETY DRAW LIQUIDITY', title: 'SICRETY Draw Liquidity', intro: 'Planned liquidity module. Contracts, accounting and risk disclosures are pending.' },
-  'draw': { icon: ShieldCheck, label: 'SICRETY DRAW', title: 'SICRETY Draw', intro: 'Explore the 25-character collection and planned EROS verifiable randomness.' },
+  'draw': { icon: ShieldCheck, label: 'SICRETY DRAW', title: 'SICRETY Draw', intro: 'Explore the 25-symbol draw game preview and planned EROS verifiable randomness.' },
   'global-markets': { icon: Coins, label: 'GLOBAL MARKETS', title: 'Global Markets', intro: 'Explore reference markets and world currencies. No live prices.' },
   fx: {
     icon: Coins,
@@ -345,8 +345,8 @@ export default function Platform({ walletState, walletProvider, onConnect, onAdd
         </div>
       </section>
 
-      <section className="sp-draw-feature shell" aria-label="SICRETY Draw collection">
-        <div><span className="section-kicker">SICRETY COLLECTION</span><h2>25 characters. One collection.</h2><p>Discover SICRETY Draw and its planned verifiable randomness. All financial services remain disabled.</p><div className="sp-draw-links"><Link to="/draw">Explore collection <ArrowRight size={16}/></Link><Link to="/platform/draw-liquidity">Draw Liquidity <ArrowRight size={16}/></Link></div></div>
+      <section className="sp-draw-feature shell" aria-label="SICRETY Draw game preview">
+        <div><span className="section-kicker">SICRETY DRAW</span><h2>25 Characters. One Game.</h2><p>Discover a character-based draw game concept with planned EROS Native VRF. No wagering or financial transactions are available.</p><div className="sp-draw-links"><Link to="/draw">Explore Game <ArrowRight size={16}/></Link><Link to="/platform/draw-liquidity">Draw Liquidity <ArrowRight size={16}/></Link></div></div>
         <div className="sp-draw-art">{['01','04','10','20'].map(number => <img key={number} src={`/sicrety-draw/characters/${number}.webp`} alt={`Character ${number}`} loading="lazy"/>)}</div>
       </section>
       <section className="platform-v2-product">
