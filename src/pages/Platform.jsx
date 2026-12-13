@@ -1,3 +1,4 @@
+import './sicrety-platform.css'
 import { useEffect } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import {
@@ -15,8 +16,8 @@ import { SicretyVrfPreview, SicretyFaucetPreview } from '../components/SicretySe
 import { SicretyLaunchPreview, SicretyFXPreview } from '../components/SicretyMarketPreview'
 
 const tools = {
-  'animal-draw-pool': { icon: Coins, label: 'ANIMAL DRAW POOL', title: 'Animal Draw Liquidity', intro: 'Track capital, profits, losses and available liquidity withdrawals after the service is configured.' },
-  'animal-draw': { icon: ShieldCheck, label: 'ANIMAL DRAW', title: 'Animal Draw · planned', intro: 'Planned drawing interface. Network and rules pending.' },
+  'draw-liquidity': { icon: Coins, label: 'SICRETY DRAW LIQUIDITY', title: 'SICRETY Draw Liquidity', intro: 'Planned liquidity module. Contracts, accounting and risk disclosures are pending.' },
+  'draw': { icon: ShieldCheck, label: 'SICRETY DRAW', title: 'SICRETY Draw', intro: 'Explore the 25-character collection and planned EROS verifiable randomness.' },
   'global-markets': { icon: Coins, label: 'GLOBAL MARKETS', title: 'Global Markets', intro: 'Explore reference markets and world currencies. No live prices.' },
   fx: {
     icon: Coins,
@@ -40,8 +41,8 @@ const tools = {
   },
 }
 
-const toolOrder = ['animal-draw-pool', 'swap', 'liquidity', 'staking', 'bridge', 'p2p', 'vrf', 'factory', 'global-markets', 'fx', 'launchpool', 'faucet']
-const testnetToolOrder = ['swap', 'liquidity', 'factory', 'global-markets', 'fx', 'launchpool', 'vrf', 'animal-draw', 'animal-draw-pool', 'faucet']
+const toolOrder = ['draw', 'draw-liquidity', 'swap', 'liquidity', 'staking', 'bridge', 'p2p', 'vrf', 'factory', 'global-markets', 'fx', 'launchpool', 'faucet']
+const testnetToolOrder = ['draw', 'draw-liquidity', 'swap', 'liquidity', 'factory', 'global-markets', 'fx', 'launchpool', 'vrf', 'faucet']
 
 
 function ToolPanel({ tool, walletState, walletProvider, onConnect, onSwitchNetwork, networkKey, toast }) {
@@ -49,7 +50,7 @@ function ToolPanel({ tool, walletState, walletProvider, onConnect, onSwitchNetwo
   if (tool === 'fx' || tool === 'global-markets') return <SicretyFXPreview key={`${networkKey}-${tool}`} networkKey={networkKey} initialTab={tool === 'fx' ? 'fx' : 'other'} />
   if (tool === 'vrf') return <SicretyVrfPreview key={networkKey} networkKey={networkKey} />
   if (tool === 'faucet') return <SicretyFaucetPreview key={networkKey} networkKey={networkKey} />
-  if (['animal-draw','animal-draw-pool'].includes(tool)) {
+  if (['draw','draw-liquidity'].includes(tool)) {
     const entry = tools[tool]; const Icon = entry.icon
     return <div className="product-panel"><div className="product-panel-title"><div><Icon size={20}/><span>{entry.label}</span></div><b>PRE-LAUNCH</b></div><div className="product-empty"><Icon size={34}/><h3>{entry.title}</h3><p>{entry.intro}</p><p>Public data and contract interactions are unavailable until SICRETY configuration is verified.</p></div></div>
   }
@@ -235,6 +236,8 @@ export default function Platform({ walletState, walletProvider, onConnect, onAdd
   const networkChainId = platformConfig.chainId
 
   useEffect(() => {
+    if (tool === 'draw' || tool === 'animal-draw') { navigate('/draw', { replace: true }); return }
+    if (tool === 'animal-draw-pool') { navigate('/platform/draw-liquidity', { replace: true }); return }
     const faucetUnavailable = false
     const bridgeUnavailable = tool === 'bridge' && platformNetwork === 'testnet'
     const deferredOnTestnet = platformNetwork === 'testnet' && (tool === 'staking' || tool === 'p2p')
@@ -275,13 +278,13 @@ export default function Platform({ walletState, walletProvider, onConnect, onAdd
     </button></aside>}</div>
           </section>
         </section>
-        <nav className="sicrety-extra-tools" aria-label="Additional applications">{visibleTools.filter(key => ['animal-draw', 'animal-draw-pool', 'bridge', 'staking', 'p2p'].includes(key)).map(key => <Link key={key} to={`/platform/${key}`} aria-current={activeTool === key ? 'page' : undefined}>{tools[key].title}</Link>)}</nav>
+        <nav className="sicrety-extra-tools" aria-label="Additional applications">{visibleTools.filter(key => ['draw', 'draw-liquidity', 'bridge', 'staking', 'p2p'].includes(key)).map(key => <Link key={key} to={key === 'draw' ? '/draw' : `/platform/${key}`} aria-current={activeTool === key ? 'page' : undefined}>{tools[key].title}</Link>)}</nav>
       </main>
     )
   }
 
   return (
-    <main>
+    <main className="sicrety-platform-overview">
       <section className="platform-v2-hero">
         <div className="shell platform-v2-hero-grid">
           <div className="platform-v2-copy">
@@ -337,22 +340,26 @@ export default function Platform({ walletState, walletProvider, onConnect, onAdd
           <div className="platform-v2-window">
             <div className="platform-v2-window-head"><div><img src="/sicrety-mark.webp" alt="" /><span><b>SICRETY PLATFORM</b><small>{networkName.toUpperCase()} WORKSPACE · CHAIN ID {networkChainId}</small></span></div><b>{platformConfig.status}</b></div>
             <div className="platform-v2-wallet"><div><span>CONNECTED WALLET</span><strong>{walletState?.account ? `${walletState.account.slice(0, 8)}…${walletState.account.slice(-6)}` : 'Not connected'}</strong></div><button onClick={onConnect}>{walletState?.account ? 'Manage' : 'Connect'}</button></div>
-            <div className="platform-v2-module-list">{visibleTools.map((key, index) => { const Icon = tools[key].icon; return <Link to={`/platform/${key}`} key={key}><span>0{index + 1}</span><Icon size={18} /><div><b>{tools[key].title}</b><small>{tools[key].intro}</small></div><em>{key === 'fx' ? 'EXPERIMENTAL' : platformModuleStatus(platformNetwork, key)}</em><ArrowUpRight size={15} /></Link> })}</div>
+            <div className="platform-v2-module-list">{visibleTools.map((key, index) => { const Icon = tools[key].icon; return <Link to={key === 'draw' ? '/draw' : `/platform/${key}`} key={key}><span>0{index + 1}</span><Icon size={18} /><div><b>{tools[key].title}</b><small>{tools[key].intro}</small></div><em>{key === 'fx' ? 'EXPERIMENTAL' : platformModuleStatus(platformNetwork, key)}</em><ArrowUpRight size={15} /></Link> })}</div>
           </div>
         </div>
       </section>
 
+      <section className="sp-draw-feature shell" aria-label="SICRETY Draw collection">
+        <div><span className="section-kicker">SICRETY COLLECTION</span><h2>25 characters. One collection.</h2><p>Discover SICRETY Draw and its planned verifiable randomness. All financial services remain disabled.</p><div className="sp-draw-links"><Link to="/draw">Explore collection <ArrowRight size={16}/></Link><Link to="/platform/draw-liquidity">Draw Liquidity <ArrowRight size={16}/></Link></div></div>
+        <div className="sp-draw-art">{['01','04','10','20'].map(number => <img key={number} src={`/sicrety-draw/characters/${number}.webp`} alt={`Character ${number}`} loading="lazy"/>)}</div>
+      </section>
       <section className="platform-v2-product">
         <div className="shell platform-v2-product-head"><div><span className="section-kicker">PRODUCT SURFACE</span><h2>One product surface. Every module in one place.</h2></div><p>The Platform is a first-class part of SICRETY, while the official portal remains the source of truth for network status, releases and documentation.</p></div>
         <div className="shell platform-v2-grid">
-          {visibleTools.map((key, index) => { const Icon = tools[key].icon; return <Link to={`/platform/${key}`} key={key}><span>0{index + 1}</span><div><Icon size={21} /><em>{platformModuleStatus(platformNetwork, key)}</em></div><h3>{tools[key].title}</h3><p>{tools[key].intro}</p><b>Open module <ArrowRight size={14} /></b></Link> })}
+          {visibleTools.map((key, index) => { const Icon = tools[key].icon; return <Link to={key === 'draw' ? '/draw' : `/platform/${key}`} key={key}><span>0{index + 1}</span><div><Icon size={21} /><em>{platformModuleStatus(platformNetwork, key)}</em></div><h3>{tools[key].title}</h3><p>{tools[key].intro}</p><b>Open module <ArrowRight size={14} /></b></Link> })}
         </div>
       </section>
 
       <section className="platform-v2-stack">
         <div className="shell platform-v2-stack-grid">
           <div><span className="section-kicker">THE SICRETY STACK</span><h2>Applications above. Protocol below.</h2><p>SICRETY Platform uses the same wallet, RPC, EVM, EROS and P2P interfaces. Public network configuration is pending.</p><Link className="inline-link light-link" to="/eros">Understand EROS <ArrowRight size={14} /></Link></div>
-          <div className="platform-v2-stack-rail"><div><small>05</small><span>APPLICATIONS</span><strong>{platformNetwork === 'testnet' ? 'Swap · Liquidity · Factory · Native VRF · Launchpool' : 'Swap · Liquidity · Staking · Bridge · P2P · Launchpool · Factory'}</strong></div><i /><div><small>04</small><span>WALLET & RPC</span><strong>EVM wallet · WalletConnect · JSON-RPC</strong></div><i /><div><small>03</small><span>EXECUTION</span><strong>EVM · transactions · smart contracts</strong></div><i /><div className="accent"><small>02</small><span>CONSENSUS</span><strong>EROS · eligibility · producer</strong></div><i /><div><small>01</small><span>NETWORK</span><strong>P2P · nodes · mining</strong></div></div>
+          <div className="platform-v2-stack-rail"><div><small>05</small><span>APPLICATIONS</span><strong>{platformNetwork === 'testnet' ? 'Draw · Draw Liquidity · Swap · Liquidity · Factory · Native VRF · Launchpool' : 'Draw · Draw Liquidity · Swap · Liquidity · Staking · Bridge · P2P · Launchpool · Factory'}</strong></div><i /><div><small>04</small><span>WALLET & RPC</span><strong>EVM wallet · WalletConnect · JSON-RPC</strong></div><i /><div><small>03</small><span>EXECUTION</span><strong>EVM · transactions · smart contracts</strong></div><i /><div className="accent"><small>02</small><span>CONSENSUS</span><strong>EROS · eligibility · producer</strong></div><i /><div><small>01</small><span>NETWORK</span><strong>P2P · nodes · mining</strong></div></div>
         </div>
       </section>
 

@@ -5,7 +5,7 @@ const groups = [
   ['Network', [['Testnet','/testnet'], ['Mainnet','/mainnet'], ['SICY','/native-asset'], ['Network status','/status'], ['Nodes','/nodes']]],
   ['Technology', [['EROS Consensus','/eros'], ['Mining','/mining'], ['Native VRF','/platform/vrf'], ['Security','/security'], ['Whitepaper','/whitepaper']]],
   ['Build', [['Developers','/developers'], ['Documentation','/docs'], ['Releases','/releases'], ['Faucet','/platform/faucet']]],
-  ['Platform', [['Swap','/platform/swap'], ['Liquidity','/platform/liquidity'], ['Token Factory','/platform/factory'], ['Launchpool','/platform/launchpool'], ['Global Markets','/platform/global-markets'], ['FX','/platform/fx']]],
+  ['Platform', [['SICRETY Draw','/draw'], ['SICRETY Draw Liquidity','/platform/draw-liquidity'], ['Swap','/platform/swap'], ['Liquidity','/platform/liquidity'], ['Token Factory','/platform/factory'], ['Launchpool','/platform/launchpool'], ['Global Markets','/platform/global-markets'], ['FX','/platform/fx']]],
   ['Project', [['Community','/community'], ['About','/about'], ['Privacy Policy','/privacy-policy'], ['Terms & Conditions','/terms-and-conditions'], ['Risk Disclosure','/risk-disclosure'], ['SICRETY Club (18+)','/club'], ['GitHub','https://github.com/Sicrety']]],
 ]
 
