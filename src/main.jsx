@@ -10,7 +10,7 @@ window.addEventListener('click', (event) => {
   const link = event.target instanceof Element ? event.target.closest('a[href]') : null
   if (!link) return
   const url = new URL(link.href, window.location.href)
-  if (url.origin !== window.location.origin && !['https://github.com/Sicrety', 'https://x.com/sicretychain', 'https://www.reddit.com/r/SicretyChain/', 'https://discord.gg/xPs6Dx5Tx', 'https://www.youtube.com/@sicretychain', 'https://www.tiktok.com/@sicretychain', 'https://bscscan.com/token/0x55d398326f99059ff775485246999027b3197955'].includes(url.href)) {
+  if (url.origin !== window.location.origin && !['https://github.com/Sicrety', 'https://x.com/sicretychain', 'https://discord.gg/xPs6Dx5Tx', 'https://www.youtube.com/@sicretychain', 'https://www.tiktok.com/@sicretychain', 'https://bscscan.com/token/0x55d398326f99059ff775485246999027b3197955'].includes(url.href)) {
     event.preventDefault()
     event.stopImmediatePropagation()
   }
