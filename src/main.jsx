@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 import App from './App'
 import './styles.css'
+import './sicrety-theme.css'
 
 // Design-only preview: prevent navigation to inherited external services.
 window.addEventListener('click', (event) => {
