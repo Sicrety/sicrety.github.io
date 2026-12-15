@@ -26,6 +26,7 @@ import './member-media-studio.css'
 import {canViewProfile,DEMO_MEMBERSHIP} from './member-privacy.mjs'
 import './member-privacy.css'
 import './member-posts-pro.css'
+import './club-premium-layout.css'
 import EmojiField from './EmojiField'
 import {postMedia,seedDetails,canViewPost} from './posts-pro.mjs'
 const pics=[];const mediaBySlot=Object.fromEntries(pics.map(p=>[p.id,p]));
