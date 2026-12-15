@@ -11,5 +11,5 @@ export function saveProduct(state,input){
  const record={id,title,category,description,sku,locationId,stock:Number(raw),active:!!input.active,paymentPrices:prices,cover};
  return {...state,products:[...(state.products||[]).filter(x=>x.id!==id),record]};
 }
-export function removeProduct(state,id){return {...state,products:(state.products||[]).filter(x=>x.id!==id)};}
+export function removeProduct(state,id){if((state.campaigns||[]).some(c=>c.target===`products:${id}`))throw Error('Remove linked campaigns first');return {...state,products:(state.products||[]).filter(x=>x.id!==id)};}
 export function visibleProducts(state,owner=false){return (state.products||[]).filter(p=>owner||(p.active&&(!p.locationId||state.locations?.some(l=>l.id===p.locationId&&l.active))));}
