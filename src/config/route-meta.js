@@ -1,6 +1,7 @@
 const META = {
   '/genesis-sale': ['SICY Genesis Sale — SICRETY', 'Proposed initial sale for Mainnet liquidity formation. No purchases or payments available.'],
   '/draw': ['SICRETY Draw — Game Preview', 'Explore 25 characters and planned verifiable randomness. Pre-launch preview.'],
+  '/club/login': ['SICRETY Club — Login', 'Choose a membership experience. Authentication and NFT verification are not yet active.'],
   '/club/member': ['SICRETY Club — Member Experience', 'Fictional interactive preview. No live accounts or transactions.'],
   '/club/creator': ['SICRETY Club — Creator Experience', 'Fictional interactive preview. No live accounts or transactions.'],
   '/club/business': ['SICRETY Club — Business Experience', 'Fictional interactive preview. No live accounts or transactions.'],

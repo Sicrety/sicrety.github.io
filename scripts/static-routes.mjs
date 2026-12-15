@@ -6,6 +6,7 @@ const routes = [
   '/about',
   '/community',
   '/club',
+  '/club/login',
   '/club/member',
   '/club/creator',
   '/club/business',
