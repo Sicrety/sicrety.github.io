@@ -1,5 +1,5 @@
 export const MEMBER_GROUPS=Object.freeze([
- ['Social',['Feed','Profile','Friends & Following','Friend Messages','Saved Posts','Communities','Stories','Notifications']],
+ ['Social',['Feed','Profile','Friends & Following','Friend Messages','Saved Posts','Stories','Notifications']],
  ['Discover',['Search','Nearby','Professional Services','Events','Bookings','Live & Calls']],
  ['Web3',['Marketplace','My NFTs','Wallet','Subscriptions']],
  ['Account',['Privacy']]
