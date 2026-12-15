@@ -1,5 +1,5 @@
 import {validateOfferPayments} from './club-economy.mjs';
-export const PRO_TABS=['Creator Studio','My Showcase','My Plans','My Services','Availability','Subscribers','Live Studio','Web3 Studio','Payment Assets','Benefits','Marketing','Events','Presence','Earnings'];
+export const PRO_TABS=['Creator Studio','My Showcase','My Plans','My Services','Availability','Subscribers','Live Studio','Web3 Studio','Payment Assets','Benefits','Marketing','Events','Presence','Professional Settings','Earnings'];
 export const emptyPro=()=>({plans:[],services:[],slots:[],subscribers:[],communities:[],assets:[],paymentTokens:[],benefits:[],campaigns:[],events:[],presence:{status:'online',visible:true,available:false}});
 const clean=(s,n=120)=>String(s??'').trim().slice(0,n);
 export function saveProItem(state,kind,item){
