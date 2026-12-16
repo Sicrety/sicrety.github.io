@@ -1,6 +1,7 @@
 """Pure helpers: translate whole phrases while preserving literal protocol values."""
 import collections
 import re
+import unicodedata
 
 # ASCII letter boundaries allow a protected symbol directly adjacent to CJK text.
 # Longest terms first; exact original spelling is restored after translation.
@@ -13,8 +14,33 @@ def tokens(value):
     return collections.Counter(m.group(0) for m in PROTECTED.finditer(value))
 
 
+def words(text):
+    return ''.join(c if unicodedata.category(c)[0] in 'LMN' or c == '_' else ' ' for c in unicodedata.normalize('NFC', text).lower()).split()
+
+
+def repeated(text):
+    a = words(text)
+    for n in range(1, min(12, len(a)//3)+1):
+        for i in range(len(a)-3*n+1):
+            if a[i:i+n] == a[i+n:i+2*n] == a[i+2*n:i+3*n]:
+                return True
+    return False
+
+
+def char_loop(text):
+    return any(unicodedata.category(m.group(1))[0] in 'LM' for m in re.finditer(r'(.)\1{11,}',text))
+
+
+def quality_issue(source, result):
+    if not isinstance(result, str) or not result.strip(): return 'empty'
+    if len(result) > max(60,len(source)*5+20): return 'expansion'
+    if repeated(result) and not repeated(source): return 'repetition'
+    if char_loop(result) and not char_loop(source): return 'character-loop'
+    return None
+
+
 def valid(source, result):
-    return isinstance(result, str) and bool(result.strip()) and tokens(source) == tokens(result)
+    return not quality_issue(source,result) and tokens(source) == tokens(result)
 
 
 def _code(i):

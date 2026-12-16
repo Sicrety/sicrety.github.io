@@ -20,4 +20,10 @@ class ProtectionTests(unittest.TestCase):
     def test_placeholder_reordered(self):
         self.assertTrue(valid('Hello {{0}}, amount {{1}} USDX','Saldo {{1}} USDX, olá {{0}}'))
         self.assertFalse(valid('Hello {{0}}, amount {{1}} USDX','Saldo {{1}} USDX'))
+    def test_quality_loops(self):
+        self.assertFalse(valid('Business','Business Business Business'))
+        self.assertFalse(valid('Find your','Find your '*100))
+        self.assertFalse(valid('Word','字'*100))
+        self.assertTrue(valid('Minimum 5 BSC-USD','En az 5 BSC-USD'))
+        self.assertIsNone(translate_protected('Business',lambda _: 'Business Business Business'))
 if __name__=='__main__':unittest.main()

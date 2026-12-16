@@ -2,6 +2,7 @@ import ts from 'typescript';
 import fs from 'node:fs';
 import path from 'node:path';
 import {MEMBER_GROUPS} from '../../src/club/member-nav.mjs';
+import {TEAM} from '../../src/club/business.mjs';
 import {BUSINESS_TABS,TEAM_ROLES} from '../../src/club/business-workspace.mjs';
 import {PRO_TABS} from '../../src/club/creator-pro.mjs';
 import {DAYS} from '../../src/club/pro-availability.mjs';
@@ -9,7 +10,7 @@ import {STAFF_STATUS} from '../../src/club/team-permissions.mjs';
 import {APPOINTMENT_STATES} from '../../src/club/business-calendar.mjs';
 import {CLUB_MEMBERSHIP_PRICES} from '../../src/config/club-membership-pricing.mjs';
 import {HOME_FILTERS} from '../../src/club/showcase.mjs';
-export function systemKeys(){const keys=new Set([...CLUB_MEMBERSHIP_PRICES.flatMap(t=>[t.name,t.description]),...MEMBER_GROUPS.flatMap(([g,t])=>[g,...t]),...BUSINESS_TABS,...TEAM_ROLES,...PRO_TABS,...DAYS,...STAFF_STATUS,...APPOINTMENT_STATES,...HOME_FILTERS,'Professional','Home','Messages','Discover services','Member','Creator','Business','Recent','Faces','Hearts','Reactions','Lifestyle','Nature','Travel','Active','Inactive','Closed','Open','By appointment','Hours not configured','start','end','Product name','Category','SKU','Stock quantity','Display name','Professional specialty','Custom job title','Time zone (IANA)','City','Country','Public region (optional)','View','Preview','Save changes on this browser only.']);
+export function systemKeys(){const keys=new Set([...TEAM.flatMap(p=>[p.gender,p.mode,p.category,p.title]),'Team & services','Overview','Reservations & finance','Hours','Gender','Mode','Other identities','Not specified','Local preview updated. Not saved to a server.','Customer','Assigned staff',...CLUB_MEMBERSHIP_PRICES.flatMap(t=>[t.name,t.description]),...MEMBER_GROUPS.flatMap(([g,t])=>[g,...t]),...BUSINESS_TABS,...TEAM_ROLES,...PRO_TABS,...DAYS,...STAFF_STATUS,...APPOINTMENT_STATES,...HOME_FILTERS,'Professional','Home','Messages','Discover services','Member','Creator','Business','Recent','Faces','Hearts','Reactions','Lifestyle','Nature','Travel','Active','Inactive','Closed','Open','By appointment','Hours not configured','start','end','Product name','Category','SKU','Stock quantity','Display name','Professional specialty','Custom job title','Time zone (IANA)','City','Country','Public region (optional)','View','Preview','Save changes on this browser only.']);
  for(const name of fs.readdirSync('src/club')){if(!/\.(?:jsx|mjs)$/.test(name))continue;const file=path.join('src/club',name);const ast=ts.createSourceFile(file,fs.readFileSync(file,'utf8'),ts.ScriptTarget.Latest,true,name.endsWith('jsx')?ts.ScriptKind.JSX:ts.ScriptKind.JS);function walk(n){if((ts.isCallExpression(n)||ts.isNewExpression(n))&&n.arguments?.length&&['Error','RangeError','N','E','SaveStatus','setCustomValidity','field','tr'].includes(n.expression.getText(ast))){const arg=n.expression.getText(ast)==='field'?n.arguments[1]:n.arguments[0];if(arg&&ts.isStringLiteral(arg)&&arg.text)keys.add(arg.text);}ts.forEachChild(n,walk)}walk(ast)}
  const staticCatalogs={
  'src/pages/SicretyNetworkInfo.jsx':['info'],

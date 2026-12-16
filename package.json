@@ -10,7 +10,9 @@
     "i18n:update": "node scripts/i18n/update.mjs",
     "i18n:check": "node scripts/i18n/inventory.mjs --check",
     "i18n:inventory": "node scripts/i18n/inventory.mjs",
-    "i18n:audit": "node scripts/i18n/audit.mjs"
+    "i18n:audit": "node scripts/i18n/audit.mjs",
+    "i18n:quality": "node scripts/i18n/quality.mjs",
+    "i18n:review": "node scripts/i18n/review.mjs"
   },
   "dependencies": {
     "@metamask/connect-evm": "2.1.1",

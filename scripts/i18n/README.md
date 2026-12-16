@@ -1,4 +1,4 @@
-# SICRETY incremental translation (V098Q7)
+# SICRETY incremental translation (V098Q9)
 
 Run from the project root. The translation environment is external to this repository. Existing Argos models and CPU PyTorch are reused; no GPU dependencies, private data, runtime translation service or network requests from the published website are required.
 
@@ -11,4 +11,8 @@ Static JSX text, literal branch labels, literal user-facing attributes, static s
 
 CPU limits: 2 threads; disk guard: 40 GiB E:, 8 GiB C: when these mounts are present, and 4 GiB Linux free. A single writer lock protects the catalog; atomic checkpoints every 20 successful translations and at language completion/normal interruption. An abrupt kill may lose the last uncheckpointed batch. Re-running resumes without repeating accepted translations. The JSON catalog is versioned; model files, virtual environments and `.i18n-work` stay local.
 
-The disabled GitHub Pages workflow contains a future coverage/test gate. Do not enable it until publication is authorized. No deployment occurs from these scripts. Build still bundles the generated catalog; per-language splitting and a browser/RTL visual audit remain follow-up work. No claim of complete UI coverage until the dynamic report, all routes and all locales are reviewed.
+The disabled GitHub Pages workflow contains a future coverage/test gate. Do not enable it until publication is authorized. No deployment occurs from these scripts. Vite generates separate, validated locale modules from the versioned catalog. Only the selected locale is fetched on demand, with an English fallback during loading or failure. A browser/RTL visual audit remains necessary. Stop the dev server before updating catalogs to avoid a reload interrupting an unsaved form. No claim of complete UI coverage until the dynamic report, all routes and all locales are reviewed.
+
+Quality V098Q8: both Python generation and browser/inventory validation reject abnormal expansion, repeated words/phrases and long character loops. `npm run i18n:quality` reports suspicious generated entries and unchanged English candidates (names, technical terms and legitimate loanwords may appear). This is not a guarantee of semantic accuracy. Untranslated entries remain in the strict coverage gate; invalid generated values fall back to the English source. Hero HTML uses trimmed translation keys while retaining layout whitespace. Membership CTA labels are translated as whole phrases; IDs, prices and links are unchanged.
+
+V098Q9: `npm run i18n:review` writes `.i18n-work/review-queue.json` with locale, source key, source locations, current text and a blank field for proposed revisions. It distinguishes missing/invalid entries from unchanged candidates and explicitly recognizes a small list of invariant names, filenames and dimensions. This report does not silently approve candidate translations. Selected Business UI labels are translated while preserving original select values, IDs, filters, and customer-entered content.
