@@ -1,3 +1,4 @@
+import { autoPlugin } from './scripts/i18n/engine.mjs'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { mkdirSync, copyFileSync, rmSync } from 'node:fs'
@@ -17,4 +18,4 @@ for (let i = 1; i <= 25; i++) {
   const name = `${String(i).padStart(2, '0')}.webp`
   copyFileSync(resolve('public/sicrety-draw/characters', name), resolve(publicDir, 'sicrety-draw/characters', name))
 }
-export default defineConfig({ plugins: [react()], publicDir, server: { host: '127.0.0.1', fs: { deny: ['.env', '.env.*', '*.{crt,pem}', '**/.git/**', '**/public/**'] } } })
+export default defineConfig({ plugins: [autoPlugin(), react()], publicDir, server: { host: '127.0.0.1', fs: { deny: ['.env', '.env.*', '*.{crt,pem}', '**/.git/**', '**/public/**'] } } })

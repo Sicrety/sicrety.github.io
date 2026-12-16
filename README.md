@@ -1,24 +1,15 @@
-# Rabbit Chain Official Portal — Professional Portal v1
+# SICRETY website
 
-Consolidated production portal for RabbitChain.org.
+Pre-launch React/Vite portal. Public network parameters, RPC and application contracts remain unconfigured. No wallet or financial transaction is enabled.
 
-## Principles
-- One coherent visual system and one imported stylesheet (`src/styles.css`).
-- Rabbit Platform is a first-class product surface: Swap, Liquidity, Staking, Bridge, P2P, Launchpool, Token Factory and a Testnet-only Faucet.
-- Wallet connection supports EIP-6963 injected wallets and WalletConnect/Reown.
-- Testnet is Chain ID 9280; Mainnet is Chain ID 928.
-- RPC, explorer, faucet, releases and application services are never presented as live before their readiness flags are enabled.
-- No fake TVL, prices, partners, transactions or usage metrics.
+## Development
 
-## Build
-```bash
-npm run build
-```
+`npm ci` then `npm run dev`. Run `node --test tests/*.test.mjs` and `npm run build` before publication.
 
-## Local preview
-```bash
-npm run dev -- --host 0.0.0.0
-```
+## Translation
 
-## Deploy
-GitHub Actions deploys `main` to GitHub Pages. The workflow copies `dist/index.html` to `dist/404.html` for React Router fallback.
+The source language is English. Run `node scripts/i18n/inventory.mjs` to discover static text. Local translation uses `scripts/i18n/translate.py` and the existing CPU-only environment; generated JSON is versioned. Dynamic interface coverage remains under development.
+
+## Publication
+
+The GitHub Pages workflow is deliberately disabled until approval. The website builds from source and committed translation catalogs; Python, AI models and credentials are not needed at deployment.

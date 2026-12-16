@@ -1,3 +1,4 @@
+import {useLocale} from '../i18n/LocaleProvider.jsx';
 import { Link, useLocation } from 'react-router-dom'
 
 const info = {
@@ -19,7 +20,7 @@ const info = {
   '/terms-and-conditions': ['Terms & Conditions', 'Public service terms are pending. This is a non-transactional development preview.', []],
   '/risk-disclosure': ['Risk Disclosure', 'Digital assets, smart contracts and experimental networks involve risks. This preview provides no live trading or financial services.', []],
 }
-export default function SicretyNetworkInfo(){
+export default function SicretyNetworkInfo(){const {t:tr}=useLocale();
  const {pathname}=useLocation(); const key=pathname.replace(/\/$/,''); const [title,description,items]=info[key==='/platform/vrf'?'/vrf':key==='/embed/mining'?'/mining':key]||info['/docs'];
- return <main className="preview-info"><span className="kicker">SICRETY · PRE-LAUNCH</span><h1>{title}</h1><p>{description}</p><div className="preview-info-grid">{items.map(([heading,body])=><article key={heading}><h2>{heading}</h2><p>{body}</p></article>)}</div><div className="ctas"><Link className="pink" to="/">Home</Link><Link className="outline" to="/platform">Explore Platform</Link><a className="outline" href="https://github.com/Sicrety">Official GitHub</a></div></main>
+ return <main className="preview-info"><span className="kicker">SICRETY · PRE-LAUNCH</span><h1>{tr(title)}</h1><p>{tr(description)}</p><div className="preview-info-grid">{items.map(([heading,body])=><article key={heading}><h2>{tr(heading)}</h2><p>{tr(body)}</p></article>)}</div><div className="ctas"><Link className="pink" to="/">Home</Link><Link className="outline" to="/platform">Explore Platform</Link><a className="outline" href="https://github.com/Sicrety">Official GitHub</a></div></main>
 }

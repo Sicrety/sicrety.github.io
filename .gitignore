@@ -23,10 +23,21 @@ dist-ssr
 *.sln
 *.sw?
 
-.rabbit-backups/
+.sicrety-backups/
 # Local one-off edit backups
 *.before-*
 *.navbar-backup
 *.backup
 
 .sicrety-public/
+
+.i18n-work/
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+__pycache__/
+*.pyc
+.venv/

@@ -1,0 +1,14 @@
+# SICRETY incremental translation (V098Q7)
+
+Run from the project root. The translation environment is external to this repository. Existing Argos models and CPU PyTorch are reused; no GPU dependencies, private data, runtime translation service or network requests from the published website are required.
+
+- `npm run i18n:inventory`: rebuilds the source inventory and reports missing/invalid translations.
+- `npm run i18n:update -- --locale pt-BR`: translate only missing or invalid keys for Portuguese. Add `--install` only if a model is absent. Omit `--locale` for all 19 additional languages, sequentially. `--limit 30` is a pilot option.
+- `npm run i18n:check`: exits nonzero if inventoried entries remain missing or have invalid protected tokens. This is a coverage gate, not a linguistic quality certification.
+- `npm run i18n:audit`: reports unclassified JSX render expressions in `.i18n-work/dynamic-review.json`. Many are intentional (names, posts, monetary values, user data, URLs, React elements). Review newly introduced display logic explicitly; never submit user content for translation.
+
+Static JSX text, literal branch labels, literal user-facing attributes, static select options (original submitted value preserved), visible template strings, selected predefined display data and known business/club labels are included. Explicit `t`/`tr` calls with literal keys are inventoried automatically. Additional data-driven components may need explicit render-only localization. HTML entities and protected placeholders are handled conservatively. Source keys and existing authored dictionaries have precedence. Unknown user input is left unchanged. Existing generated entries are kept unless a validated replacement is generated for an invalid entry. The protected-token validator preserves exact numbers, percentages, addresses, selected protocol terms and placeholders; it is not a substitute for review of legal/financial wording or linguistic quality.
+
+CPU limits: 2 threads; disk guard: 40 GiB E:, 8 GiB C: when these mounts are present, and 4 GiB Linux free. A single writer lock protects the catalog; atomic checkpoints every 20 successful translations and at language completion/normal interruption. An abrupt kill may lose the last uncheckpointed batch. Re-running resumes without repeating accepted translations. The JSON catalog is versioned; model files, virtual environments and `.i18n-work` stay local.
+
+The disabled GitHub Pages workflow contains a future coverage/test gate. Do not enable it until publication is authorized. No deployment occurs from these scripts. Build still bundles the generated catalog; per-language splitting and a browser/RTL visual audit remain follow-up work. No claim of complete UI coverage until the dynamic report, all routes and all locales are reviewed.

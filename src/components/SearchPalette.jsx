@@ -1,3 +1,4 @@
+import {useLocale} from '../i18n/LocaleProvider.jsx';
 import { useEffect, useMemo, useState } from 'react'
 import { Search, X } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
@@ -27,17 +28,17 @@ const items = [
   ['About', 'SICRETY project principles', '/about'],
 ]
 
-export default function SearchPalette({ open, onClose }) {
+export default function SearchPalette({ open, onClose }) {const {t:tr}=useLocale();
   const [query, setQuery] = useState('')
   const navigate = useNavigate()
   useEffect(() => { if (open) setQuery('') }, [open])
-  const results = useMemo(() => items.filter(([title, text]) => `${title} ${text}`.toLowerCase().includes(query.toLowerCase())), [query])
+  const results = useMemo(() => items.filter(([title, text]) => `${title} ${text} ${tr(title)} ${tr(text)}`.toLowerCase().includes(query.toLowerCase())), [query,tr])
   if (!open) return null
   return (
     <div className="search-backdrop" onMouseDown={onClose}>
       <div className="search-palette" onMouseDown={(event) => event.stopPropagation()}>
         <div className="search-input"><Search size={18} /><input autoFocus placeholder="Search SICRETY…" value={query} onChange={(event) => setQuery(event.target.value)} /><button onClick={onClose}><X size={17} /></button></div>
-        <div className="search-results">{results.map(([title, text, to]) => <button key={to} onClick={() => { onClose(); navigate(to) }}><span><b>{title}</b><small>{text}</small></span><em>↵</em></button>)}</div>
+        <div className="search-results">{results.map(([title, text, to]) => <button key={to} onClick={() => { onClose(); navigate(to) }}><span><b>{tr(title)}</b><small>{tr(text)}</small></span><em>↵</em></button>)}</div>
         <div className="search-help">Search the official network, protocol, platform and documentation.</div>
       </div>
     </div>

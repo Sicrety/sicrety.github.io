@@ -1,9 +1,10 @@
+import {useLocale} from '../i18n/LocaleProvider.jsx';
 import { PLATFORM_NETWORKS } from '../config/platform'
 
 export default function PlatformNetworkSwitch({
   value,
   onChange,
-}) {
+}) {const {t:tr}=useLocale();
   return (
     <div
       className="platform-network-switch"
@@ -16,7 +17,7 @@ export default function PlatformNetworkSwitch({
           className={value === network.key ? 'active' : ''}
           onClick={() => onChange(network.key)}
         >
-          <b>{network.label}</b>
+          <b>{tr(network.label)}</b>
           <small>{network.chainId}</small>
         </button>
       ))}

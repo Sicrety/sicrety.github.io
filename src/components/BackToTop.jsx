@@ -1,7 +1,9 @@
+import {useLocale} from '../i18n/LocaleProvider'
 import { useEffect, useState } from 'react'
 import { ArrowUp } from 'lucide-react'
 
 export default function BackToTop(){
+  const {t}=useLocale()
   const [visible,setVisible]=useState(false)
   const [progress,setProgress]=useState(0)
 
@@ -25,8 +27,8 @@ export default function BackToTop(){
   return <button
     className={`back-to-top ${visible?'is-visible':''}`}
     style={{'--back-progress':`${progress*360}deg`}}
-    aria-label="Back to top"
-    title="Back to top"
+    aria-label={t("Back to top")}
+    title={t("Back to top")}
     onClick={()=>window.scrollTo({top:0,behavior:'smooth'})}
   >
     <span className="back-to-top-inner"><ArrowUp size={17}/></span>

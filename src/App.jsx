@@ -1,3 +1,4 @@
+import {useLocale} from './i18n/LocaleProvider'
 import SicretyNetworkInfo from './pages/SicretyNetworkInfo'
 import SicretyPinkShell from './components/SicretyPinkShell'
 import { canonicalFor, metaFor } from './config/route-meta'
@@ -5,22 +6,8 @@ import { lazy, Suspense, useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Route, Routes, useLocation, Navigate } from 'react-router-dom'
 import SicretyWalletPreview from './components/SicretyWalletPreview'
-import WalletDrawer from './components/WalletDrawer'
 import SearchPalette from './components/SearchPalette'
 import BackToTop from './components/BackToTop'
-import {
-  clearWalletPreference,
-  connectWallet,
-  connectMetaMaskConnect,
-  detectInjectedWallets,
-  friendlyWalletError,
-  getWalletPreference,
-  getWalletSnapshot,
-  saveWalletPreference,
-  switchOrAddNetwork,
-} from './lib/wallet'
-import { connectWalletConnect } from './lib/walletconnect'
-
 const SicyGenesisSale = lazy(() => import('./pages/SicyGenesisSale'))
 const SicretyDraw = lazy(() => import('./pages/SicretyDraw'))
 const ClubLogin = lazy(() => import('./pages/ClubLogin'))
@@ -53,153 +40,20 @@ function Page({ children }) {
 }
 
 function PageLoader() {
-  return <div className="page-loader"><img src="/sicrety-mark.webp" alt="" /><span>Loading SICRETY…</span></div>
+  const {t}=useLocale()
+  return <div className="page-loader"><img src="/sicrety-mark.webp" alt="" /><span>{t("Loading SICRETY…")}</span></div>
 }
 
 export default function App() {
   const location = useLocation()
   const [walletModalOpen, setWalletModalOpen] = useState(false)
-  const [walletDrawerOpen, setWalletDrawerOpen] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
-  const [provider, setProvider] = useState(null)
-  const [walletName, setWalletName] = useState(null)
-  const [walletKind, setWalletKind] = useState(null)
-  const [walletState, setWalletState] = useState({ account: null, chainId: null, chainIdHex: null })
-  const [pendingNetwork, setPendingNetwork] = useState(null)
   const [toastMessage, setToastMessage] = useState('')
-
-  function toast(message) {
-    setToastMessage(message)
-    clearTimeout(toast._t)
-    toast._t = setTimeout(() => setToastMessage(''), 3000)
-  }
-
+  const walletState = { account: null, chainId: null, chainIdHex: null }
+  const provider = null
+  function toast(message) { setToastMessage(message); clearTimeout(toast._t); toast._t = setTimeout(() => setToastMessage(''), 3000) }
   const openWallet = () => setWalletModalOpen(true)
-
-  function applyWallet(wallet, state, { openDrawer = true } = {}) {
-    setProvider(wallet.provider)
-    setWalletName(wallet.name)
-    setWalletKind(wallet.kind || 'injected')
-    setWalletState(state)
-    saveWalletPreference(wallet)
-    setWalletModalOpen(false)
-    if (openDrawer) setWalletDrawerOpen(true)
-  }
-
-  async function finishConnection(wallet, state) {
-    applyWallet(wallet, state)
-    if (pendingNetwork) {
-      const target = pendingNetwork
-      setPendingNetwork(null)
-      try {
-        await switchOrAddNetwork(wallet.provider, target)
-        setWalletState(await getWalletSnapshot(wallet.provider))
-        toast(`${target.name} added or switched in wallet`)
-      } catch (error) {
-        toast(friendlyWalletError(error, 'Network setup failed'))
-      }
-    } else {
-      toast(`${wallet.name} connected`)
-    }
-  }
-
-  async function selectWallet(wallet) {
-    return toast('SICRETY preview — network and wallet actions are disabled.')
-
-    try {
-      const state = await connectWallet(wallet.provider)
-      await finishConnection(wallet, state)
-    } catch (error) {
-      toast(friendlyWalletError(error, 'Wallet connection failed'))
-    }
-  }
-
-
-  async function selectWalletConnect() {
-    return toast('SICRETY preview — network and wallet actions are disabled.')
-
-    setWalletModalOpen(false)
-
-    try {
-      const wallet =
-        await connectWalletConnect()
-
-      await finishConnection(
-        wallet,
-        wallet.state
-      )
-    } catch (error) {
-      toast(
-        friendlyWalletError(
-          error,
-          'WalletConnect connection failed'
-        )
-      )
-    }
-  }
-
-  async function selectMetaMaskConnect() {
-    return toast('SICRETY preview — network and wallet actions are disabled.')
-
-    try {
-      const wallet = await connectMetaMaskConnect()
-      const state = await getWalletSnapshot(wallet.provider)
-      await finishConnection(wallet, state)
-    } catch (error) {
-      toast(friendlyWalletError(error, 'MetaMask connection failed'))
-    }
-  }
-
-  async function switchNetwork(network) {
-    return toast('SICRETY preview — network and wallet actions are disabled.')
-
-    if (!provider) {
-      setPendingNetwork(network)
-      setWalletDrawerOpen(false)
-      setWalletModalOpen(true)
-      return
-    }
-    try {
-      await switchOrAddNetwork(provider, network)
-      setWalletState(await getWalletSnapshot(provider))
-      toast(`${network.name} added or switched in wallet`)
-    } catch (error) {
-      toast(friendlyWalletError(error, 'Network setup failed'))
-    }
-  }
-
-  function clearSession(message = 'Wallet disconnected from SICRETY') {
-    clearWalletPreference()
-    setProvider(null)
-    setWalletName(null)
-    setWalletKind(null)
-    setPendingNetwork(null)
-    setWalletState({ account: null, chainId: null, chainIdHex: null })
-    setWalletDrawerOpen(false)
-    if (message) toast(message)
-  }
-
-  async function disconnect() {
-    try {
-      if (
-        walletKind === 'walletconnect' &&
-        provider?.disconnect
-      ) {
-        await provider.disconnect()
-      } else {
-        await provider?.request?.({
-          method: 'wallet_revokePermissions',
-          params: [
-            {
-              eth_accounts: {},
-            },
-          ],
-        })
-      }
-    } catch {}
-
-    clearSession()
-  }
+  const switchNetwork = () => toast('Network configuration pending.')
 
   useEffect(() => {
     updateMeta(location.pathname)
@@ -232,7 +86,6 @@ export default function App() {
       if (event.key === 'Escape') {
         setSearchOpen(false)
         setWalletModalOpen(false)
-        setWalletDrawerOpen(false)
       }
     }
     window.addEventListener('keydown', onKey)
@@ -240,56 +93,17 @@ export default function App() {
   }, [])
 
   useEffect(() => {
-    const lock = walletModalOpen || walletDrawerOpen || searchOpen
+    const lock = walletModalOpen || searchOpen
     if (!lock) return
     const previous = document.body.style.overflow
     document.body.style.overflow = 'hidden'
     return () => { document.body.style.overflow = previous }
-  }, [walletModalOpen, walletDrawerOpen, searchOpen])
-
-  useEffect(() => {
-    if (!provider) return
-    const onAccounts = (accounts) => {
-      if (!accounts?.[0]) clearSession('Wallet session ended')
-      else setWalletState((state) => ({ ...state, account: accounts[0] }))
-    }
-    const onChain = async () => { try { setWalletState(await getWalletSnapshot(provider)) } catch {} }
-    const onDisconnect = () => {
-      window.setTimeout(async () => {
-        try {
-          const accounts =
-            await provider.request({
-              method: 'eth_accounts',
-            })
-
-          if (
-            Array.isArray(accounts) &&
-            accounts.length === 0
-          ) {
-            clearSession(
-              'Wallet disconnected from SICRETY'
-            )
-          }
-        } catch {
-          // Transport/mobile app transition:
-          // não desconecta a interface por erro temporário.
-        }
-      }, 2500)
-    }
-    provider.on?.('accountsChanged', onAccounts)
-    provider.on?.('chainChanged', onChain)
-    provider.on?.('disconnect', onDisconnect)
-    return () => {
-      provider.removeListener?.('accountsChanged', onAccounts)
-      provider.removeListener?.('chainChanged', onChain)
-      provider.removeListener?.('disconnect', onDisconnect)
-    }
-  }, [provider])
+  }, [walletModalOpen, searchOpen])
 
   const embeddedApp = location.pathname.startsWith('/embed/')
 
   return (
-    <div className={`app-shell${embeddedApp ? ' rabbit-embed-shell' : ''}`}>
+    <div className={`app-shell${embeddedApp ? ' sicrety-embed-shell' : ''}`}>
       <SicretyPinkShell onWallet={openWallet}>
       <Suspense fallback={<PageLoader />}>
         <AnimatePresence mode="wait">
@@ -297,7 +111,6 @@ export default function App() {
             <Route path="/" element={<Page><Home walletState={walletState} walletProvider={provider} onConnect={openWallet} onAddNetwork={switchNetwork} toast={toast} /></Page>} />
             <Route path="/testnet" element={<Page><SicretyNetworkInfo /></Page>} />
             <Route path="/mainnet" element={<Page><SicretyNetworkInfo /></Page>} />
-            <Route path="/lcq" element={<Navigate to="/eros" replace />} />
             <Route path="/eros" element={<Page><SicretyNetworkInfo /></Page>} />
             <Route path="/mining" element={<Page><SicretyNetworkInfo /></Page>} />
             <Route path="/nodes" element={<Page><SicretyNetworkInfo /></Page>} />
@@ -315,7 +128,6 @@ export default function App() {
             <Route path="/vrf" element={<Navigate to="/platform/vrf" replace />} />
             <Route path="/platform/:tool" element={<Page><Platform walletState={walletState} walletProvider={provider} onConnect={openWallet} onAddNetwork={switchNetwork} toast={toast} /></Page>} />
             <Route path="/embed/swap" element={<Navigate to="/platform/swap" replace />} />
-            <Route path="/rab" element={<Navigate to="/native-asset" replace />} />
             <Route path="/native-asset" element={<Page><SicretyNetworkInfo /></Page>} />
             <Route path="/security" element={<Page><SicretyNetworkInfo /></Page>} />
             <Route path="/releases" element={<Page><SicretyNetworkInfo /></Page>} />
@@ -338,7 +150,6 @@ export default function App() {
       </Suspense>
       </SicretyPinkShell>
 <SicretyWalletPreview open={walletModalOpen} onClose={() => setWalletModalOpen(false)} />
-      <WalletDrawer open={walletDrawerOpen} state={walletState} walletName={walletName} onClose={() => setWalletDrawerOpen(false)} onDisconnect={disconnect} onSwitch={switchNetwork} toast={toast} />
       <SearchPalette open={searchOpen} onClose={() => setSearchOpen(false)} />
       {toastMessage && <div className="toast" role="status" aria-live="polite">{toastMessage}</div>}
       <BackToTop />

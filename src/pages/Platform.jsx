@@ -1,3 +1,4 @@
+import {useLocale} from '../i18n/LocaleProvider.jsx';
 import './sicrety-platform.css'
 import SicySaleBanner from '../components/SicySaleBanner'
 import { useEffect } from 'react'
@@ -10,9 +11,9 @@ import { NETWORKS } from '../config/networks'
 import { PLATFORM_NETWORKS, platformModuleStatus } from '../config/platform'
 import { usePlatformNetwork } from '../hooks/usePlatformNetwork'
 import PlatformNetworkSwitch from '../components/PlatformNetworkSwitch'
-import RabbitSwapPanel from '../components/RabbitSwapPanel'
-import RabbitLiquidityPanel from '../components/RabbitLiquidityPanel'
-import RabbitTokenFactoryPanel from '../components/RabbitTokenFactoryPanel'
+import SicretySwapPanel from '../components/SicretySwapPanel'
+import SicretyLiquidityPanel from '../components/SicretyLiquidityPanel'
+import SicretyTokenFactoryPanel from '../components/SicretyTokenFactoryPanel'
 import { SicretyVrfPreview, SicretyFaucetPreview } from '../components/SicretyServicePreview'
 import { SicretyLaunchPreview, SicretyFXPreview } from '../components/SicretyMarketPreview'
 
@@ -46,14 +47,14 @@ const toolOrder = ['draw', 'draw-liquidity', 'swap', 'liquidity', 'staking', 'br
 const testnetToolOrder = ['draw', 'draw-liquidity', 'swap', 'liquidity', 'factory', 'global-markets', 'fx', 'launchpool', 'vrf', 'faucet']
 
 
-function ToolPanel({ tool, walletState, walletProvider, onConnect, onSwitchNetwork, networkKey, toast }) {
+function ToolPanel({ tool, walletState, walletProvider, onConnect, onSwitchNetwork, networkKey, toast }) {const {t:tr}=useLocale();
   if (tool === 'launchpool') return <SicretyLaunchPreview key={networkKey} networkKey={networkKey} />
   if (tool === 'fx' || tool === 'global-markets') return <SicretyFXPreview key={`${networkKey}-${tool}`} networkKey={networkKey} initialTab={tool === 'fx' ? 'fx' : 'other'} />
   if (tool === 'vrf') return <SicretyVrfPreview key={networkKey} networkKey={networkKey} />
   if (tool === 'faucet') return <SicretyFaucetPreview key={networkKey} networkKey={networkKey} />
   if (['draw','draw-liquidity'].includes(tool)) {
     const entry = tools[tool]; const Icon = entry.icon
-    return <div className="product-panel"><div className="product-panel-title"><div><Icon size={20}/><span>{entry.label}</span></div><b>PRE-LAUNCH</b></div><div className="product-empty"><Icon size={34}/><h3>{entry.title}</h3><p>{entry.intro}</p><p>Public data and contract interactions are unavailable until SICRETY configuration is verified.</p></div></div>
+    return <div className="product-panel"><div className="product-panel-title"><div><Icon size={20}/><span>{tr(entry.label)}</span></div><b>PRE-LAUNCH</b></div><div className="product-empty"><Icon size={34}/><h3>{tr(entry.title)}</h3><p>{tr(entry.intro)}</p><p>Public data and contract interactions are unavailable until SICRETY configuration is verified.</p></div></div>
   }
   const entry = tools[tool]
   const Icon = entry.icon
@@ -62,8 +63,8 @@ function ToolPanel({ tool, walletState, walletProvider, onConnect, onSwitchNetwo
 
   if (tool === 'swap') {
     return (
-      <RabbitSwapPanel
-        key={`rabbit-swap-${networkKey}`}
+      <SicretySwapPanel
+        key={`sicrety-swap-${networkKey}`}
         networkKey={networkKey}
         walletState={walletState}
         walletProvider={walletProvider}
@@ -78,7 +79,7 @@ function ToolPanel({ tool, walletState, walletProvider, onConnect, onSwitchNetwo
   if (tool === 'liquidity') {
     if (networkKey === 'testnet' || networkKey === 'mainnet') {
       return (
-        <RabbitLiquidityPanel
+        <SicretyLiquidityPanel
           key={networkKey} preview networkKey={networkKey}
           walletState={walletState}
           walletProvider={walletProvider}
@@ -91,7 +92,7 @@ function ToolPanel({ tool, walletState, walletProvider, onConnect, onSwitchNetwo
 
     return (
       <div className="product-panel">
-        <div className="product-panel-title"><div><Icon size={20} /><span>{entry.label}</span></div><b>{statusText}</b></div>
+        <div className="product-panel-title"><div><Icon size={20} /><span>{tr(entry.label)}</span></div><b>{tr(statusText)}</b></div>
         <div className="product-empty"><Waves size={34} /><h3>No public pools yet.</h3><p>Official {network.name} markets will appear here after contracts and liquidity are activated for this network.</p><button onClick={onConnect}>{walletState?.account ? 'Wallet connected' : 'Connect wallet'}</button></div>
       </div>
     )
@@ -100,7 +101,7 @@ function ToolPanel({ tool, walletState, walletProvider, onConnect, onSwitchNetwo
   if (tool === 'factory') {
     if (networkKey === 'testnet' || networkKey === 'mainnet') {
       return (
-        <RabbitTokenFactoryPanel
+        <SicretyTokenFactoryPanel
           key={networkKey} preview
           walletState={walletState}
           walletProvider={walletProvider}
@@ -113,7 +114,7 @@ function ToolPanel({ tool, walletState, walletProvider, onConnect, onSwitchNetwo
 
     return (
       <div className="product-panel">
-        <div className="product-panel-title"><div><Icon size={20} /><span>{entry.label}</span></div><b>{statusText}</b></div>
+        <div className="product-panel-title"><div><Icon size={20} /><span>{tr(entry.label)}</span></div><b>{tr(statusText)}</b></div>
         <div className="factory-form">
           <label><span>TOKEN NAME</span><input disabled placeholder="My Token" /></label>
           <label><span>SYMBOL</span><input disabled placeholder="MRT" /></label>
@@ -127,7 +128,7 @@ function ToolPanel({ tool, walletState, walletProvider, onConnect, onSwitchNetwo
   if (tool === 'bridge') {
     return (
       <div className="product-panel">
-        <div className="product-panel-title"><div><Icon size={20} /><span>{entry.label}</span></div><b>{statusText}</b></div>
+        <div className="product-panel-title"><div><Icon size={20} /><span>{tr(entry.label)}</span></div><b>{tr(statusText)}</b></div>
         <div className="bridge-route"><div><span>FROM</span><strong>External network</strong><small>Official route not published</small></div><ArrowRight size={20} /><div><span>TO</span><strong>{network.name}</strong><small>Chain ID {network.chainId}</small></div></div>
         <div className="product-empty compact"><Layers3 size={30} /><h3>No official bridge route is live.</h3><p>The portal will expose only supported routes with verified contracts.</p></div>
       </div>
@@ -138,8 +139,8 @@ function ToolPanel({ tool, walletState, walletProvider, onConnect, onSwitchNetwo
     return (
       <div className="product-panel">
         <div className="product-panel-title">
-          <div><Network size={20} /><span>{entry.label}</span></div>
-          <b>{statusText}</b>
+          <div><Network size={20} /><span>{tr(entry.label)}</span></div>
+          <b>{tr(statusText)}</b>
         </div>
 
         <div className="product-empty">
@@ -162,7 +163,7 @@ function ToolPanel({ tool, walletState, walletProvider, onConnect, onSwitchNetwo
       <div className="product-panel product-staking">
         <div className="product-panel-title">
           <div><Coins size={20} /><span>STAKING</span></div>
-          <b>{statusText}</b>
+          <b>{tr(statusText)}</b>
         </div>
 
         <div className="staking-product-intro">
@@ -208,13 +209,13 @@ function ToolPanel({ tool, walletState, walletProvider, onConnect, onSwitchNetwo
 
   return (
     <div className="product-panel">
-      <div className="product-panel-title"><div><Icon size={20} /><span>{entry.label}</span></div><b>{statusText}</b></div>
+      <div className="product-panel-title"><div><Icon size={20} /><span>{tr(entry.label)}</span></div><b>{tr(statusText)}</b></div>
       <div className="product-empty"><h3>Module not available yet.</h3><p>This SICRETY Platform module will activate only after its public release gate is complete.</p></div>
     </div>
   )
 }
 
-export default function Platform({ walletState, walletProvider, onConnect, onAddNetwork, toast }) {
+export default function Platform({ walletState, walletProvider, onConnect, onAddNetwork, toast }) {const {t:tr}=useLocale();
   const { tool } = useParams()
   const activeTool = Object.hasOwn(tools, tool) ? tool : null
   const navigate = useNavigate()
@@ -237,8 +238,7 @@ export default function Platform({ walletState, walletProvider, onConnect, onAdd
   const networkChainId = platformConfig.chainId
 
   useEffect(() => {
-    if (tool === 'draw' || tool === 'animal-draw') { navigate('/draw', { replace: true }); return }
-    if (tool === 'animal-draw-pool') { navigate('/platform/draw-liquidity', { replace: true }); return }
+    if (tool === 'draw') { navigate('/draw', { replace: true }); return }
     const faucetUnavailable = false
     const bridgeUnavailable = tool === 'bridge' && platformNetwork === 'testnet'
     const deferredOnTestnet = platformNetwork === 'testnet' && (tool === 'staking' || tool === 'p2p')
@@ -264,13 +264,13 @@ export default function Platform({ walletState, walletProvider, onConnect, onAdd
           <section className={`platform-workspace${platformNetwork === 'testnet' ? ' platform-workspace-testnet' : ''}`}>
             <header className="sicrety-module-heading">
               <div className="sicrety-module-heading-copy">
-                <span>{entry.label}</span>
-                <h1>{entry.title}</h1>
-                <p>{entry.intro}</p>
+                <span>{tr(entry.label)}</span>
+                <h1>{tr(entry.title)}</h1>
+                <p>{tr(entry.intro)}</p>
               </div>
               <span className="sicrety-module-network">{platformNetwork === 'testnet' ? 'Testnet' : 'Mainnet'} · Pre-launch</span>
             </header>
-            <div className={`platform-product-grid${platformNetwork === 'testnet' ? ' platform-product-grid-testnet' : ''}`}><ToolPanel tool={activeTool} walletState={walletState} walletProvider={walletProvider} onConnect={onConnect} onSwitchNetwork={onAddNetwork} networkKey={platformNetwork} toast={toast} />{platformNetwork !== 'testnet' && <aside className="product-context"><span>SICRETY PLATFORM</span><h3>Product interface first. Services only when verified.</h3><p>These screens are the official application surface, but they stay explicit about availability. No module or contract is presented as live before its release gate is complete.</p><div><ShieldCheck size={17} /><span><b>No seed phrase</b><small>Wallet connection uses the public account only.</small></span></div><div><Network size={17} /><span><b>{networkName}</b><small>Chain ID {networkChainId} · {platformConfig.status}</small></span></div><button
+            <div className={`platform-product-grid${platformNetwork === 'testnet' ? ' platform-product-grid-testnet' : ''}`}><ToolPanel tool={activeTool} walletState={walletState} walletProvider={walletProvider} onConnect={onConnect} onSwitchNetwork={onAddNetwork} networkKey={platformNetwork} toast={toast} />{platformNetwork !== 'testnet' && <aside className="product-context"><span>SICRETY PLATFORM</span><h3>Product interface first. Services only when verified.</h3><p>These screens are the official application surface, but they stay explicit about availability. No module or contract is presented as live before its release gate is complete.</p><div><ShieldCheck size={17} /><span><b>No seed phrase</b><small>Wallet connection uses the public account only.</small></span></div><div><Network size={17} /><span><b>{tr(networkName)}</b><small>Chain ID {networkChainId} · {tr(platformConfig.status)}</small></span></div><button
       className="button primary"
       disabled={!selectedNetwork?.walletEnabled}
       onClick={() => selectedNetwork?.walletEnabled && onAddNetwork?.(selectedNetwork)}
@@ -279,7 +279,7 @@ export default function Platform({ walletState, walletProvider, onConnect, onAdd
     </button></aside>}</div>
           </section>
         </section>
-        <nav className="sicrety-extra-tools" aria-label="Additional applications">{visibleTools.filter(key => ['draw', 'draw-liquidity', 'bridge', 'staking', 'p2p'].includes(key)).map(key => <Link key={key} to={key === 'draw' ? '/draw' : `/platform/${key}`} aria-current={activeTool === key ? 'page' : undefined}>{tools[key].title}</Link>)}</nav>
+        <nav className="sicrety-extra-tools" aria-label="Additional applications">{visibleTools.filter(key => ['draw', 'draw-liquidity', 'bridge', 'staking', 'p2p'].includes(key)).map(key => <Link key={key} to={key === 'draw' ? '/draw' : `/platform/${key}`} aria-current={activeTool === key ? 'page' : undefined}>{tr(tools[key].title)}</Link>)}</nav>
       </main>
     )
   }
@@ -323,7 +323,7 @@ export default function Platform({ walletState, walletProvider, onConnect, onAdd
             <div className="platform-overview-network">
               <div>
                 <span>APPLICATION NETWORK</span>
-                <strong>{networkName}</strong>
+                <strong>{tr(networkName)}</strong>
                 <small>Chain ID {networkChainId}</small>
               </div>
 
@@ -335,14 +335,14 @@ export default function Platform({ walletState, walletProvider, onConnect, onAdd
 
             <div className="platform-principles">
               <span><ShieldCheck size={15} /> Non-custodial</span>
-              <span className="platform-principle-live"><i /> {platformConfig.status}</span>
+              <span className="platform-principle-live"><i /> {tr(platformConfig.status)}</span>
             </div>
           </div>
 
           <div className="platform-v2-window">
-            <div className="platform-v2-window-head"><div><img src="/sicrety-mark.webp" alt="" /><span><b>SICRETY PLATFORM</b><small>{networkName.toUpperCase()} WORKSPACE · CHAIN ID {networkChainId}</small></span></div><b>{platformConfig.status}</b></div>
+            <div className="platform-v2-window-head"><div><img src="/sicrety-mark.webp" alt="" /><span><b>SICRETY PLATFORM</b><small>{networkName.toUpperCase()} WORKSPACE · CHAIN ID {networkChainId}</small></span></div><b>{tr(platformConfig.status)}</b></div>
             <div className="platform-v2-wallet"><div><span>CONNECTED WALLET</span><strong>{walletState?.account ? `${walletState.account.slice(0, 8)}…${walletState.account.slice(-6)}` : 'Not connected'}</strong></div><button onClick={onConnect}>{walletState?.account ? 'Manage' : 'Connect'}</button></div>
-            <div className="platform-v2-module-list">{visibleTools.map((key, index) => { const Icon = tools[key].icon; return <Link to={key === 'draw' ? '/draw' : `/platform/${key}`} key={key}><span>0{index + 1}</span><Icon size={18} /><div><b>{tools[key].title}</b><small>{tools[key].intro}</small></div><em>{key === 'fx' ? 'EXPERIMENTAL' : platformModuleStatus(platformNetwork, key)}</em><ArrowUpRight size={15} /></Link> })}</div>
+            <div className="platform-v2-module-list">{visibleTools.map((key, index) => { const Icon = tools[key].icon; return <Link to={key === 'draw' ? '/draw' : `/platform/${key}`} key={key}><span>0{index + 1}</span><Icon size={18} /><div><b>{tr(tools[key].title)}</b><small>{tr(tools[key].intro)}</small></div><em>{tr(key === 'fx' ? 'EXPERIMENTAL' : platformModuleStatus(platformNetwork, key))}</em><ArrowUpRight size={15} /></Link> })}</div>
           </div>
         </div>
       </section>
@@ -354,7 +354,7 @@ export default function Platform({ walletState, walletProvider, onConnect, onAdd
       <section className="platform-v2-product">
         <div className="shell platform-v2-product-head"><div><span className="section-kicker">PRODUCT SURFACE</span><h2>One product surface. Every module in one place.</h2></div><p>The Platform is a first-class part of SICRETY, while the official portal remains the source of truth for network status, releases and documentation.</p></div>
         <div className="shell platform-v2-grid">
-          {visibleTools.map((key, index) => { const Icon = tools[key].icon; return <Link to={key === 'draw' ? '/draw' : `/platform/${key}`} key={key}><span>0{index + 1}</span><div><Icon size={21} /><em>{platformModuleStatus(platformNetwork, key)}</em></div><h3>{tools[key].title}</h3><p>{tools[key].intro}</p><b>Open module <ArrowRight size={14} /></b></Link> })}
+          {visibleTools.map((key, index) => { const Icon = tools[key].icon; return <Link to={key === 'draw' ? '/draw' : `/platform/${key}`} key={key}><span>0{index + 1}</span><div><Icon size={21} /><em>{tr(platformModuleStatus(platformNetwork,key))}</em></div><h3>{tr(tools[key].title)}</h3><p>{tr(tools[key].intro)}</p><b>Open module <ArrowRight size={14} /></b></Link> })}
         </div>
       </section>
 
