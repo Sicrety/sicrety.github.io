@@ -137,3 +137,18 @@ html .sicrety-pink .pink-header .pink-club-entry{display:inline-flex!important;a
 html .sicrety-pink .pink-header .pink-club-entry:hover{background:#fb025a12!important}
 html .sicrety-pink .pink-header .pink-club-entry .pink-club-mark{display:block!important;width:19px!important;height:28px!important;object-fit:contain!important;background:transparent!important;filter:none!important;flex:none}
 html .m98 .m107-brand img{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;width:34px;height:44px;object-fit:contain!important}
+
+/* V100K Club button */
+html[data-sicrety-theme] body .sicrety-pink .pink-header .pink-header-actions a.pink-club-entry,
+html[data-sicrety-theme] body .sicrety-pink .pink-header .pink-header-actions a.pink-club-entry[aria-current="page"]{background:#a60042!important;color:#fff!important;border:0!important;box-shadow:none!important;border-radius:9px!important;}
+html[data-sicrety-theme] body .sicrety-pink .pink-header .pink-header-actions a.pink-club-entry:hover{background:#c0004c!important;color:#fff!important;}
+html[data-sicrety-theme] body .sicrety-pink .pink-header .pink-header-actions a.pink-club-entry span{color:#fff!important;}
+
+/* V100L Club button */
+html[data-sicrety-theme] body .sicrety-pink .pink-header .pink-header-actions a.pink-club-entry,
+html[data-sicrety-theme] body .sicrety-pink .pink-header .pink-header-actions a.pink-club-entry[aria-current="page"],
+html[data-sicrety-theme] body .sicrety-pink .pink-header .pink-header-actions a.pink-club-entry:hover,
+html[data-sicrety-theme] body .sicrety-pink .pink-header .pink-header-actions a.pink-club-entry:active{background:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important;color:#c2185b!important;}
+html[data-sicrety-theme] body .sicrety-pink .pink-header .pink-header-actions a.pink-club-entry span{color:#c2185b!important;font-weight:800;}
+html[data-sicrety-theme] body .sicrety-pink .pink-header .pink-header-actions a.pink-club-entry:hover span{color:#e83e83!important;}
+html[data-sicrety-theme] body .sicrety-pink .pink-header .pink-header-actions a.pink-club-entry:focus-visible{outline:2px solid #c2185b!important;outline-offset:3px;}
