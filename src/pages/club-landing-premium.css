@@ -19,3 +19,11 @@ html[data-sicrety-theme="dark"] .sicrety-club-clean .club-premium-card{backgroun
 html[data-sicrety-theme="dark"] .sicrety-club-clean .club-premium-index,html[data-sicrety-theme="dark"] .sicrety-club-clean .club-premium-link{color:#ff79ab;border-color:#454545}
 html[data-sicrety-theme="dark"] .sicrety-club-clean .club-premium-card:hover{border-color:#FB025A}
 @media(max-width:760px){.sicrety-club-clean .club-premium-hero,.sicrety-club-clean .club-premium-grid{grid-template-columns:1fr}.sicrety-club-clean .club-premium-hero .clean-photo img{height:auto!important;aspect-ratio:16/9!important}.sicrety-club-clean .club-premium-card p{min-height:0}}
+
+/* V100H — square artwork, never crop lettering */
+.sicrety-club-clean .club-premium-hero .clean-photo{background:#000!important;display:flex;align-items:center;justify-content:center;min-height:0;height:auto!important}
+.sicrety-club-clean .club-premium-hero .clean-photo img{display:block;width:100%;height:auto!important;aspect-ratio:1/1!important;object-fit:contain!important;object-position:center}
+
+/* V100I — preserve supplied artwork in full */
+html .sicrety-club-clean .club-premium-hero .clean-photo{background:#000!important;overflow:hidden;min-width:0}
+html .sicrety-club-clean .club-premium-hero .clean-photo img{width:100%!important;height:auto!important;max-height:none!important;aspect-ratio:1/1!important;object-fit:contain!important;object-position:center!important}

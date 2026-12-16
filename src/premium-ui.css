@@ -90,3 +90,50 @@ html[data-sicrety-theme] .sicrety-pink .pink-main .sicrety-swap-panel .sicrety-s
 html .sicrety-pink :is(button,a,input,select,textarea):focus-visible{outline:2px solid #fb025a;outline-offset:3px}
 @media(max-width:1350px){html .sicrety-pink .pink-sidebar.is-open{top:var(--sct-header-height);height:calc(100dvh - var(--sct-header-height));max-height:calc(100dvh - var(--sct-header-height))}}
 @media(max-width:600px){html .sicrety-pink{--sct-header-height:66px}html .sicrety-pink .premium-settings-panel{inset-block-start:calc(var(--sct-header-height) + 8px)}html[data-sicrety-theme] .sicrety-pink .pink-main .pink-home .swap{padding:12px!important}html[data-sicrety-theme] .sicrety-pink .pink-main .sicrety-swap-panel--platform{padding:14px!important}}
+
+/* V100F — independent Club entrance */
+html .sicrety-pink .pink-header .pink-club-entry{display:inline-flex;flex:none;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:0 12px;border-radius:10px;border:1px solid #fb025a26;background:#fb025a09;color:#b90043;text-decoration:none;font:750 11px/1 Montserrat,Inter,sans-serif;letter-spacing:.045em;white-space:nowrap;transition:background .16s,color .16s,border-color .16s}
+html[data-sicrety-theme="dark"] .sicrety-pink .pink-header .pink-club-entry{color:#ff80af;background:#fb025a15;border-color:#fb025a35}
+html .sicrety-pink .pink-header .pink-club-entry:hover,html .sicrety-pink .pink-header .pink-club-entry[aria-current="page"]{background:#fb025a;color:#fff;border-color:#fb025a}
+html .sicrety-pink .pink-header .pink-club-entry svg{flex:none}
+@media(min-width:1351px) and (max-width:1749px){html .sicrety-pink .pink-header .pink-institution{gap:9px}html .sicrety-pink .pink-header .pink-header-search kbd{display:none}}
+@media(max-width:600px){html .sicrety-pink .pink-header .pink-club-entry{width:34px;min-height:34px;padding:0}html .sicrety-pink .pink-header .pink-club-entry span{display:none}}
+
+/* Club identity, independent of network token logos */
+.pink-club-brand{display:inline-flex;align-items:center;gap:8px;color:inherit;font:750 13px/1 Montserrat,Inter,sans-serif;white-space:nowrap;text-decoration:none}.pink-club-brand b{color:#FB025A}.pink-club-brand .pink-club-mark{width:30px!important;height:42px!important;object-fit:contain;flex:none}.pink-club-entry .pink-club-mark{width:19px;height:27px;object-fit:contain;flex:none}.sgf-brand .pink-club-brand{margin-bottom:8px}.sgf-brand .pink-club-mark{max-width:30px}.pink-club-entry:hover .pink-club-mark{filter:drop-shadow(0 1px 2px #51002166)}
+@media(max-width:600px){.pink-header .pink-club-brand{gap:4px;font-size:10px}.pink-header .pink-club-brand .pink-club-mark{width:22px!important;height:32px!important}}
+
+/* Club sidebar: full poster when expanded, independent mark on the compact rail. */
+html .sicrety-pink .sicrety-home-club-card .pink-club-sidebar-mark{display:none}
+html .sicrety-pink .layout.sidebar-collapsed .sicrety-home-club-card .pink-club-sidebar-poster{display:none}
+html .sicrety-pink .layout.sidebar-collapsed .sicrety-home-club-card .pink-club-sidebar-mark{display:block;width:100%;max-width:38px;height:50px;object-fit:contain;margin:auto}
+html .sicrety-pink .layout.sidebar-collapsed .sicrety-home-club-card{padding:4px;border-radius:8px}
+@media(max-width:1350px){html .sicrety-pink .pink-sidebar.is-open .sicrety-home-club-card .pink-club-sidebar-poster{display:block}html .sicrety-pink .pink-sidebar.is-open .sicrety-home-club-card .pink-club-sidebar-mark{display:none}}
+
+/* V100G — preserve contrast of metallic Club mark in every state */
+html .sicrety-pink .pink-header .pink-club-entry,
+html .sicrety-pink .pink-header .pink-club-entry[aria-current="page"],
+html .sicrety-pink .pink-header .pink-club-entry:hover{background:#fff3f7!important;color:#a9003c!important;border:1px solid #edb9cd!important;box-shadow:none!important;gap:8px;min-height:42px}
+html[data-sicrety-theme="dark"] .sicrety-pink .pink-header .pink-club-entry,
+html[data-sicrety-theme="dark"] .sicrety-pink .pink-header .pink-club-entry[aria-current="page"],
+html[data-sicrety-theme="dark"] .sicrety-pink .pink-header .pink-club-entry:hover{background:#251e2a!important;color:#ffafca!important;border-color:#674052!important}
+html .sicrety-pink .pink-header .pink-club-entry:hover{border-color:#fb025a!important}
+html .sicrety-pink .pink-header .pink-club-entry .pink-club-mark{width:24px;height:34px;object-fit:contain;opacity:1;filter:none!important}
+@media(max-width:600px){html .sicrety-pink .pink-header .pink-club-entry{width:36px;min-height:38px;padding:0;gap:0}html .sicrety-pink .pink-header .pink-club-entry .pink-club-mark{width:21px;height:30px}}
+
+/* V100H — compact, text-only Club entry */
+html .sicrety-pink .pink-header .pink-club-entry,
+html .sicrety-pink .pink-header .pink-club-entry:hover,
+html .sicrety-pink .pink-header .pink-club-entry[aria-current="page"]{width:auto!important;min-height:34px!important;padding:0 10px!important;border:0!important;border-radius:8px!important;box-shadow:none!important;background:transparent!important;color:#c90049!important;font-size:12px!important;letter-spacing:.055em}
+html[data-sicrety-theme="dark"] .sicrety-pink .pink-header .pink-club-entry{color:#ff85b1!important}
+html .sicrety-pink .pink-header .pink-club-entry:hover{background:#fb025a12!important}
+html .sicrety-pink .pink-header .pink-club-entry span{display:inline!important}
+html .sicrety-pink .pink-header .pink-club-entry:focus-visible{outline:2px solid #fb025a;outline-offset:2px}
+html .sicrety-pink .sicrety-home-club-card .pink-club-sidebar-poster{width:100%;height:auto;object-fit:contain}
+.m107-brand img{object-fit:contain}
+
+/* V100I — compact Club symbol, no permanent outline or solid fill */
+html .sicrety-pink .pink-header .pink-club-entry{display:inline-flex!important;align-items:center;gap:6px!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:0 8px!important;min-height:36px!important}
+html .sicrety-pink .pink-header .pink-club-entry:hover{background:#fb025a12!important}
+html .sicrety-pink .pink-header .pink-club-entry .pink-club-mark{display:block!important;width:19px!important;height:28px!important;object-fit:contain!important;background:transparent!important;filter:none!important;flex:none}
+html .m98 .m107-brand img{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;width:34px;height:44px;object-fit:contain!important}
