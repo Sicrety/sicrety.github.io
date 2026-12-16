@@ -5,10 +5,20 @@ export const LANGUAGES = Object.freeze(languageRows.map(Object.freeze))
 export const LOCALE_KEY = 'sicrety-global-locale-v1'
 export const ZONE_KEY = 'sicrety-global-timezone-v1'
 export const PLANNED_LOCALES = Object.freeze(['de','it','fr','fil','nl','ja','pl','uk','ro','th','ko','ru','zh-CN','hi','ar','tr','vi'])
-export function normalizeLocale(value) {
-  if (typeof value !== 'string') return 'en'
-  const base = value.toLowerCase().split('-')[0]
-  return LANGUAGES.find(([id])=>id.toLowerCase()===value.toLowerCase())?.[0] ?? LANGUAGES.find(([id])=>id.toLowerCase().split('-')[0]===base)?.[0] ?? 'en'
+function supportedLocale(value) {
+  if(typeof value !== 'string' || !value.trim()) return null
+  const tag=value.trim().replace(/_/g,'-').toLowerCase()
+  const base=tag.split('-')[0]
+  if(base==='tl') return 'fil'
+  return LANGUAGES.find(([id])=>id.toLowerCase()===tag)?.[0] ?? LANGUAGES.find(([id])=>id.toLowerCase().split('-')[0]===base)?.[0] ?? null
+}
+export function normalizeLocale(value) { return supportedLocale(value) ?? 'en' }
+export function detectBrowserLocale(values) {
+  for(const value of Array.isArray(values)?values:[values]) {
+    const match=supportedLocale(value)
+    if(match) return match
+  }
+  return 'en'
 }
 export function normalizeZone(value) {
   if (typeof value !== 'string' || !value.trim() || /^[+-]/.test(value)) return null
@@ -17,7 +27,7 @@ export function normalizeZone(value) {
 export function readPreferences(storage, browserLocale='en', browserZone='UTC') {
   let locale, zone
   try { locale=storage?.getItem(LOCALE_KEY); zone=storage?.getItem(ZONE_KEY) } catch { /* storage unavailable */ }
-  return {locale:normalizeLocale(locale || browserLocale), timeZone:normalizeZone(zone)||normalizeZone(browserZone)||'UTC'}
+  return {locale:supportedLocale(locale) ?? detectBrowserLocale(browserLocale), timeZone:normalizeZone(zone)||normalizeZone(browserZone)||'UTC'}
 }
 export function persistPreferences(storage, prefs) {
   try { storage?.setItem(LOCALE_KEY,prefs.locale); storage?.setItem(ZONE_KEY,prefs.timeZone) } catch { /* session remains usable */ }

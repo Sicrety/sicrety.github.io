@@ -6,7 +6,7 @@ const loadCatalog=createCatalogLoader(importers);
 const Context=createContext(null)
 function storage(){try{return window.localStorage}catch{return undefined}}
 export function LocaleProvider({children}){
- const [prefs,setPrefs]=useState(()=>readPreferences(storage(),navigator.language,Intl.DateTimeFormat().resolvedOptions().timeZone))
+ const [prefs,setPrefs]=useState(()=>readPreferences(storage(),[...(navigator.languages || []),navigator.language],Intl.DateTimeFormat().resolvedOptions().timeZone))
  const [catalog,setCatalog]=useState({locale:'en',rows:null,status:'ready'});
  const [retry,setRetry]=useState(0);
  useEffect(()=>{document.documentElement.lang=prefs.locale;document.documentElement.dir=prefs.locale==='ar'?'rtl':'ltr';persistPreferences(storage(),prefs)},[prefs])

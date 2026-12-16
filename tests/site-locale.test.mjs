@@ -18,3 +18,13 @@ test('absolute instants preserve timezone and daylight saving',()=>{
 })
 
 test('all listed languages have native labels, flags and translated core navigation',()=>{for(const [id,label,flag] of LANGUAGES){assert.ok(label&&flag);assert.equal(readPreferences(undefined,id,'UTC').locale,id);assert.ok(translate(id,'Connect Wallet'));assert.equal(translate(id,'SICY'),'SICY')}})
+
+ test('ordered browser languages and saved preference',()=>{
+ assert.equal(readPreferences(undefined,['sv-SE','ja-JP','en-US']).locale,'ja')
+ assert.equal(readPreferences(undefined,['en-GB','pt-BR']).locale,'en')
+ assert.equal(readPreferences(undefined,['tl-PH']).locale,'fil')
+ assert.equal(readPreferences(undefined,['zh-TW']).locale,'zh-CN')
+ assert.equal(readPreferences(undefined,['xx','yy']).locale,'en')
+ assert.equal(readPreferences({getItem:()=> 'es'},['pt-BR']).locale,'es')
+ assert.equal(readPreferences({getItem:()=> 'invalid'},['de-DE']).locale,'de')
+ })

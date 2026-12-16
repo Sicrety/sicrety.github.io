@@ -5,6 +5,7 @@ import { BrowserRouter } from 'react-router-dom'
 import App from './App'
 import './styles.css'
 import './sicrety-theme.css'
+import './premium-ui.css'
 
 // Design-only preview: prevent navigation to inherited external services.
 window.addEventListener('click', (event) => {

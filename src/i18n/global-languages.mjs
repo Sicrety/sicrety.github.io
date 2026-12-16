@@ -23,3 +23,9 @@ const rows={
  vi:['Trang chủ','Mạng','Công nghệ','Phát triển','Nền tảng','Cộng đồng','Câu lạc bộ','Kết nối ví','Ngôn ngữ','Múi giờ','Tùy chọn khu vực','Một số nội dung vẫn bằng tiếng Anh.']
 }
 export const globalDictionaries=Object.fromEntries(Object.entries(rows).map(([id,values])=>[id,new Map(keys.map((key,i)=>[key,values[i]]))]))
+
+// Compact settings panel labels, included in the normal translation lookup.
+const settingsLabels={
+ 'pt-BR':['Configurações','Modo escuro'],es:['Configuración','Modo oscuro'],de:['Einstellungen','Dunkelmodus'],it:['Impostazioni','Modalità scura'],fr:['Paramètres','Mode sombre'],fil:['Mga setting','Dark mode'],nl:['Instellingen','Donkere modus'],ja:['設定','ダークモード'],pl:['Ustawienia','Tryb ciemny'],uk:['Налаштування','Темний режим'],ro:['Setări','Mod întunecat'],th:['การตั้งค่า','โหมดมืด'],ko:['설정','다크 모드'],ru:['Настройки','Тёмный режим'],'zh-CN':['设置','深色模式'],hi:['सेटिंग्स','डार्क मोड'],ar:['الإعدادات','الوضع الداكن'],tr:['Ayarlar','Koyu mod'],vi:['Cài đặt','Chế độ tối']
+}
+for(const [id,[settings,dark]] of Object.entries(settingsLabels)){const dict=globalDictionaries[id]??(globalDictionaries[id]=new Map());dict.set('Settings',settings);dict.set('Dark mode',dark)}

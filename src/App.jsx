@@ -13,6 +13,7 @@ const SicretyDraw = lazy(() => import('./pages/SicretyDraw'))
 const ClubLogin = lazy(() => import('./pages/ClubLogin'))
 const ClubExperience = lazy(() => import('./pages/ClubExperience'))
 const SicretyClub = lazy(() => import('./pages/SicretyClub'))
+const Community = lazy(() => import('./pages/Community'))
 const Home = lazy(() => import('./pages/Home'))
 const Platform = lazy(() => import('./pages/Platform'))
 const About = lazy(() => import('./pages/About'))
@@ -104,7 +105,7 @@ export default function App() {
 
   return (
     <div className={`app-shell${embeddedApp ? ' sicrety-embed-shell' : ''}`}>
-      <SicretyPinkShell onWallet={openWallet}>
+      <SicretyPinkShell onWallet={openWallet} onSearch={()=>setSearchOpen(true)}>
       <Suspense fallback={<PageLoader />}>
         <AnimatePresence mode="wait">
           <Routes location={location} key={location.pathname}>
@@ -123,7 +124,7 @@ export default function App() {
             <Route path="/club/member" element={<Page><ClubExperience role="member" /></Page>} />
             <Route path="/club/creator" element={<Page><ClubExperience role="creator" /></Page>} />
             <Route path="/club/business" element={<Page><ClubExperience role="business" /></Page>} />
-            <Route path="/community" element={<Page><SicretyNetworkInfo /></Page>} />
+            <Route path="/community" element={<Page><Community /></Page>} />
             <Route path="/platform" element={<Page><Platform walletState={walletState} walletProvider={provider} onConnect={openWallet} onAddNetwork={switchNetwork} toast={toast} /></Page>} />
             <Route path="/vrf" element={<Navigate to="/platform/vrf" replace />} />
             <Route path="/platform/:tool" element={<Page><Platform walletState={walletState} walletProvider={provider} onConnect={openWallet} onAddNetwork={switchNetwork} toast={toast} /></Page>} />

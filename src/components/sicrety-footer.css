@@ -4,7 +4,7 @@
 .sicrety-global-footer .sgf-brand p{margin:6px 0;color:var(--sct-dark-5,#675b64);font-size:12px;line-height:1.65}
 .sicrety-global-footer .sgf-brand strong{display:block;color:var(--sct-dark-4,#c80049);font-size:14px;margin-top:10px}
 .sicrety-global-footer .sgf-social{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.sicrety-global-footer .sgf-social a{border:1px solid var(--sct-dark-1,#eadde5);border-radius:7px;padding:5px 9px;font-size:12px}
+.sicrety-global-footer .sgf-social a{border:0;border-radius:999px;padding:5px;font-size:12px;background:transparent}
 .sicrety-global-footer .sgf-column{display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-width:0}
 .sicrety-global-footer .sgf-column h2{font-size:13px;line-height:1.4;font-weight:750;margin:0 0 7px;color:var(--sct-dark-3,#211923);letter-spacing:0}
 .sicrety-global-footer a{color:var(--sct-dark-5,#675b64);text-decoration:none;overflow-wrap:anywhere;font-size:12px}
